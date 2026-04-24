@@ -107,62 +107,43 @@ nonlinear_Teukolsky/
 3. **VERIFY**: Use `wolframscript` to check your derivations numerically. Substitute specific values (e.g., r=5, θ=π/3, a=0.5, ω=0.3, m=2). Confirm both sides of each identity match to machine precision.
 4. **WRITE**: Only after steps 1-3 succeed, write the knowledge file. Include both the equations AND your verification commands/results.
 
-**Tasks:**
+**Target knowledge files** (these are the DESTINATIONS, not the specification of what to write):
+- `knowledge/physics/kerr_metric.md`
+- `knowledge/physics/newman_penrose.md`
+- `knowledge/physics/teukolsky_equation.md`
+- `knowledge/physics/cck_reconstruction.md`
+- `knowledge/physics/second_order_source.md`
+- `knowledge/physics/key_equations.md` (a quick-reference equation sheet)
 
-#### T1.1: Kerr Metric — Read & Verify
-- **Read** Paper I Section 2 (Eq. 1-3). Also read the Kerr metric section of the Ori (2003) or GHZ paper for cross-reference.
-- **Derive** the horizon radii r± from Δ(r)=0. Verify Σ>0 for r>r+. Compute the metric determinant.
-- **Verify** with wolframscript: compute Δ, Σ, metric components at (r=5, θ=π/3, a=0.7). Verify g_{tt} g_{φφ} − g_{tφ}² gives expected sign. Verify det(g) = −Σ² sin²θ.
-- **Write** `knowledge/physics/kerr_metric.md` with equations, conventions, and your verification results.
+You may create additional files if your reading reveals topics that deserve their own document (e.g., mode coupling, GHP formalism, hyperboloidal slicing). The file list above is a minimum, not a ceiling.
 
-#### T1.2: Newman-Penrose Formalism — Read & Verify
-- **Read** Paper I Eq. 2-6. Cross-reference with exploration_notes/repos_analysis_notes.md (Ripley's NP operator conventions).
-- **Derive** the Kinnersley tetrad normalization conditions: compute l·n, l·l, m·m̄ explicitly using the BL metric and tetrad components. This requires multiplying vectors with the metric tensor.
-- **Derive** at least 3 spin coefficients from their definitions (e.g., ρ = −m^a ∇_a l^b m̄_b). You don't need to do all 12, but must do enough to verify the pattern.
-- **Verify** with wolframscript: evaluate all spin coefficients at (r=5, θ=π/3, a=0.5). Check ρ = −1/Γ̄, check β = cot(θ)/(2^{3/2} Γ). Check the Schwarzschild limit a→0 simplifies correctly.
-- **Write** `knowledge/physics/newman_penrose.md` only after all verifications pass.
+**How to execute M1:**
 
-#### T1.3: Chandrasekhar Operators & Commutation Relations — Derive & Verify
-This is the MOST IMPORTANT task in M1. These operators are the backbone of ALL future symbolic work.
-- **Read** Paper I Eq. 7-12 with extreme care. Understand the frequency-domain reduction.
-- **Derive** the commutation relations yourself:
-  - Start from D_n f = ∂_r f − iK/Δ f + 2n(r−M)/Δ f
-  - Compute D_n(Δ · f) explicitly: expand the derivative of the product, collect terms
-  - Compute Δ · D_{n+1}(f) explicitly
-  - Show they are equal (this proves Eq. 12a: Δ D_{n+1} = D_n Δ)
-  - Repeat for D_n† and for the angular L operators with sinθ
-- **Derive** the Γ commutators: compute D_m†(Γ^n · f) and compare to Γ^n · D_m†(f) + n·Γ^{n-1}·f
-- **Verify ALL** with wolframscript: define D_n, apply to test functions f=r³+2r, g=sin²(θ)·r², check both sides of each commutation relation numerically at specific parameter values.
-- **Write** knowledge file only after every single commutation relation is verified.
+Do NOT look at the file list above and start writing files top-to-bottom. Instead:
 
-#### T1.4: Teukolsky Equation — Read & Verify
-- **Read** Paper I Eq. 13-17 (the Teukolsky operator in Chandrasekhar form and its separation).
-- **Derive** the relationship between the standard form (Δ^{-s} d/dr[Δ^{s+1} dR/dr] + V R = 0) and the Chandrasekhar factored form. Show explicitly how the radial operator for s=−2 becomes [D_0† Δ D_1† + ...] with the appropriate potential terms.
-- **Verify** with wolframscript: apply both forms to a test function R(r) = r³·exp(−r/5) at specific (r, ω, m, a) and confirm they agree.
-- **Read** Leaver (1985) via the BHPT/QuasiNormalModes code (refs/QuasiNormalModes/). Study how the three-term recurrence coefficients are defined. Cross-reference with Paper I's Appendix if present.
-- **Verify** the angular eigenvalue formula at aω=0: for s=−2, l=2, confirm λ = l(l+1) − s(s+1) = 4 using wolframscript.
-- **Write** `knowledge/physics/teukolsky_equation.md`.
+1. **Read Paper I (2401.15516) section by section.** Start from Section I. After each section, stop and reflect: what are the key equations? What is assumed vs derived? What references are cited for results stated without proof?
 
-#### T1.5: CCK Metric Reconstruction — Read & Verify
-- **Read** Paper I Eq. 19-26 (Hertz potential definition, metric components from Hertz potential).
-- **Read** the GHZ paper's Section 3-4 for the decomposition h = gauge + zero_mode + corrector + Re(S†Φ). Understand how the corrector is determined.
-- **Derive** the Schwarzschild limit of the CCK formulas: when a→0, L_n† reduces to −ð_{−n}, and the formulas should simplify. Work through h_ll in the Schwarzschild limit explicitly.
-- **Verify** with wolframscript: define a test Hertz potential Ψ_ORG = r^{-3} e^{imφ−iωt} ₋₂Y₂₂(θ,φ), apply the CCK operators, check that h_ll comes out finite and reasonable at (r=5, θ=π/3).
-- **Write** `knowledge/physics/cck_reconstruction.md`.
+2. **Follow references.** When Paper I cites a result (e.g., Chandrasekhar's commutation relations, Teukolsky's original equation, Chrzanowski's reconstruction), go read the referenced source — either from `papers/references/` or from `exploration_notes/`. If the reference isn't downloaded yet, fetch it. Understand the result in its original context before returning to Paper I.
 
-#### T1.6: Second-Order Source & Mode Coupling — Read
-- **Read** Paper I Eq. 46 and surrounding discussion. Understand the structure of S₄^(2).
-- **Read** Paper I Section IV on mode coupling: the four channels (++, +−, −+, −−), the R_{−−}=0 result.
-- **Derive** the angular coupling structure: Wigner 3j selection rules for (l₁,m₁)×(l₂,m₂)→(l₃,m₃). Verify m₁+m₂=m₃ and triangle inequality.
-- **Verify** with wolframscript: compute a specific Wigner 3j symbol (e.g., ThreeJSymbol[{2,2},{2,-2},{2,0}]) and compare to known tabulated value.
-- **Write** `knowledge/physics/second_order_source.md` and `knowledge/physics/key_equations.md` (a ~30-equation quick reference).
+3. **Derive, don't transcribe.** When you encounter a key identity or equation, re-derive it yourself using `wolframscript`. For example:
+   - If you read a commutation relation, implement the operators and verify numerically that both sides agree on test functions.
+   - If you read that a metric has certain properties, compute those properties explicitly.
+   - If you read that an operator factorizes, expand the factored form and show it matches the unfactored form.
+   The choice of WHICH equations to derive is yours — focus on the ones that seem most important or least obvious.
+
+4. **Read Papers II and III** (2410.14529 and 2508.13294) for additional context. These build on Paper I and may illuminate aspects of the formalism that Paper I treats briefly.
+
+5. **Only write knowledge files after understanding is established.** A knowledge file should reflect YOUR verified understanding, not a copy of the paper. Include the equations, your derivation notes, and the wolframscript verification commands you ran. If you're unsure about a sign convention or normalization, say so explicitly and document what you checked.
+
+6. **The key_equations.md file should be written LAST**, after all other physics knowledge files are complete. It is a curated quick-reference that you assemble from the understanding you've built.
 
 #### M1 Quality Gate
 Before proceeding to M2, verify:
-- [ ] Every knowledge file includes wolframscript verification commands that were actually run
-- [ ] At least 4 of the 6 commutation relations from Eq. 12 were derived from scratch and verified
-- [ ] The Schwarzschild limit (a→0) was checked for: metric, spin coefficients, Teukolsky operator, CCK formulas
-- [ ] You can explain in your own words (not quoting the paper) why the Chandrasekhar operators are preferred over NP operators for symbolic calculation
+- [ ] You have read all three papers (not just Paper I)
+- [ ] You have followed at least 5 references from the papers to their original sources
+- [ ] Every knowledge file includes wolframscript commands that were actually run, not hypothetical code
+- [ ] You verified the Schwarzschild limit (a→0) for at least 3 different quantities
+- [ ] You can explain in your own words (not quoting the paper) why the Chandrasekhar operators are preferred over raw NP operators for symbolic calculation
 
 If any of these fail, go back and deepen your work before proceeding.
 
@@ -178,45 +159,36 @@ If any of these fail, go back and deepen your work before proceeding.
 3. **TEST**: Create a non-trivial test case that exercises the technique on a physics-relevant problem (not just toy examples).
 4. **DOCUMENT**: Write the knowledge file with: (a) the technique, (b) your tested code examples, (c) gotchas/edge cases you discovered.
 
-**Tasks:**
+**Target knowledge files** (minimum set — add more if your exploration warrants it):
+- `knowledge/wolfram/symbolic_patterns.md`
+- `knowledge/wolfram/differential_ops.md`
+- `knowledge/wolfram/series_cf.md`
+- `knowledge/wolfram/harmonics_angular.md`
+- `knowledge/wolfram/precision_testing.md`
 
-#### T2.1: Symbolic Pattern Matching — Study refs/Teukolsky/ and refs/SpinWeightedSpheroidalHarmonics/
-- **Study** how BHPT packages use `/. `, `/; `, `Condition`, `ReplaceAll`, `ReplaceRepeated` for simplifying tensor expressions. Find at least 3 concrete examples in the source code.
-- **Experiment** with wolframscript: write replacement rules that simplify Kerr metric expressions (e.g., replace Δ with r²−2r+a², then reverse). Test `Collect`, `Coefficient`, `CoefficientList` on a polynomial in r with Δ factors.
-- **Test**: Apply pattern matching to simplify the expression for NPmu in terms of Δ and Σ.
-- **Document** in `knowledge/wolfram/symbolic_patterns.md`.
+**How to execute M2:**
 
-#### T2.2: Differential Operators as Higher-Order Functions
-- **Study** how refs/2nd-order-teuk-derivations/ implements NP operators (look at formalism.nb patterns). Also study refs/PerturbationEquations/ for xAct-style.
-- **Experiment**: Implement D_n as a Mathematica function. Test operator composition: D_1(D_0(f)). Verify the commutation relation Δ D_{n+1} = D_n Δ on 3 different test functions.
-- **Test**: Implement the full Teukolsky radial operator as a composition of Chandrasekhar operators. Apply to r³ and verify against the explicit standard form.
-- **Document** in `knowledge/wolfram/differential_ops.md`.
+Do NOT write these files from memory or general Mathematica knowledge. Instead:
 
-#### T2.3: Series Expansions & Continued Fractions (Leaver Method)
-- **Study** refs/QuasiNormalModes/ source code: find the Leaver CF implementation. Read the convergent A_n/B_n iteration code.
-- **Study** refs/SpinWeightedSpheroidalHarmonics/ for the eigenvalue Leaver method.
-- **Experiment**: Implement a simple continued fraction evaluator. Test on golden ratio CF. Test on a 3-term recurrence with known solution.
-- **Test**: Implement the Schwarzschild (a=0) Leaver recurrence coefficients for s=−2, l=2. Evaluate the CF equation at the known QNM frequency ω≈0.3737−0.0890i. Check it is near zero.
-- **Document** in `knowledge/wolfram/series_cf.md`.
+1. **Read actual source code from refs/.** Open the cloned repos (refs/Teukolsky/, refs/QuasiNormalModes/, refs/SpinWeightedSpheroidalHarmonics/, refs/2nd-order-teuk-derivations/, etc.) and read the .wl/.m/.nb files function by function. Identify patterns, idioms, and techniques that are specific to symbolic GR calculations — not generic Mathematica tutorial content.
 
-#### T2.4: Spin-Weighted Harmonics & Angular Functions
-- **Study** refs/SpinWeightedSpheroidalHarmonics/ source: understand WignerD-based sYlm construction, normalization, eigenvalue methods.
-- **Experiment**: Compute ₋₂Y₂₂(θ,φ) via WignerD at θ=π/4. Compare to the BHPT package value if available. Test eth operator eigenvalue relation.
-- **Test**: Verify orthonormality integral ∫ ₛYₗₘ ₛȲₗ'ₘ' sinθ dθdφ = δ_{ll'} (for at least 2 pairs).
-- **Document** in `knowledge/wolfram/harmonics_angular.md`.
+2. **Experiment hands-on.** For each technique you identify, write a small `wolframscript` test. Don't just read about it — run it. Try variations. Break things intentionally to find edge cases. For example:
+   - If you find a pattern-matching trick in a BHPT package, reproduce it on a simpler expression, then try it on a Kerr metric expression.
+   - If you find a continued fraction implementation, run it, modify parameters, observe convergence behavior.
+   - If you see a precision-management pattern, test what happens with insufficient precision.
 
-#### T2.5: Precision, Testing & Verification Patterns
-- **Study** BHPT test files: find `VerificationTest` examples, `withinRoundoff` helpers, reference data files.
-- **Experiment**: Write a VerificationTest that checks a known identity. Test WorkingPrecision threading. Test machine vs arbitrary precision behavior.
-- **Test**: Write a test that verifies a commutation relation both symbolically (Simplify→0) and numerically (N[...]<10^{-12}).
-- **Document** in `knowledge/wolfram/precision_testing.md`.
+3. **Focus on what surprised you or what you got wrong at first.** The most valuable content for knowledge files is the non-obvious stuff: gotchas, edge cases, techniques that differ from textbook Mathematica usage, sign convention traps, performance pitfalls.
+
+4. **Test each technique on a physics-relevant problem** (not just toy examples) before documenting it. A technique file is only useful if it demonstrates the technique working on the kind of expressions that will appear in the actual derivation work.
+
+5. **Document what you LEARNED, not what you already knew.** If a technique is standard Mathematica (e.g., basic D[] usage), spend minimal space on it. If a technique is specific to symbolic GR (e.g., how to handle operator compositions that change index, or how to avoid symbolic explosion when expanding second-order source terms), give it detailed treatment.
 
 #### M2 Quality Gate
 Before proceeding to M3, verify:
 - [ ] Every technique file contains code that was actually run (not hypothetical)
-- [ ] You found and documented at least 2 gotchas/edge cases per technique
-- [ ] The Leaver CF experiment (T2.3) produced a result within 10% of the known QNM frequency
-- [ ] You tested at least one BHPT package function via wolframscript (e.g., loaded SpinWeightedSpheroidalHarmonics and evaluated an eigenvalue)
+- [ ] You found and documented at least 2 gotchas/edge cases per technique (things that surprised you or tripped you up)
+- [ ] You successfully loaded and called at least one function from a BHPT package via wolframscript
+- [ ] You have a working continued fraction or Leaver-style recurrence implementation that produces a reasonable result
 
 ---
 
