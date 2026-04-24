@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{bm}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage[dvipsnames, usenames]{xcolor}
+\usepackage{mathtools}
+\usepackage{tensor}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage[normalem]{ulem} %for \sout
+\usepackage{mathrsfs}
+\usepackage{graphicx}% Include figure files
+\usepackage[hidelinks]{hyperref}
+\geometry{left=1.5cm,right=1.5cm}
+\allowdisplaybreaks
+%\setlength\parindent{0pt}
+\newcommand{\Note}[1]{\textcolor{blue}{\textbf{[#1]}}}
+\newcommand{\Mark}[1]{\textcolor{Cerulean}{#1}}
+\newcommand{\etal}{\textit{et al.\ }}
+\usepackage{enumitem}
+\newlist{todolist}{itemize}{2}
+\usepackage{indentfirst}
+\setlist[todolist]{label=$\square$}
+\begin{document}
+
+\noindent Dear Editor,
+\\
+
+We would like to thank the referee for the careful review of the manuscript and insightful comments. Below, we give a detailed response to each point raised by the referee. Modifications made to the manuscript are highlighted in red.
+\\
+\\
+Best regards, \\
+Sizheng Ma, \\
+Huan Yang
+
+\newpage
+
+\begin{enumerate}
+    \item \textcolor{blue}{I get that the list of references for ringdown tests performed with LVK observations is not
+necessarily meant to be comprehensive, but I found rather surprising that only the oldest such test
+performed by the LV(K) collaboration, on the single (loud) event GW150914 is cited. It may be
+relevant as well to mention the systematic tests over the whole set of loud-enough ringdowns at
+least for the latest complete observing run (O3), i.e. arXiv:2112.06861, and/or PRD 103, 122002
+(https:/doi.org/10.1103/PhysRevD.103.122002), and possibly also the LVK tests focused on the
+other especially loud ringdown signal of GW190521 (ApJ 900, L13 (https://doi.org/10.3847/2041-
+8213/aba493)).} \par
+    Reply: We have added these references to the first paragraph of the Introduction section.
+    \item \textcolor{blue}{In and around Eq.(6), on page 2, perhaps a different notation might be used for the angular function $Q$, considering that this notation is also used later on for the radial source function $Q(r)$.} \par
+    Reply: We have changed it to $P$.
+    \item \textcolor{blue}{In Sec.~II-B (p.3), several important variables and operators should probably be introduced more explicitly for the completeness of the paper and to make it more self-sufficient, even though they all are standard quantities. This applies to the horizon radii $r_+$, $r_-$ (which could already be introduced along with the other usual variables of the Kerr metric around Eq.~(1)), and to the spheroidal harmonics, whose notation seems to appear for the first time in the paper in that subsection. Most prominently, the Teukolsky operator, which is the core of this subsection and key to the derivation at second-order later on, should probably be written down explicitly at this stage. As far as I can tell (and even though it is of course a standard operator) it only appears much later in Eq.~(89), but is used many times beforehand, and is not expressed explicitly in terms of the operators that have been introduced in Sec. II-A and that are used throughout the paper. I think it would be much more convenient for the reader to have such an expression appear explicitly early enough in the paper.} \par
+    Reply: We have defined $r_{\pm}$ below Eq.~(1), and added the expression of the Teukolsky operator $\mathcal{T}$ in Eq.~(13).
+    \item \textcolor{blue}{In Eq.~(22), p.4, it is not clear what $S_m(\theta)$ (with no additional dependency on the $l$ angular mode or on a QNM frequency) exactly stands for; is it an arbitrary function of $\theta$ ?} \par
+    Reply: This is correct. Eq.~(21) imposes no constraints on the $\theta$ sector. $S_m(\theta)$'s arise as integration constants of the radial integration. In fact, the constants $B_i^{(m)}$'s can be absorbed into $S_m(\theta)$. We have rewritten Eq.~(23) to make it shorter.
+    \item \textcolor{blue}{There seems to be typos and/or confusing or missing notations in Eq. (31), p.5 (is it directly using
+the notations of ref.[38]?). For instance, the differential operators $\bm{\delta}$ and $\bm{\Delta}$ should appear in bold font
+(that is especially confusing in the case of $\bm{\Delta}/\Delta$), and presumably $\rho^*$ actually stands for the complex
+conjugate of $\rho$, which should then rather be noted with an overbar in the notations of the rest of the paper. Otherwise, the new notations should be introduced explicitly.} \par
+    Reply: They were typos --- bold font and the overbar should be used. We have fixed them.
+    \item 
+    \begin{enumerate}
+        \item \textcolor{blue}{In Eq.(69), p.9, the $\phi$-dependent exponent $-2 i m_Q \phi$ should probably be simply $-i m_Q \phi$, with $m_Q = 2 m_L$ standing for the ``$2m$'' in previous equations.}  
+        \item \textcolor{blue}{In Eq.(71), p.9, the integral in the numerator is missing its 0 and $\pi$ bounds.} 
+        \item \textcolor{blue}{In the caption of Fig.1, p.10, some of the quadratic-mode indices $l_Q$, $m_Q$ have been replaced by linear ones $l_L$, $m_L$.} 
+        \item \textcolor{blue}{In Eq.(83), p.12, one $\epsilon$ factor is missing, in front of $\Delta T$.} 
+    \end{enumerate} 
+    Reply: Thanks for the careful reading! We have fixed those typos.
+    \item \textcolor{blue}{Eq.(45) in Sec.~III-B-5, p.6, recovers the equation linking $\Psi_4$ to $\Psi_{\rm ORG}$ that Sec. III-A was meant to solve for the Hertz potential (Eq.(20)). Is the corresponding derivation of Eq.(45) simply to be considered as the verification that the $\Psi_{\rm ORG}$ found earlier indeed solves this equation? This reasoning might need to be clarified a little in the paper.} \par
+    Reply: This is correct. The verification serves as a consistency check for our previous steps to determine the Hertz potential, metric, and spin coefficients. We have clarified it in Sec.~III-B-5.
+    \item \textcolor{blue}{In the discussion of Sec. IV-D, p.10-11, the contributions to mode couplings of the $\theta$-dependent factors $\Gamma$ (including various negative powers of its complex conjugate) are mentioned but not considered further. At first glance, it would seem that the multiple powers of $\cos\theta$ in those terms should have a significant effect on the possible couplings between various l modes, significantly broadening the set of quadratic modes to which a given linear mode (squared) contributes. It would also mean for instance that the $(l=m=4)$ quadratic mode could have many other contributions, though over other — but not orthogonal — spheroidal harmonics due to the change of frequency. Could the authors elaborate a little more on this issue and about why they consider that the angular couplings explicitly studied in that section (Eq.(80)) really should be the most important ones?} \par
+    Reply:  The term ``dominated'' is used merely to refer to the correlation between the spin dependence of the excitation factor and the angular overlaps. This, indeed, lacks rigor and precision.  The purpose of that section is to provide an intuition for the angular projection of the source. For simplicity, we ignore the $\Gamma$ and $\bar{\Gamma}$ contributions and focus solely on the four angular bases. The calculations imply that there may not be too many miracles behind the spin dependence of the excitation factor ---  the angular overlaps themselves can already provide quantitative insights. We have rewritten the paragraph. 
+    \item \textcolor{blue}{Eq.(105), p.15, is much simpler than the previous Eqs.(53)-(57), which featured multiple higher-order derivatives of $R$ beyond $dR/dr$. Could the authors clarify how this was achieved? Is it through repeated substitutions of $d^2R/dr^2$ in terms of $R$ and $dR/dr$ through uses of the first-order Teukolsky equation on $R$?} \par
+    Reply: This is correct. We have clarified it below Eq.~(105).
+    \item \textcolor{blue}{In the conclusion, p.17, it seems that the other channel studied in detail in the paper, $(2,2,0) \times (2,2,0)\to (5,4)$, could also be explicitly mentioned — although it is implicitly discussed}. \par
+    Reply: We have added a few sentences to the conclusion.
+    \item \textcolor{blue}{In Appendix C, p.19, Eqs.(C10) and (C5) are identical. Perhaps they could be merged; but in any case, it seems that the associated reference, Ref.[35], should be cited when this relation first appears, especially if it is also where Eqs.(C3)-(C4) come from.} \par
+    Reply: We have updated the text.
+    \item \textcolor{blue}{Finally, a perhaps slightly more general comment. It seems quite clear that the final numerical resolution of the second-order Teukolsky equation as an ODE (e.g. Eq.(69)) in section VI is necessary within the paper as the amplitude E cannot be obtained analytically from this equation. However, in practice, it is not fully obvious to me why, when extracting the first terms of the asymptotic expansion of the solution in Eq.(72), the prefactor $E$ remains undetermined even though the original ODE was non-homogeneous, while e.g. the coefficient $a_Q$ can be computed directly from expanding the equation and solution at large $r$. Could the authors provide a brief explanation of what exactly happens with the prefactor when attempting to solve analytically for the leading terms of the solution, which prevents its computation? From the example of the toy-model in Sec. VI-A, I am also wondering if the actual source $Q(r)$ from Eq.(105) could be cast under the same (Leaver) form as Eq.(100), with coefficients $f_n$ to be computed from the known $Q(r)$. If that were possible, then a priori the solution for R could also be decomposed in this way and be found by solving a recurrence relation, as in Sec. VI-A. The recurrence relation would probably still have to be solved numerically, but that would a priori avoid the exponential blow-up issues in solving the ODE itself, and the use of the complex-plane contour.} \par
+    Reply: An insightful question! This is because the right-hand-side of Eq.~(70) scales as $r^3$, an order higher than the source $Q(r)\sim r^2$. As a result, the source does not contribute to the leading order and we can only determine the ratio between the first two terms, namely $a_Q$ in Eq.~(73). Since the source $Q(r)$ decays fast enough, we do not have to regularize it. This is different from the second-order Zerilli equation given by Nakano and Ioka (arXiv: 0708.0450, see their Sec.~VI). \par
+    Indeed, we can expand $Q(r)$ into the form of Eq.~(100) and obtain a recurrence relation. This is essentially the method by Nakano and Ioka (arXiv: 0708.0450, see their Sec.~VIII, especially Eq. 8.16).
+    \item In addition to addressing the referee's comments, we have also made a few minor changes. These corrections do not alter our derivation, results, and discussions. 
+    \begin{enumerate}
+        \item Our Eq.~(24) was wrong.
+        \item Above Eq.~(37) and below Eq.~(B14), we emphasize that the expressions have been simplified in ORG. 
+        \item We had a typo in Eq.~(49), which was inherited from Campanelli and Lousto's paper (arXiv:gr-qc/9811019v2) and also from Loutrel \etal (arXiv:gr-qc/2008.11770). The sign on the fourth line should be $+$ instead of $-$. We have double-checked it by rederiving the second-order equation. The typo does not affect our result because that line vanishes. We thank Andrew Spiers for pointing out this typo. 
+        \item There were typos in the titles of Fig.~5. They should be $(2,2,0)\times (2,2,0)\to (4,4)$ and $(2,2,0)\times (2,2,0)\to (5,4)$, instead of $(2,2,0)\times (2,2,0)\to (4,4,0)$ and $(2,2,0)\times (2,2,0)\to (5,4,0)$.
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

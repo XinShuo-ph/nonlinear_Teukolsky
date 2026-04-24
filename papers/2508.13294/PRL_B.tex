@@ -1,0 +1,381 @@
+% This voodoo is needed for arXiv scripts and must appear within the first 4 lines
+\pdfoutput=1
+\documentclass[aps,prd,amsmath,floats,floatfix, twocolumn,
+superscriptaddress,nofootinbib,showpacs]{revtex4-2}
+
+% UTF8 always
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[caption=false]{subfig}
+\usepackage{verbatim}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.markings}
+
+\usepackage[dvipsnames, usenames]{xcolor}
+\definecolor{linkcolor}{rgb}{0.0,0.3,0.5}
+\usepackage[hypertexnames=false, unicode, colorlinks=true, linkcolor=linkcolor,
+citecolor=linkcolor, filecolor=linkcolor,urlcolor=linkcolor,
+pdfusetitle]{hyperref}
+
+%\usepackage[colorlinks, pdfborder={0 0 0}, plainpages=false]{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{graphicx}
+\usepackage{xspace}
+%\usepackage[usenames,dvipsnames]{color}
+\usepackage{amssymb}
+\usepackage[normalem]{ulem} %for \sout
+\usepackage{bm} % boldmath
+\usepackage{enumitem,amssymb}
+
+% Better spacing
+\usepackage{microtype}
+\usepackage{orcidlink}
+
+\usepackage[english]{babel}
+\usepackage{blindtext}
+
+%
+\graphicspath{%
+  {figs/}%
+  % More directories are added in braces, without commas between
+}
+
+
+\DeclareMathAlphabet{\mathpzc}{OT1}{pzc}{m}{it}
+
+\newcommand{\roughly}{\mathchar"5218\relax\,} % Different from \sim in spacing
+\newcommand{\into}{\!\times\!\relax} % Different from \times in spacing
+
+% Macros for text changes
+\newcommand{\cyan}{\textcolor{cyan}}
+\newcommand{\red}{\textcolor{red}}
+\newcommand{\blue}{\textcolor{blue}}
+\newcommand{\sma}[1]{\textcolor{cyan}{Sizheng: #1}}
+
+\newcommand{\Note}[1]{\textcolor{blue}{\textbf{[#1]}}}
+\newcommand{\h}{\mathpzc{h}}
+\newcommand{\hlm}{\mathpzc{h}_{\ell m}}
+\newcommand{\chieff}{\chi_{\mathrm{eff}}}
+\newcommand{\chiPN}{\chi_{\mathrm{PN}}}
+\newcommand{\etal}{\textit{et al.\ }}
+
+
+\newcommand{\bfemph}[1]{\emph{\textbf{#1}}}
+
+\newcommand{\nn}{\nonumber}
+
+\newcommand{\cd}{\nabla}
+\newcommand{\pd}{\partial}
+\newcommand{\lie}{\mathcal{L}}
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\TODO}[1]{\red{TODO: #1}}
+\newcommand{\AddCite}{\red{[Needs citation]}}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+
+% \newcommand{\mat}{{\tiny{\mathrm{mat}}}}
+% \newcommand{\mat}{{(\mathrm{m})}}
+\newcommand{\txt}[1]{{\textrm{\tiny{#1}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\title{Emergent Turbulence in  Nonlinear Gravity}
+
+\newcommand{\Cornell}{\affiliation{Cornell Center for Astrophysics
+    and Planetary Science, Cornell University, Ithaca, New York 14853, USA}}
+\newcommand\CornellPhys{\affiliation{Department of Physics, Cornell
+    University, Ithaca, New York 14853, USA}}
+\newcommand\Caltech{\affiliation{TAPIR 350-17, California Institute of
+    Technology, 1200 E California Boulevard, Pasadena, CA 91125, USA}}
+\newcommand{\Perimeter}{\affiliation{Perimeter Institute for Theoretical Physics, Waterloo, ON N2L2Y5, Canada}}
+\newcommand{\AEI}{\affiliation{Max Planck Institute for Gravitational Physics
+(Albert Einstein Institute), D-14476 Potsdam, Germany}}
+
+\author{Sizheng Ma\orcidlink{0000-0002-4645-453X}}
+\email{sma2@perimeterinstitute.ca}
+\Perimeter
+
+\author{Luis Lehner}
+\email{llehner@perimeterinstitute.ca}
+\Perimeter
+
+\author{Huan Yang \orcidlink{0000-0002-9965-3030}}
+ \email{hyangdoa@tsinghua.edu.cn} 
+    \affiliation{Department of Astronomy, Tsinghua University, Beijing 100084, China}
+% Because hyperref only gets the *last* author, we need to be explicit.
+
+\author{Lawrence E.~Kidder}
+\Cornell
+
+\author{Harald P. Pfeiffer}
+\AEI
+
+\author{Mark A. Scheel}
+\Caltech
+\hypersetup{pdfauthor={Ma et al.}}
+
+\date{\today}
+
+%==========================================================================
+\begin{abstract}
+Gravity in nonlinear and dynamical regimes underpins spectacular astrophysical phenomena and observable consequences, from the early universe to black hole collisions. In these extreme environments, {\em inverse energy cascades} --- mediated by nonlinear interactions --- may help explain the near scale-invariance of cosmic structure and the simplicity of gravitational waves from binary black hole mergers.
+Yet the presence, characteristics, and generality of such interactions in full General Relativity remain largely unexplored. Here we show that two types of nonlinear interactions --- a four-mode and a three-mode interaction --- emerge in the fully nonlinear regime, and can indeed channel inverse energy cascades by inducing resonant and anti-damping (transient) nonlinear instabilities. 
+We further demonstrate a ``laminar'' to ``turbulent'' transition for the largest-possible {angular} structure in General Relativity, whereas finer structures remain persistently turbulent. Our results reveal the impact and generality of these nonlinear interactions (instabilities), which can be key to understanding observations ranging from cosmological to kilometer scales.
+We anticipate that our work will shed new light on nonlinear gravitational phenomena and their
+consequences, such as constructing gravitational wave templates and testing General Relativity in the most extreme regime. Moreover, our work is a starting point for addressing nonlinear gravitational interactions using ideas and methods inspired by fluid dynamics. 
+\end{abstract}
+
+\maketitle
+
+%==========================================================================
+\section*{introduction}
+% \label{sec:introduction}
+Understanding truly nonlinear phenomena presents significant challenges. One prominent example is furnished by fluid dynamics, whose intrinsic complexity demands ingenious strategies to unravel its rich phenomenology.
+% Its significant degree of complexity requires ingenious approaches to simplify the task of unraveling possible phenomenology.
+A particularly powerful approach is to study systems continuously driven by an external source, thereby establishing a steady-state regime amenable to systematic analysis. Insights obtained in this regime often shed light on undriven or transient behavior.
+% Within this framework, key nonlinear processes can be isolated and characterized more cleanly.
+One example is the identification of direct and inverse energy cascades in 3+1 and 2+1 dimensions, respectively~\cite{1941DoSSR..30..301K,10.1063/1.1762301,1980RPPh...43..547K},
+% which provide a clear manifestation of how nonlinear interactions redistribute energy across scales.
+which arise through mode couplings that both generate higher-order excitations and mediate energy flow across structures of different sizes, toward smaller (larger) scales with higher (lower) angular indices $\ell$ and frequencies.
+% , as well as the corresponding channels mediating these processes, carries over straightforwardly from the driven steady-state case.
+% These cascades originate from nonlinear interactions that generate higher-order modes and mediate energy transfer across scales, with smaller (larger) structures corresponding to higher (lower) angular indices $\ell$ and frequencies.}
+% \red{Here the inverse (direct) cascade refers to nonlinear interactions that, while generating higher modes, also induce an energy flow to larger(smaller)-scale structures with lower (larger) values of $\ell$ and frequencies.}
+This understanding has provided new avenues to both control and capture the complex dynamics exhibited by turbulent regimes,
+e.g.~\cite{Castelvecchi2017,2023NatPh..19.1193M,2024Natur.627..515D,doi:10.1126/sciadv.ads5990}.
+
+Gravity, as described by General Relativity (GR), remains only partially understood in the fully nonlinear regime. While major results have been obtained for stationary spacetimes, asymptotic structures, and perturbations around special solutions, the nonlinear and dynamical aspects still pose significant challenges at the level of first principles --- even though numerical simulations can now routinely model the collisions of compact binary systems and predict the resulting gravitational-wave (GW) signatures. This raises fundamental questions about the seemingly simple structure of these GWs, and how the system transitions from nonlinear to linear behavior during the post-merger stage of binary black hole (BBH) coalescence --- a linear regime crucial for BH spectroscopy \cite{Berti:2025hly}.
+
+% \textcolor{blue}{In particular, the rather simple structural characteristics of such GWs and the transition from nonlinear to linear behavior in the post-merger stage of binary black hole collisions, the latter specially crucial for efforts in black hole spectroscopy [REF].}
+
+Our main interest here is to unravel this nonlinear regime, particularly in 3+1 dimensions. Hints of exciting phenomena have been obtained through perturbative analyses in convenient settings where linear perturbations persist long enough to channel interesting nonlinear behavior. Notably, \cite{Yang:2014tla,Iuliano:2024ogr} uncovered a parametric instability that preferentially transfers energy to larger scales.
+These works, in turn, were motivated by the ``fluid-gravity duality'', in which certain gravitational systems in d+1 dimensions (within asymptotically anti-de Sitter spacetimes) are dual to (d-1)+1 relativistic hydrodynamics~\cite{Bhattacharyya:2007vjd}. In this framework, long-wavelength perturbations of BHs correspond, on the hydrodynamic side, to scenarios where turbulence can take place~\cite{VanRaamsdonk:2008fp,Carrasco:2012nf}.
+Explicit illustrations of such behavior have been produced through numerical simulations
+on both sides of the duality~\cite{Green:2013zba,Adams:2013vsa}. However, such duality requires the unphysical assumption of gravity with a negative cosmological constant.  
+
+Taking inspiration from fluid dynamics,  here we explore nonlinear gravity in asymptotically flat spacetimes by 
+introducing a {\em steady driving source} that gravitationally stirs the system through incoming GWs, and capturing the full nonlinear behavior through numerical simulations of Einstein's equations. 
+Our approach establishes an analogous quasi–steady regime in gravity, providing a controlled setting to reveal nonlinear gravitational phenomena that would otherwise manifest transiently in non-driven scenarios. In doing so, it opens a new avenue for exploring nonlinear dynamics in GR --- one that complements traditional perturbative analyses by engaging nonlinear effects directly and borrowing conceptual guidance from fluid dynamics.
+
+
+Our driving waves have prescribable amplitude, frequency, and spatial extent, allowing systematic exploration of the spacetime response. 
+By varying these parameters, we quantitatively characterize energy transfer across frequencies and spatial scales, identify dominant interaction channels and their instabilities, and distinguish linear (laminar) from nonlinear (turbulent) behavior.
+This framework provides a unified picture of how fully nonlinear GR drives inverse cascades and channels energy toward longer wavelengths, laying the groundwork for future analytical and phenomenological studies.
+
+
+
+% \red{By varying these parameters, we infer the nature of mode couplings, trace the direction of energy cascades, and distinguish linear (laminar) from nonlinear (turbulent) behavior. This framework enables a quantitative characterization of energy transfer across frequencies and spatial scales, identification of dominant interaction channels and their instabilities, and, ultimately, a unified picture of the mechanisms in fully nonlinear GR that drive inverse cascades and mediate energy flow toward longer wavelengths. Together, it lays a foundation for subsequent analytical and phenomenological investigations.}
+% By adjusting the amplitude, we can infer the type of mode interactions underlying the observed behavior; by varying the frequency and angular distribution, we can trace the direction of energy cascades. 
+% Our analysis enables a clear distinction between linear (laminar) and nonlinear (turbulent) regimes, as well as a classification of transient versus steady-state responses. Moreover, we systematically characterize energy transfer across frequencies and spatial scales, and identify the dominant interaction channels along with their associated instabilities. Together, these insights allow us to construct a comprehensive framework that captures the main mechanisms in fully nonlinear GR that drive inverse cascades and mediate energy transfer toward longer wavelengths.
+
+% \textcolor{blue}{further, they are relevant to follow-up work at the
+% analytical and phenomenological levels.}
+
+%==========================================================================
+\section*{Driving Gravity}
+\label{sec:driving}
+
+We ``stir'' spacetimes by injecting (quasi-)steady GWs through the boundary of
+a finite simulation domain. This is achieved by evolving Einstein’s equations in the Generalized Harmonic Formulation, discretized using pseudo-spectral methods with constraint-preserving boundary conditions. Further details are provided in the Supplementary Material (SM).
+
+% The driving waves are characterized by their tunable amplitude, angular structure, and
+% frequency --- a freedom that is key to unraveling nonlinear mode interactions as well as exploring energy cascades in both temporal and spatial directions.
+
+We study scenarios that initially correspond either to flat spacetime or 
+a non-spinning, asymptotically flat BH\footnote{Linear perturbations in this regime decay faster
+than in the spinning case, making it more difficult to excite nonlinear behavior.}, where the injected waves act as a sustained source of dynamical self-interaction and turbulent gravitational phenomena.
+The driving is specified through a curvature scalar at the boundary \cite{Kidder:2004rw,Lindblom:2005qh,Ma:2023qjn,Ma:2024hzq}:
+\begin{align}
+    \Psi_0(t,\theta,\phi)=\sum_{\ell,m=0}A_{\ell m}(t) \times {}_{+2}Y_{\ell m}(\theta,\phi), 
+\end{align}
+where the angular part is described by spin-weighted spherical harmonics of spin weight $+2$. In the following, we inject a single mode $(\ell,m=0)$ at a time, considering $\ell=2$ or $6$ separately.
+The former represents the longest angular structure allowed in GR; thus, there is no room to induce structure at lower $\ell$ values\footnote{$\ell=0$ and 1 correspond to mass and angular momentum changes.}, whereas for $\ell=6$, angular inverse cascades are possible.
+
+The BH is located at the center of the domain with an initial
+mass $M_i$. We adopt
+\begin{align}
+    A_{\ell,m=0}(t) = \begin{cases}
+A_{i} \times t/t_0 \sin \omega t & \text{if } t \leq t_0,\\
+A_{i} \sin \omega t  & \text{if } t > t_0,
+\end{cases}
+\label{eq:A_t_ramp_up_function}
+\end{align}
+where the injection amplitude is linearly ramped up to $A_{i}$ over $t_0= 600M_i$. This gradual turn-on is essential for stably simulating large $A_i$'s. 
+The outer boundary is at $R_{\rm Bdry}=100M_{i}$. We have verified that its location does not affect conclusions. 
+
+The frequency $\omega$ is fixed and real.
+Wave absorption by the BH depends on the transmissivity of the potential barrier, which in linear theory rises sharply from near zero to unity as $\omega$ crosses the real part of the quasinormal-mode frequency (see SM). We find this trend persists even in our full nonlinear regime: low-$\omega$ waves are reflected, while for large $\omega$, accretion occurs, and the BH mass increases at a constant rate scaling as $A_{i}^2$. In the most nonlinear case, the BH mass increases by more than a factor of six. For intermediate frequencies near the quasinormal mode, the accretion rate gradually rises to a steady asymptotic value as the BH grows. Throughout, the BH spin remains consistent with zero, since the injected $(\ell=2,m=0)$ GWs carry no angular momentum.
+
+
+% while for intermediate frequencies (around the quasinormal-mode frequency), a slower growth is observed until the BH becomes sufficiently massive for the accretion to reach its asymptotically stable stage.
+
+
+% The ability that the wave injected from a distant location gets to the horizon is frequency dependent, more specifically, it is controlled by the transimissivity of the BH's potential barrier. In BH linear perturbation theory, the transimissivity is nearly 0 when $\kappa$ is less than the corresponding quasinormal mode frequency (real part), and the value quickly increases to unity when the frequency goes above the QNM frequency. See SM for more details. We find that in the fully nonlinear regime, this behavior largely persists: for small $\kappa$, the injected wave cannot pass through the BH's potential barrier to be accreted.
+% For high frequencies, accretion occurs, and the BH mass increases at a constant rate scaling as $A_{i}^2$. In the most nonlinear case, the BH gains over sixfold in mass.
+% For intermediate frequencies, a slower time dependence is observed until the BH becomes sufficiently massive for the accretion rate to reach its asymptotic, constant behavior.
+
+% The frequency is fixed at a real value $\omega=\kappa/M_i$. 
+% For $\kappa\lesssim {\cal O}(0.3)$, the injected wave cannot pass through the BH's potential barrier to be accreted, which, even in the fully nonlinear regime, is largely consistent with predictions from BH linear perturbation theory (see SM). 
+% For high frequencies, accretion occurs, and the BH mass increases at a constant rate scaling as $A_{i}^2$. In the most nonlinear case, the BH gains over sixfold in mass.
+% For intermediate frequencies, a slower time dependence is observed until the BH becomes sufficiently massive for the accretion rate to reach its asymptotic, constant behavior.
+
+The spacetime geometry is encoded in the metric. Its response to driving can be monitored via the ``tendicity'' scalar $\mathcal{E}$, which quantifies the tidal response experienced by orthogonal observers on a given worldtube  \cite{Owen:2010fa,Nichols:2011pu,Zimmerman:2011as,Zhang:2012jj,Nichols:2012jn}. This scalar is constructed from the Weyl tensor as:
+\begin{equation}
+    \begin{split}
+        & \mathcal{E}=s^{\rho} s^{\sigma} C_{\rho\mu\sigma\nu}n^\mu n^\nu, 
+    \end{split}
+\end{equation}
+where $n^a, s^a$ are unit normal vectors orthonormal to the spacetime foliation and the worldtube.
+For initially flat spacetime, we adopt a worldtube at fixed coordinate radius; while in the BH case, we choose the apparent horizon. We examine how tendicity's harmonic components respond to the injected GW driver.
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=\linewidth]{inverse_cascade_in_frequency_injecting_l2}
+    \caption{Stirring a non-spinning BH with a $\ell=2$ GW driver at fixed $\omega=0.5/M_i$ and $A_i=1.2\times10^{-3}$.
+    The $\ell=6$ response of $\mathcal{E}$ exhibits three frequency components ($3\omega,2\omega,\omega$).
+    Their amplitude envelopes are shown in the top three panels. The $3\omega$ and $\omega$ modes first arise through third-order couplings (gray), followed by nonlinear growth and saturation of $2\omega$ and $\omega$ (orange). Bottom: time–frequency representation exhibiting an inverse cascade: $3\omega\to 2\omega\to \omega$ (yellow dashed). }
+    \label{fig:inverse_cascade_in_frequency_injecting_l2}
+\end{figure}
+
+
+\begin{figure}[!htb]
+    \centering
+      \includegraphics[width=\linewidth]{inverse_cascade_in_frequency_injecting_l6}
+    \caption{Stirring a non-spinning BH with a $\ell=6$ GW driver at $\omega=0.5/M_i$ and $A_i=4\times10^{-4}$.  Response across angular harmonics is measured continuously in time (in blue), with representative time slices shown (dot-dashed). Each harmonic contains $2\omega$ and $\omega$. The $2\omega$ component (top) arises from quadratic couplings and maintains a stable angular spectrum, whereas the $\omega$ mode (bottom) continuously redistributes its spectrum, yielding an inverse cascade toward lower $\ell$. }
+    \label{fig:inverse_cascade_in_frequency_injecting_l6}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{injecting_l2_various_amps} 
+  \caption{Emergent instabilities in a stirred BH induced by $\ell=2$ GWs at $\omega=0.5/M_i$ with various amplitudes (colors).  Shown are amplitude envelopes of $\ell=6$ ($2\omega$ and $\omega$) and $\ell=4$ ($\omega$). Modes first undergo laminar excitations via fourth- and third-order couplings (gray). At low amplitudes, the structure persists; at higher amplitudes, new excitations emerge. For intermediate amplitudes, modes grow exponentially (gray dashed) before saturation (open circles). For $2\omega$ in $\ell=6$, the exponential growth rate scales as $A_i^2$ and saturation amplitude as $A_i^4$.}
+  \label{fig:injecting_l2_various_amps}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{injecting_l6_various_amps}
+  \caption{Emergent instabilities in a stirred BH induced by $\ell=6$ GWs at $\omega=0.5/M_i$ with various amplitudes (colors). The $\omega$ mode in $\ell=2$ and $4$ always grows linearly (dashed lines) regardless of $A_i$. The growth rate scales as $A_i^3$.}
+  \label{fig:injecting_l6_various_amps}
+\end{figure}
+
+
+%==========================================================================
+\section*{Results}
+Our main conclusion is the emergence of temporal and spatial {\em inverse energy cascades} in nonlinear dynamical spacetimes. For a Schwarzschild BH, Fig.~\ref{fig:inverse_cascade_in_frequency_injecting_l2}
+illustrates this effect while injecting an $\ell=2$ GW, with $\omega=0.5/M_i$ and $A_i=1.2\times10^{-3}$. The envelope of the response in the $\ell=6$ harmonic of $\mathcal{E}$ is shown, decomposed into its constituent frequency components. This harmonic first undergoes two nonlinear excitations at $\omega$ and $3\omega$ (gray region), arising from third-order couplings: $\omega=\omega+\omega-\omega$ and $3\omega=\omega+\omega+\omega$. Their peak amplitudes have been verified to scale as $A_i^3$. 
+In the {\em weakly driven regime} these components evolve laminarily:  their response is \emph{instantaneous}, remains \emph{phase-locked} to the driving wave, and does not exchange energy with other modes. These features persist over time, and the same modes are excited regardless of the injection amplitude $A_i$.
+
+Remarkably, for sufficiently strong injections, as in Fig.~\ref{fig:inverse_cascade_in_frequency_injecting_l2}, novel nonlinear excitations \emph{emerge} at $2\omega$ and $\omega$ sequentially in time (orange regions). 
+These two excitations emerge, grow, and saturate after the laminar modes pass their peaks and the 
+injected GW driver reaches its constant amplitude.
+In particular, the $\omega$ component first undergoes a laminar excitation and then a secondary nonlinear emergence, resulting in a two-peaked structure in its temporal evolution.
+The bottom panel of Fig.~\ref{fig:inverse_cascade_in_frequency_injecting_l2} further illustrates this phenomenology and provides more insights: the yellow dashed line, which connects the dominant laminar mode $3\omega$ to the subsequently emergent nonlinear modes $2\omega$ and $\omega$, indicates an inverse energy cascade towards smaller frequencies\footnote{We focus on $\omega M_i=0.5$. Similar nonlinear excitations also emerge at $\omega M_i=0.4$ and 0.6, but not at higher frequencies e.g., $\omega M_i=1.5$. Further details are provided in SM. }.
+
+Figure \ref{fig:inverse_cascade_in_frequency_injecting_l6} considers an $\ell=6$ driver with $\omega=0.5/M_i$ and $A_i=4\times10^{-4}$, and shows the corresponding responses across various angular harmonics. Each angular harmonic contains two frequency constituents $\omega$ and $2\omega$. The $2\omega(=\omega+\omega)$ component arises via quadratic laminar couplings, whose amplitude scales as $A_i^2$. 
+Its angular spectrum remains unchanged over time (top).
+By contrast, the $\omega$ mode in $\ell=2$ and  $\ell=4$ emerges and grows. The angular spectrum evolves continuously (bottom), eventually developing greater power at larger angular scales (smaller $\ell$), indicating a spatial inverse cascade. Notably, this growth of $\omega$ occurs {\em regardless of $A_i$}, owing to the spatial structure of the $\ell > 2$ driver, which channels energy toward the largest GW angular scale, $\ell = 2$.
+
+Figure~\ref{fig:injecting_l2_various_amps} provides a closer look at the $\ell=2$ injections, comparing across different driving strengths $A_i$. Laminar modes are excited at early times, including the fourth-order mode $2\omega(=\omega+\omega+\omega-\omega)$ in $\ell=6$ (top panel), as well as the third-order mode $\omega(=\omega+\omega-\omega)$ in $\ell=6,4$ (middle and bottom panels). These modes reach peak amplitudes just as the driver stabilizes (gray regions). The peak amplitudes are confirmed to scale as $A_i^4$ and $A_i^3$, respectively. For weak driving $(A_i \lesssim 2 \times 10^{-4})$, this early structure persists into later times, suggesting a ``laminar'' regime where modes are present but do not interact. As $A_i$ increases, a clear transition occurs: energy begins to cascade across modes, through secondary emergent excitations. For intermediate strength, the modes grow \emph{exponentially} (gray dashed lines) until saturation (open circles) and then decay. The growth becomes even faster for stronger amplitudes. Across various responses in $\ell=6$ at $2\omega$, the saturation amplitude scales as $A_i^4$, while the exponential growth rate scales as $A_i^2$, implying that multiple-order interactions are involved. 
+
+Figure~\ref{fig:injecting_l6_various_amps} shows how energy inversely cascades into lower $\ell$ modes while injecting $\ell=6$ GWs (Fig.~\ref{fig:inverse_cascade_in_frequency_injecting_l6}). The $\omega$ component in $\ell=2$ and 4 increases \emph{linearly} over time, with the dashed line shown for reference. The inset plot further illustrates this linear growth. A systematic study finds the growth rate scales as $A_i^3$, implying third-order couplings. 
+
+Notably, we find a similar linear growth in flat spacetime with $\ell=6$ drivers. However, its growth rate is three to four orders of magnitude smaller than around the BH. This suggests that the inverse cascade observed in Figs.~\ref{fig:inverse_cascade_in_frequency_injecting_l6} and \ref{fig:injecting_l6_various_amps} is not unique to BHs but instead reflects a more generic feature of nonlinear dynamics in GR, although the presence of BHs can significantly amplify the phenomenon.  In comparison, the emergent behavior shown in Figs.~\ref{fig:inverse_cascade_in_frequency_injecting_l2} and \ref{fig:injecting_l2_various_amps} does not manifest in the flat spacetime scenario.
+
+Our results suggest that the temporal and spatial inverse cascades are driven by two types of nonlinear emergence. They occur after the excitation of laminar modes (gray regions in Figs.~\ref{fig:inverse_cascade_in_frequency_injecting_l2} and \ref{fig:injecting_l2_various_amps}) and when the external GW driver has stabilized to a constant amplitude. This sequence indicates that the novel excitations emerge from nonlinear interactions among these early excited laminar modes, reflecting underlying nonlinear instabilities. Below, we explore their possible physical origins. 
+
+In GR, the equations of motion schematically read $\mathcal{O}(\psi )= S(\psi)$, with $\mathcal{O}$ denoting a wave operator and $S$ a nonlinear source term. The instability unearthed in Figs.~\ref{fig:inverse_cascade_in_frequency_injecting_l2} and \ref{fig:injecting_l2_various_amps} originates from four-mode couplings, which can be expressed as
+\begin{align}
+    \mathcal{O}(\psi) =S^{(3)}(\psi_1, \psi_2, \psi_3),
+\end{align}
+where the trilinear source term $S^{(3)}$ depends on three parent modes (and complex conjugates). Focusing on the case that $\psi_3=\psi$ and $\omega_1+\omega_2=0$, the source may serve as an effective anti-damping term in the wave equation, yielding $\dot{A} \propto A (A_1 A_2)$, or equivalently $A \propto e^{{\rm const} (A_1A_2) t}$, where $A$ is the amplitude of the daughter mode $\psi$. For example, choosing the $\ell=2$ GW driver, we have $A_{1,2}=A_i$ and $\omega_{1,2}=\pm \omega$; the resulting daughter mode at $2\omega$ in $\ell=6$ then grows exponentially with a rate $\propto A^2_{i}$ before saturation. 
+Figure \ref{fig:detailedinteractions} (top) shows a Feynman-type diagram for this four-mode coupling.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{feynman_four_modes}
+  \includegraphics[width=\linewidth]{feynman_three_modes}
+  \caption{Feynman-type diagram illustrating the four-mode interaction (top) underlying the emergent excitations in Fig.~\ref{fig:injecting_l2_various_amps}; and the three-mode interaction (bottom) in Fig.~\ref{fig:injecting_l6_various_amps}. }
+  \label{fig:detailedinteractions}
+\end{figure}
+
+The second type of instability revealed in Figs.~\ref{fig:inverse_cascade_in_frequency_injecting_l6} and \ref{fig:injecting_l6_various_amps} can be explained by a three-mode coupling:
+\begin{align}
+    \mathcal{O}(\psi) =S^{(2)}(\psi_1, \psi_2),
+\end{align}
+where $S^{(2)}$ is a bilinear second-order source. Considering two parent modes $\psi_{1,2} \propto A_{1,2}e^{i \omega_{1,2}t}$, the daughter mode $\psi$ at $\omega_1+\omega_2$ is resonantly excited as $\psi \propto A_1A_2 t e^{i (\omega_1+\omega_2)t}$. With an $\ell=6$ driver, we have $ \omega_{1,2}=2\omega,-\omega$ and $A_{1,2}=A_i^2,A_i$, yielding $A \propto A^3_{i}$. This ``resonance''-type instability is analogous to a harmonic oscillator driven at its eigenfrequency. Figure \ref{fig:detailedinteractions} (bottom) illustrates the corresponding Feynman-type diagram.
+
+\section*{Discussion}
+We have unraveled nonlinear phenomena in GR in 3+1 settings. By stirring asymptotically flat spacetimes through quasi-steady GWs, we identified the crucial role of three- and four-mode interactions, arising from the full nonlinear structure of Einstein’s equations, in inducing resonant and anti-damping instabilities, which preferentially channel energy inversely toward larger scales. 
+% \red{Such behavior arises from the full nonlinear structure of Einstein’s equations.} 
+Our analysis demonstrates that the two instabilities are key drivers of emergent gravitational turbulence: the inverse energy cascade in both temporal and angular directions, together with the resonant and anti-damping instabilities revealed here, are essentially two sides of the same coin. Similar mechanisms, and their underlying
+mathematical structure, are known in turbulent two-dimensional fluids in both driven and decaying turbulence (non-driven) scenarios~\cite{1980RPPh...43..547K}. While in fluid dynamics the inverse cascade is understood through enstrophy, its gravitational counterpart remains to be fully characterized.
+
+Our findings could offer a new perspective on BBH dynamics: The pre-merger stage acts as a driven stage, while the merger initiates a non-driven/decaying phase that relaxes toward a laminar regime. Just as driven turbulence in fluids provides key insights into its decaying counterpart, our driven setup enables understanding how nonlinear gravitational dynamics settle into linear behavior. Especially, we find that the response to external driving favors the lowest angular structures and frequencies, consistent with theoretical and observational results for BBHs.  Future work could drive a BH into a quasi-steady state and then remove the forcing, thereby directly probing the gravitational analogue of the transition from driven to decaying turbulence. 
+
+As discussed, our driven setup can establish an ``inertial-type'' regime and identify key nonlinear mechanisms that are expected to also operate in non-driven cases. This opens a new approach to studying nonlinear dynamics in GR. Meanwhile, the setup mimics astrophysical triple systems \cite{Cardoso:2021vjq,Santos:2025ass}, where a BH continuously receives GWs from a nearby
+binary. Our observed turbulence suggests that similar phenomena could arise in such environments. Furthermore, the turbulence may connect to hidden integrability structures in GR~\cite{Jaramillo:2022oqn,Jaramillo:2024qjz}, nonlinear dynamics in the early universe~\cite{Galtier:2017mve,Galtier:2021ovg}, and nonlinear GW scattering in the post-Minkowskian framework, see e.g., \cite{Driesse:2024feo}.
+
+% \textcolor{red}{Astrophysically, our setup mimics triple systems \cite{Cardoso:2021vjq,Santos:2025ass}, where a BH continuously receives GWs from a nearby binary, suggesting that similar turbulent phenomena could also arise in such environments.}\textcolor{blue}{More broadly however, setting up an inertial regime --much like in the fluid case-- enables a cleaner identification of key physical regimes and mechanisms underlying non-linear phenomena which can then be the subject of targeted studies.}
+
+
+% More broadly, our observations have implications for nonlinear GW scattering. While particle scattering has recently driven promising advances in the post-Minkowskian framework~\cite{Driesse:2024feo}, nonlinear wave scattering remains largely unexplored, yet may encode valuable information for post-Minkowskian expansions of GR.
+
+% it is worth exploring connections to hidden integrability structures in 
+% GR~\cite{Jaramillo:2022oqn,Jaramillo:2024qjz}, and nonlinear phenomena in 
+% the early universe~\cite{Galtier:2017mve,Galtier:2021ovg}.
+
+
+
+% In the same spirit, we can understand other aspects of binary dynamics through the lens of gravitational driving. For instance, an equal-mass, quasi-circular system is predominantly driven by the $\ell=2$ mode. Neither theory nor observation indicates significant excitation of higher $\ell$ modes or higher frequencies during merger (e.g.~\cite{Pretorius:2005gq,PhysRevLett.116.061102})
+
+% Beyond advancing fundamental understanding of nonlinear dynamics in GR,
+% our observations are particularly 
+% compelling in the context of binary BH mergers. For instance, an equal-mass, quasi-circular system is predominantly driven by an
+% $\ell=2$ mode whose frequency increases as the orbit tightens through GW emission. Neither theory nor observation indicates significant excitation of higher $\ell$ modes or higher frequencies during merger (e.g.~\cite{Pretorius:2005gq,PhysRevLett.116.061102}). Such behavior aligns naturally with our results: the system’s response to gravitational driving favors the lowest angular structure and frequency.
+
+
+
+
+% For instance, gravitational scattering of particles has recently led to promising developments in the Post-Minkowskian framework~\cite{Driesse:2024feo}, which has become an important tool for understanding the relativistic two-body problem and generating accurate gravitational waveforms. Nonlinear wave scattering, however, has been far less explored, yet may contain rich information relevant to Post-Minkowskian expansions of GR.
+
+% \textcolor{blue}{TAKE OUT EVERYTHING IN THIS BLUE: Also, possible impacts of gravitational turbulence in the early universe have been raised in~\cite{Galtier:2017mve}. We are therefore at the dawn of a new era in gravitational physics, where nonlinearities are poised to play a central role.}
+
+Within the fluid-gravity correspondence, the unraveled turbulence extends beyond the classical duality, which needs a BH, a negative cosmological constant, and long-wavelength perturbations relative to the BH scale~\cite{Bhattacharyya:2007vjd}. 
+Our results broaden and deepen earlier perturbative hints of such duality in specialized asymptotically flat settings~\cite{Yang:2014tla}.
+% Furthermore, our discovery comprehensibly broadens and deepens earlier perturbative
+% hints of such duality in highly specialized asymptotically flat settings \cite{Yang:2014tla}. 
+This new understanding, which does not require a BH or cosmological constant,  offers a new platform for studying and comparing nonlinear mechanisms in gravity and fluid mechanics. It may also inspire explorations of emerging dualities such as celestial holography~\cite{Pasterski:2021raf} and the gravity-Carrollian hydrodynamics correspondence~\cite{Donnay:2019jiz}.
+
+Although our steady gravitational driving and inverse cascades mark a concrete step toward the fluid–gravity correspondence, a fundamental distinction remains between them. Fluid nonlinearities arise from the principal (advective) terms, which allow characteristic crossings in the inviscid case; whereas in GR such crossings never occur, nonlinearity emerges from non-principal terms. In essence, gravity ``gravitates,'' focusing energy and mediating its nonlinear dynamics. Understanding how this distinction manifests within the correspondence is an intriguing direction.
+
+% \red{Here, important lessons
+% can be drawn from fluid dynamics and its turbulent phenomena, but with a crucial difference: in fluid dynamics, nonlinear interactions
+% arise from the principal part of the equation --- in particular, the advective terms, which depend on the velocity field, may cause physical characteristics to cross. In GR, such crossing does not occur; instead, nonlinear phenomena stem from lower-order terms. In simple terms, gravity ``gravitates'' to focus energy and mediate interesting behaviors.}
+
+
+\begin{acknowledgments}
+We thank Luciano Combi for discussions during the initial stage of this work.
+This work makes use of the Black Hole Perturbation Toolkit.
+ LL acknowledges support from the Natural
+Sciences and Engineering Research Council of Canada
+through a Discovery Grant. LL also thanks financial support via the Carlo Fidani Rainer Weiss Chair at Perimeter
+Institute and CIFAR. This research was supported in part
+by Perimeter Institute for Theoretical Physics. Research
+at Perimeter Institute is supported in part by the Government of Canada through the Department of Innovation,
+Science and Economic Development and by the Province
+of Ontario through the Ministry of Colleges and Universities. 
+\end{acknowledgments}  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\bibsection{\section*{References}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliography{References}
+
+
+\include{supplementary}
+\end{document}

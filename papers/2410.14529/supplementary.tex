@@ -1,0 +1,527 @@
+\section{SUPPLEMENTARY MATERIAL}
+\setcounter{page}{1}
+
+\subsection{Description of the numerical code}
+
+As discussed before, we solve the nonlinear Teukolsky equations on a hyperboloidal
+slicing. We use identical coordinates as in~\cite{Ripley:2022ypi}. Namely, for
+the Kerr metric
+\begin{align}
+    \label{eq:Kerr}\rmd s^{2} & = - \left( 1- \frac{2Mr}{\Sigma}\right) \rmd t^{2}- \frac{4Mar\sin^{2}\theta}{\Sigma}\, \rmd t\,\rmd\phi + \frac{\Sigma}{\Delta}\rmd r^{2}\nonumber \\
+                              & + \Sigma \,\rmd\theta^{2}+ \left(r^{2}+a^{2}+ \frac{2M a^{2}r\sin^{2}\theta}{\Sigma}\right) \sin^{2}\theta\,\rmd\phi^{2}\,,
+\end{align}
+where $\Sigma = r^{2}+ a^{2}\cos^{2}\theta$ and $\Delta= r^{2}-2Mr+a^{2}$, we change
+the coordinates $(t, r, \phi)$ to $(T,R, \Phi)$ where
+\begin{subequations}
+    \begin{align}
+        \rmd T    & = \rmd t + \frac{r^{2}+ a^{2}}{\Delta}dr - 2\left(1+\frac{2M}{r}\right)\rmd r , \\
+        \rmd \Phi & = \rmd\phi + \frac{a \rmd r}{\Delta},                                           \\
+        R         & = \frac{1}{r}\,,
+    \end{align}
+\end{subequations}
+and where the coordinate $\theta$ remains unchanged. Note that the coordinates
+$T$ and $\Phi$ are chosen such that they are well-defined at the horizon. Furthermore,
+$T=\mathrm{const}$ slices are hyperboloidal, namely they penetrate the horizon and
+null infinity, and become light-like in the $r\to\infty$ limit. The coordinate $R$
+is chosen to compactify the space-time radially onto a finite domain.
+
+The principal null tetrad must also be chosen to be regular at both the horizon and
+null-infinity. While the Kinnersley tetrad is regular at null-infinity, it is not
+a good choice at the horizon. Therefore, we choose the tetrad $(\ell^{a}, n^{a},
+m^{a}, \bar{m}^{a})$ given by
+\begin{align}
+    \ell^{a} & = \frac{\Delta}{2r^{2}}\ell^{a}_{K}, \\
+    n^{a}    & = \frac{2r^{2}}{\Delta}n^{a}_{K},    \\
+    m^{a}    & = m^{a}_{K},
+\end{align}
+where $(\ell^{a}_{K}, n^{a}_{K}, m^{a}_{K}, \bar{m}^{a}_{K})$ is the Kinnersley null
+tetrad.
+
+Under these coordinates and conventions the spin-$s$ radial Teukolsky equation for
+the spin-$s$ field $\psi_{s}$, with $\psi_{s}= R^{1+2s}\psi^{\circ}_{s}$ becomes
+\begin{equation}
+    \label{eq:Teukolsky-radial}\alpha \psi^{\circ}_{s}+ \beta \partial_{R}\psi^{\circ}
+    _{s}-(1-2MR^{2}+a^{2}R^{2})R^{2}\partial_{R}^{2}\psi^{\circ}_{s}= - (\Lambda
+    /2+1)\psi^{\circ}_{s}\,,
+\end{equation}
+where $\Lambda$ is the separation constant of the angular Teukolsky equation and
+$\alpha$ and $\beta$ are given by
+\begin{align}
+    \alpha & = a^{2}R^{2}\left(8 M^{2}\omega^{2}+6 i M \omega -1\right)\nonumber                                      \\
+           & -R (4 M \omega +i) \left(-a (a \omega +m)+4 M^{2}\omega +i M (s+1)\right)\nonumber                       \\
+           & +\frac{1}{2}\omega^{2}\left(a^{2}-16 M^{2}\right)+a m \omega +s \left(-\frac{1}{2}+2 i M \omega \right), \\
+    \beta  & = 2 a^{2}R^{3}(-1+2 i M \omega )+R (-s-1)+i \omega\nonumber                                              \\
+           & +R^{2}\left(i a (a \omega +m)-8 i M^{2}\omega +M (s+3)\right)\,.
+\end{align}
+For instance, for the Teukolsky equation of $\Psi_{4}$ we have $s=-2$ and $\psi_{s}
+= \zeta^{4}\Psi_{4}$, where $\zeta=r=ia\cos\theta$. Whereas for $\Psi_{0}$ we have
+$s=2$ and $\psi_{s}= \Psi_{0}$.
+
+To solve the second-order Teukolsky equation, we need the reconstructed metric
+at linear order to compute the source term. We obtain the metric by first solving
+for the ORG Hertz potential and then performing metric reconstruction. We use
+the ORG because the metric reconstructed from the ingoing radiation gauge Hertz
+potential is not well-behaved at null infinity. To solve the Hertz potential $\Phi$
+we note that $\zeta^{-4}\Phi$ satisfies the $s=2$ Teukolsky equation, where
+$\zeta = r-ia\cos\theta$. Consequently, we need to solve the $s=2$ radial
+Teukolsky equation to get a solution for the Hertz potential that corresponds to
+QNMs for the reconstructed metric.
+
+The metric, reconstructed from the Hertz potential, in GHP notation~\cite{Geroch:1973am},
+is given by
+\begin{align}
+    \label{eq:reconstruction}h_{ab}= - \frac{1}{2}\Big[ & n_{a}n_{b}(\eth' - \tau')(\eth' - \tau') \nonumber                         \\
+                                                        & + \bar{m}_{a}\bar{m}_{b}(\thorn'-\rho')(\thorn'- \rho')\nonumber           \\
+                                                        & - n_{(a}\bar{m}_{b)}\Big((\eth'-\tau'+\bar{\tau})(\thorn'-\rho') \nonumber \\
+                                                        & \;+ (\thorn'-\rho'+\bar{\rho}')(\eth'-\tau')\Big) \Big]\Phi + c.c.
+\end{align}
+Evidently from~\eqref{eq:reconstruction} the gravitational strain
+$h = h_{ab}\bar{m}^{a}\bar{m}^{b}$ (and therefore $\Psi_{4}$) only has
+contributions from $\bar{\Phi}$, instead of $\Phi$ directly. Consequently, to get
+a QNM frequency $\omega_{\ell m n}^{p}$ in $h$, we must have the frequency
+$-\bar{\omega}_{\ell m n}^{p}$ and azimuthal quantum number $-m$ in the Hertz
+potential. Note however that the outgoing and ingoing boundary conditions do not
+get mixed under complex conjugation or derivatives, therefore if the strain $h$
+satisfies purely outgoing boundary conditions, so does the Hertz potential $\Phi$.
+Therefore, we find the QNM solutions for the mode $(\ell, m, n, p)$ by finding outgoing
+solutions to the Hertz potential $\Phi$ with azimuthal quantum number $-m$ and frequency
+$-\bar{\omega}_{\ell m n}^{p}$.
+
+Our numerical implementation uses the pseudo-spectral method, where all
+quantities are expanded in Chebyshev polynomials radially and spin-weighted
+spherical harmonics in the angular directions. Multiplications are performed
+using fast transforms from the spectral basis to a grid. All results in this
+paper have radial expansion truncated at degree $n_{\text{max}}=64$, the spherical
+harmonic expansion truncating at $\ell_{\text{max}}=31$ and with 128 bit floating
+point numbers from the \texttt{MultiFloats} library~\cite{MultiFloats}.
+    
+We solve the equation for the Hertz potential following the procedure in~\cite{Ripley:2022ypi},
+which we summarize below. We first separate the Hertz potential into radial and angular
+parts
+\begin{equation}
+    \Phi = R\,\mathcal{R}(R)\,\mathcal{S}(\theta, \Phi) e^{- i\omega T}\,,
+\end{equation}
+which can be done because of the separation of the Teukolsky equation. Note we
+have also separated the leading order fall off at null infinity $\sim R$ so that
+$\mathcal{R}$ is $\mathcal{O}(1)$ at null infinity. Then, the radial and angular
+functions $\mathcal{R}$ and $S$ can be expanded into Chebyshev polynomials
+$T_{n}(x)$ and the spin-weighted spherical harmonics
+${}_{2}Y_{\ell m}(\theta, \phi)$ respectively.
+\begin{align}
+    \mathcal{R}(R)           & = \sum_{n=0}^{\infty}c_{n}T_{n}(1-2Rr_{+}),                \\
+    \mathcal{S}(\theta,\Phi) & = \sum_{\ell}s_{\ell}\;\,{}_{2}Y_{\ell m}(\theta, \Phi)\,.
+\end{align}
+The outgoing boundary conditions at the horizon and null infinity imply that $\mathcal{R}$
+is analytic~\cite{Ripley:2022ypi} at the boundary and thus $c_{n}$ falls exponentially
+with $n$, whereas for the ingoing boundary conditions, the $c_{n}$ falls faster than
+any polynomial because the solution is smooth, yet it falls slower than an
+exponential. Thus, just as in Leaver's method the QNM solutions are the minimal
+solution of the radial equation. Then, if we impose the conditions
+$c_{n_{\text{max}+1}}=c_{n_{\text{max}+2}}=0$ for a large enough
+$n_{\text{max}}$ and solve for the truncated coefficients
+$c_{0}\ldots c_{n_{\text{max}}}$, the solution will be dominated by outgoing solutions
+just as for Leaver's method (if a non-zero solution exists for that frequency).
+Additionally, we can also truncate the angular expansion at some $\ell_{\text{max}}$
+for numerical purposes.
+
+The truncated Radial and Angular Teukolsky equations now turn into matrix eigenvalue
+problems, with the separation constant $\Lambda$ related to their respective
+eigenvalues. We change the basis after differentiating to Gegenbauer polynomials
+to improve the conditioning of the linear problem~\cite{OlverTownsend}. For
+generic frequencies, the two equations will not give the same value of $\Lambda$,
+however for QNMs they do. Therefore, following~\cite{Ripley:2022ypi}, we find QNMs
+by minimizing the difference between the separation constants obtained from the radial
+and angular equations, using the frequencies from the \texttt{qnm} package as a good
+initial guess~\cite{Stein:2019mop}. This gives us the Hertz potential as a
+series in Chebyshev and spin-weighted spherical harmonics. We do this for both pairs
+of linear modes with frequencies $\omega_{1}$ and $\omega_{2}$ we want to compute
+the quadratic contribution to and take their linear combination.
+
+From the Hertz potential, we use~\eqref{eq:reconstruction} to obtain the linearized
+metric. Here derivatives become linear operators that can be applied to the
+spectral coefficients. To perform multiplication, we first transform the
+spectral data into a grid of 2d collocation points by performing the fast
+discrete cosine transform on the radial direction, and an adaptation of the fast
+spin-weighted spherical harmonics transform described in~\cite{Huffenberger_2010}
+for the angular direction, where the grid in the $\phi$ direction is not
+computed because our fields have a fixed azimuthal quantum number $m$. Then after
+point-wise multiplication on the grid, we transform back to the spectral domain
+using the inverse fast discrete cosine transform and the inverse fast spin-weighted
+spherical harmonics transform. We keep track of the fall-off in $R$ of all the terms
+and perform spectral expansion of the $\mathcal{O}(1)$ parts.
+
+Finally, using the metric, we compute the Einstein tensor $G_{ab}^{(2)}[h_{ab}, h
+_{ab}]$ quadratic in $h_{ab}$. Here again, we perform multiplications by transforming
+to a 2d grid of points. As discussed in the main text, $T_{ab}= -G_{ab}^{(2)}[h_{ab}
+, h_{ab}]/8\pi$ acts as the effective stress-energy tensor for the next order.
+The Teukolsky equation derived from this equation is the reduced Teukolsky
+equation~\cite{soton469806}, because it only gives the second order $\Psi_{4}$ computed
+linearly from $h_{ab}^{(2)}$ and does not include contributions from the quadratic
+terms in $h_{ab}^{(1)}$. However, it can be checked that in ORG this contribution
+vanishes, and therefore the reduced Teukoslky equation gives the full $\Psi_{4}$.
+From this effective stress-energy tensor we can compute the source term $S$ for the
+$s=-2$ reduced Teukolsky equation using
+\begin{align}
+    S & = \tfrac12(\eth'-\bar{\tau}-4\tau') \big[(\thorn'-2\bar{\rho}') T_{n\bar{m}}-(\eth'-\bar{\tau}) T_{nn}\big] \nonumber        \\
+      & + \tfrac12(\thorn'-4\rho'-\bar{\rho}') \big[(\eth'-2\bar{\tau}) T_{n\bar{m}}- (\thorn'-\bar{\rho}') T_{\bar{m}\bar{m}}\big],
+\end{align}
+and then solving the sourced Teukolsky equation
+\begin{equation}
+    \mathcal{T}[\Psi_{4}] = S.
+\end{equation}
+The resulting source term has frequencies $\omega_{1}+\omega_{2}$,
+$\omega_{1}- \bar{\omega}_{2}$ and $-\bar{\omega}_{1}+ \omega_{2}$. As discussed
+in the main text, the contribution to the $-\bar{\omega}_{1}- \bar{\omega}_{2}$
+vanishes. This gives rise to three frequencies $\omega_{\text{quad}}$ in the second
+order $\Psi_{4}$, and we solve each separately. This could be done by simply getting
+the Teukolsky operator in matrix form on the spectral coefficients and inverting
+it. However, we can utilize the separation of the Teukolsky equation to invert it
+directly. We first re-expand the source term in a basis of Spheroidal harmonics
+$_{-2}S_{\ell m_{\text{quad}}}(\theta, \phi; a\omega_{\text{quad}})$ using the
+procedure described in~\cite{Ma:2024qcv}. Then, the coefficients of the
+spheroidal harmonics satisfy the radial Teukolsky equation~\eqref{eq:Teukolsky-radial}
+with a source. This reduces the dimensions of the problem, leading to faster computations.
+After separating the leading order fall-off in $R$, the radial operator in~\eqref{eq:Teukolsky-radial}
+can be expressed as a lower dimensional matrix. Then, the spheroidal harmonic
+component of $S$ gives us the source term for the matrix equation. Finally, by
+solving the matrix equation we get a solution to the quadratic $\Psi_{4}$ from
+the horizon to null infinity. We can similarly solve for the reduced $\Psi_{0}$ as
+well. However for $\Psi_{0}$ the quadratic terms from the $h_{ab}^{(1)}$ can
+contribute. This can be added to the reduced $\Psi_{0}$ by using the $h_{ab}^{(1)}$
+from the metric reconstruction. In this paper, we only report the reduced $\Psi_{0}$
+which depends linearly on $h_{ab}^{(2)}$.
+
+
+
+\subsection{Coupling strength for selected quadratic channels}
+We compute the amplitude ratio $R$ for five QQNMs, including $\begin{pmatrix}
+    220+ \\
+    220+
+\end{pmatrix}$, $\begin{pmatrix}
+    330+ \\
+    220+
+\end{pmatrix}$, $\begin{pmatrix}
+    440+         \\
+    2\text{-}20-
+\end{pmatrix}$, $\begin{pmatrix}
+    220+ \\
+    200+
+\end{pmatrix}$, and $\begin{pmatrix}
+    330+         \\
+    2\text{-}20-
+\end{pmatrix}$. We then fit their magnitudes and phases using polynomials as functions
+of $\chi$:
+\begin{align}
+    R=Ae^{i\phi}, \quad \text{with}~A=\sum_{i=0}^{7}A_{i}\chi^{i},\,\phi=\sum_{i=0}^{7}\phi_{i}\chi^{i}.
+\end{align}
+The values of $A_{i}$'s and $\phi_{i}$'s are listed in Table \ref{tab:abs_fits}
+and \ref{tab:ph_fits}, respectively. Here Spin-weighted spherical harmonics are used as the angular basis. { We estimate the relative interpolation errors, by computing the leave-one-out root mean squared error, to be of order $\sim 1\%$ for the phase and amplitude. This is much larger than the errors in computation of the quadratic ratio, which is of order $10^{-5}$ (this is estimated by comparison of our results with a lower resolution run using $n_{max}=60, \ell_{max}=27$ and using floating point precision). Thus the error is dominated by the interpolation error. }
+
+\begin{table*}
+    []
+    \centering
+    \scalebox{0.94}{
+    \input{fits_abs.tab}
+    }
+    \caption{Polynomial fit coefficients for the magnitude of $R$. Spin-weighted
+    spherical harmonics are used as the angular basis. When both modes are identical, $R_{+-}$ and $R_{-+}$ are equivalent, therefore only on of them is presented.
+    }
+    \label{tab:abs_fits}
+\end{table*}
+\begin{table*}
+    \centering
+    \scalebox{0.94}{
+    \input{fits_ph.tab}
+    }
+    \caption{ Polynomial fit coefficients for the phase of $R$. Spin-weighted
+    spherical harmonics are used as the angular basis. When both modes are identical, the $+-$ and $-+$ channels are equivalent, therefore only on of them is presented.}
+    \label{tab:ph_fits}
+\end{table*}
+
+The value of $R$ depends on the choice of angular basis, whether using spin-weighted
+spherical or spheroidal harmonics. In Fig.~\ref{fig:supplementary_spherical_vs_spheroidal_2201_2201},
+we compare $R_{++}$ for $\begin{pmatrix}
+    220+ \\
+    220+
+\end{pmatrix}$ between the two bases. We find the results differ by $\le 1\%$
+even for dimensionless spins as large as $0.95$. Nonetheless, there are modes
+where the difference is significant.
+
+\begin{figure}[!h]
+    \includegraphics[width=\linewidth]{
+        Plots/quadratic_2201_2201_scri_abs_++.pdf
+    }
+    \includegraphics[width=\linewidth]{
+        Plots/quadratic_2201_2201_scri_phase_++.pdf
+    }
+    \caption{Magnitude (top) and phase (bottom) of $R_{++}$ for the QQNM
+    $\begin{pmatrix}
+        220+ \\
+        220+
+    \end{pmatrix}$ at null infinity, using spin-weighted spherical (blue dots) and
+    spheroidal (green dots) harmonics}
+    \label{fig:supplementary_spherical_vs_spheroidal_2201_2201}
+\end{figure}
+
+The QQNM $\begin{pmatrix}
+    220+ \\
+    200-
+\end{pmatrix}$ needs more attention. 
+%As shown in Fig.~\ref{fig:supplementary_spherical_vs_spheroidal_2201_200-1},
+Our code encounters issues for this as $\chi\to 0$, and the value of $R_{++}$ diverges.
+We suspect that this is because in this limit the frequency approaches a purely decaying quantity, and thus it coincides with the branch cut along the imaginary axis. In the finite dimensional truncation the branch cut is replaced by several poles. Because at a pole the Teukolsky operator is non-invertible, near a pole the operator becomes ill-conditioned and numerically challenging to invert. This feature indicates that such quadratic effects require special treatment, which
+we leave for future work.
+
+% \begin{figure}
+%     \includegraphics[width=\linewidth]{
+%         Plots/quadratic_(2,
+%         2,
+%         0,
+%         1)_(2,
+%         0,
+%         0,
+%         -1)_scri_abs_++.pdf
+%     }
+%     \includegraphics[width=\linewidth]{
+%         Plots/quadratic_(2,
+%         2,
+%         0,
+%         1)_(2,
+%         0,
+%         0,
+%         -1)_scri_phase_++.pdf
+%     }
+%     \caption{Magnitude (top) and phase (bottom) of $R_{++}$ for the QQNM
+%     $\begin{pmatrix}
+%         220+ \\
+%         200-
+%     \end{pmatrix}$ at null infinity, using spin-weighted spherical (blue dots) and
+%     spheroidal (green dots) harmonics. The code becomes problematic as
+%     $\chi\to0$, and $R_{++}$ diverges.}
+%     \label{fig:supplementary_spherical_vs_spheroidal_2201_200-1}
+% \end{figure}
+
+Furthermore, the numerical code can also compute the amplitude of the nonlinear modes
+at the horizon by solving the second order equation for $\Psi_{0}$. We
+illustrate this in Fig.~\ref{fig:horizon_2201_2201} by plotting the amplitude of
+the second order $\Psi_{0}$ for the $\begin{pmatrix}
+    220+ \\
+    220+
+\end{pmatrix}$ QNM, divided by the amplitudes of the linear modes at null
+infinity for normalization.
+
+\begin{figure}[!h]
+    \includegraphics[width=\linewidth]{
+        Plots/quadratic_2201_2201_hor_abs_++.pdf
+    }
+    \includegraphics[width=\linewidth]{
+        Plots/quadratic_2201_2201_hor_phase_++.pdf
+    }
+    \caption{Magnitude (top) and phase (bottom) of the amplitude ratio at the
+    horizon for the QQNM $\begin{pmatrix}
+        220+ \\
+        220+
+    \end{pmatrix}$, using spin-weighted spherical (blue dots) and spheroidal (green
+    dots) harmonics}
+    \label{fig:horizon_2201_2201}
+\end{figure}
+
+\subsection{Parity of linear and quadratic quasinormal modes}
+
+In this section we will discuss the relationship between the positive and negative
+frequency modes used in QNM analysis to even-parity (polar) and odd-parity (axial)
+modes. First, we note that the parity transformation $P_{-}: (\theta, \phi) \to (
+\pi - \theta, \phi + \pi)$ is a symmetry of the background Kerr spacetime.
+Furthermore, the QNM boundary conditions are also preserved by the parity operator,
+therefore QNMs are sent to QNMs.
+
+Consider a linear mode $L = (\ell,\,m,\,n,\,p)$ with amplitude
+$\mathcal{A}^{p}_{\ell m n}$. The parity transformation $P_{-}$ sends the waveform
+$h(\theta, \phi)$ to $\bar{h}(\pi - \theta, \phi+\pi)$ \cite{Boyle:2014ioa}, the
+waveform transforms as
+%
+\begin{align}
+     & \mathcal{A}^{p}_{\ell m n}e^{-i \omega^p_{\ell m n} u}{}_{-2}S_{\ell m}(\theta, \phi; a \omega^{p}_{\ell m n})                                         \\
+     & \to \bar{\mathcal{A}}^{p}_{\ell m n}e^{+i\bar{\omega}^p_{\ell m n} u}{}_{-2}\bar{S}_{\ell m}(\pi - \theta, \phi+\pi; a \omega^{p}_{\ell m n})\nonumber \\
+     & = (-1)^{\ell+m}\bar{\mathcal{A}}^{p}_{\ell m n}e^{-i\omega^{-p}_{\ell, -m ,n} u}{}_{-2}S_{\ell(-m)}(\theta, \phi; a \omega^{-p}_{\ell (-m) n})\,,
+\end{align}
+where we have used Eq.~(1) from the Letter to rewrite the frequency, and
+the following properties of spin weighted spheroidal harmonics~\cite{Vickers:2022ivk}:
+\begin{align}
+    {}_{s}\bar{S}_{\ell m}(\theta, \phi; a\omega)    & = (-1)^{s+m}{}_{-s}S_{\ell(-m)}(\theta, \phi; -a\bar{\omega}), \\
+    {}_{s}S_{\ell m}(\pi -\theta, \phi+\pi; a\omega) & = (-1)^{\ell}{}_{-s}S_{\ell m}(\theta, \phi; a\omega)\,.
+\end{align}
+Therefore, the parity transformation takes the $L=(\ell, m, n, p)$ mode with amplitude
+$\mathcal{A}^{p}_{\ell m n}$ to the mode $\bar{L}= (\ell, -m, n, -p)$ mode with amplitude
+$(-1)^{\ell+m}\bar{\mathcal{A}}^{p}_{\ell m n}$. We will refer to $\bar{L}$ as
+the conjugate mode of $L$. Furthermore, by taking a linear combination of the
+linear modes $L$ and its conjugate mode $\bar{L}$, we can construct solutions that
+are eigenvectors of the parity operator. In particular, the even parity sector is
+when the eigenvalue is $(-1)^{\ell+m}$, and the odd parity sector is when the
+eigenvalue is $(-1)^{\ell+m+1}$. The sign comes because the even and odd parity sectors
+are traditionally separated using the sign arising from the reversal of orientation
+rather than the parity operator $P_{-}$, giving rise to these signs.
+
+Consequently, if we have the combination of $L=(\ell, m, n, p)$ and $\bar{L}=(\ell
+, -m, n, -p)$ modes with amplitudes $\mathcal{A}_{\ell m n}^{p}=\bar{\mathcal{A}}
+_{\ell(-m)n}^{-p}$, then combination of modes is even. If, on the other hand, $\mathcal{A}
+_{\ell m n}^{p}= -\bar{\mathcal{A}}_{\ell(-m)n}^{-p}$, the combination of modes
+is odd.
+
+Consequently, an even or odd combination of pairs of linear modes $L_{1}$,
+$\bar{L}_{1}$, and $L_{2}$, $\bar{L}_{2}$ gives rise to 4 quadratic modes that
+arise from their cross-terms: $(L_{1}; L_{2})$, $(L_{1}, \bar{L}_{2})$, $(\bar{L}
+_{1}; L_{2})$ and $(\bar{L}_{1}; \bar{L}_{2})$. Here each quadratic mode is
+contributed to by 3 channels. However, as we will see, not all 12 of the amplitude
+ratios are independent. The parity symmetry of the Kerr background will reduce
+it to 6 independent quadratic ratios.
+
+{\it Parity symmetry for quadratic amplitude ratios.---} Let us now use the
+parity symmetry to relate amplitude ratios. Consider $Q =
+\begin{pmatrix}
+    \ell_{1} & m_{1} & n_{1} & p_{1} \\
+    \ell_{2} & m_{2} & n_{2} & p_{2}
+\end{pmatrix}_{++}$, a quadratic mode with frequency $\omega_{Q}$ produced using
+the channel $(+, +)$. While the quadratic modes do not have spheroidal harmonic angular
+dependence anymore, the strain at infinity can be decomposed into spheroidal
+harmonics, so that the quadratic strain $h$ from this mode is given by
+\begin{equation}
+    \label{eq:quadratic-1-2}h_{Q}= \sum_{\ell^\prime}\mathcal{A}_{1}\mathcal{A}_{2}
+    R^{Q,\ell^\prime}_{++}\;{}_{-2}S_{\ell^\prime (m_1+m_2)}(\theta, \phi; a\omega
+    _{Q}) e^{-i\omega_Q u}\,.
+\end{equation}
+Where $R^{Q,\ell^\prime}_{++}$ is the amplitude ratio for the quadratic mode Q with
+child harmonics $(\ell^{\prime}, m_{1}+ m_{2})$ with the $(+, +)$ channel,
+$\mathcal{A}_{1}$ is the amplitude of the mode $(\ell_{1}, m_{1}, n_{1}, p_{1})$
+and $\mathcal{A}_{2}$ is the amplitude of the mode
+$(\ell_{2}, m_{2}, n_{2}, p_{2})$. Under a parity transformation, the linear
+modes transform to $(\ell_{1}, -m_{1}, n_{1}, -p_{1})$ and
+$(\ell_{2}, -m_{2}, n_{2}, -p_{2})$ with amplitudes
+$(-1)^{\ell_1+m_1}\bar{A}_{1}$ and $(-1)^{\ell_2+m_2}\bar{A}_{2}$ respectively. Furthermore,
+under the parity transformation, the quadratic mode~\eqref{eq:quadratic-1-2}
+transforms to the quadratic mode $\bar{Q}=
+\begin{pmatrix}
+    \ell_{1} & -m_{1} & n_{1} & -p_{1} \\
+    \ell_{2} & -m_{2} & n_{2} & -p_{2}
+\end{pmatrix}_{++}$. We will refer to $\bar{Q}$ as the conjugate mode of $Q$.
+\begin{align}
+    h_{\bar{Q}}= \sum_{\ell^\prime} & (-1)^{\ell^\prime + m_1+m_2}\nonumber                                                                                                                                         \\
+                                    & \times \bar{R}^{Q,\ell^\prime}_{++}\bar{\mathcal{A}}_{1}\bar{\mathcal{A}}_{2}e^{-i \omega_{\bar{Q}} u}{}_{-2}S_{\ell^\prime, -(m_1+m_2)}(\theta, \phi; a\omega_{\bar{Q}})\, .
+\end{align}
+Dividing the amplitude of this quadratic mode by the amplitudes of the linear
+modes gives us the coupling coefficient $R^{\bar{Q},\ell^\prime}_{++}$ for the
+$\bar{Q}$ mode, namely that
+\begin{equation}
+    \label{eq:mirror-coupling-coefficient}R^{\bar{Q}, \ell^\prime}_{++}= (-1)^{\ell^\prime
+    + \ell_1 + \ell_2}\bar{R}^{Q, \ell^\prime}_{++}\,.
+\end{equation}
+Similarly, the above analysis applies to any channel $(c_{1}, c_{2})$, giving us
+\begin{equation}
+    R^{\bar{Q}, \ell^\prime}_{c_1 c_2}= (-1)^{\ell^\prime + \ell_1 + \ell_2}\bar{R}
+    ^{Q, \ell^\prime}_{c_1 c_2}\,.
+\end{equation}
+Furthermore, note that while we used the spheroidal basis for this analysis, Eq.~\eqref{eq:mirror-coupling-coefficient}
+is valid even for the amplitude ratio computed using the spin-weighted spherical
+harmonic basis. Thus, the amplitude ratio of a quadratic mode can be expressed in
+terms of the amplitude ratio of its conjugate mode.
+
+\subsection{Additional SNR plots}
+% In this section, we provide additional SNR plots for various QQNMs. Following the
+% main text, we still consider two scenarios: For CE, we assume a binary system
+% with a total mass of $100M_{\odot}$ and a luminosity distance of 410 Mpc. For LISA,
+% we set $M_{\rm tot}=8\times 10^{6}M_{\odot}$ at a redshift of $z=1$.
+% \begin{figure*}
+%     \centering
+%     \includegraphics[width=\columnwidth]{Plots/snr_ce_220_220_q_chieff.pdf}
+%     \includegraphics[width=\columnwidth]{Plots/snr_lisa_220_220_q_chieff.pdf}
+%     \caption{The SNR of $\begin{pmatrix}
+%         2, & 2, & 0, & + \\
+%         2, & 2, & 0, & +
+%     \end{pmatrix}$, assuming CE (left) and LISA (right).}
+%     \label{fig:SNR_2201_2201}
+% \end{figure*}
+
+% Figure \ref{fig:SNR_2201_2201} focuses on the QQNM $\begin{pmatrix}
+%     2, & 2, & 0, & + \\
+%     2, & 2, & 0, & +
+% \end{pmatrix}$, as studied in \cite{Yi:2024elj}. Unlike their Fig.~6, where the
+% SNR peaks at $q\gtrsim 2$, our calculation shows that it decreases monotonically
+% with $q$. This quadratic mode is within the detectable range of both detectors.
+
+% \begin{figure*}
+%     \centering
+%     \includegraphics[width=\columnwidth]{Plots/snr_ce_440_2-20_q_chieff.pdf}
+%     \includegraphics[width=\columnwidth]{Plots/snr_lisa_440_2-20_q_chieff.pdf}
+%     \caption{The SNR of $\begin{pmatrix}
+%         4, & 4,  & 0, & + \\
+%         2, & -2, & 0, & -
+%     \end{pmatrix}$, assuming CE (left) and LISA (right).}
+%     \label{fig:SNR_4401_2-20-1}
+% \end{figure*}
+
+% Figure \ref{fig:SNR_4401_2-20-1} considers $\begin{pmatrix}
+%     4, & 4,  & 0, & + \\
+%     2, & -2, & 0, & -
+% \end{pmatrix}$. The SNR increases with $\chi_{\rm eff}$, and becomes the maximum
+% at $q\sim 4.5$. While this mode might be weak for CE, it is still detectable with
+% LISA.
+
+Figure \ref{fig:SNR_3301_2201_mass}
+shows the SNR dependence of $\begin{pmatrix}
+    3, & 3,  & 0, & + \\
+    2, & 2, & 0, & +
+\end{pmatrix}$ on progenitor binaries' total mass $M_{\rm tot}$, with
+$q=2.75,\chi_{\rm eff}=0.9$. For CE, we choose $D_{L}=410$ Mpc, while for LISA we
+set $z=1$.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=\linewidth]{Plots/snr_lisa_330_2-20_q_chieff.pdf}
+%     \caption{The SNR of $\begin{pmatrix}
+%         3, & 3,  & 0, & + \\
+%         2, & -2, & 0, & -
+%     \end{pmatrix}$, assuming LISA.}
+%     \label{fig:SNR_3301_2-20-1}
+% \end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Plots/snr_lisa_330_220_mass.pdf}
+    \includegraphics[width=\linewidth]{Plots/snr_ce_330_220_mass.pdf}
+    \caption{The SNR dependence of $\begin{pmatrix}
+        3, & 3,  & 0, & + \\
+        2, & 2, & 0, & +
+    \end{pmatrix}$ on progenitor binaries' total mass $M_{\rm tot}$, using LISA
+    (top) and CE (bottom), with $q=2.75,\chi_{\rm eff}=0.9$. For CE, we choose $D
+    _{L}=410$ Mpc, while for LISA we set $z=1$.}
+    \label{fig:SNR_3301_2201_mass}
+\end{figure}
+
+    Figure \ref{fig:330+_220+_SNR_2D_LISA} shows the SNR dependence of $\begin{pmatrix}
+    3, & 3,  & 0, & + \\
+    2, & 2, & 0, & +
+    \end{pmatrix}$ on $q$ and $\chi_{\rm eff}$, using LISA with $M_{\rm tot}=8\times 10^6M_\odot$ and a redshift of 1. The optimal binary configuration remains $q\sim 2.75$ and maximally positive $\chi_{\rm eff}$, as in CE.
+
+    \begin{figure}[tb]
+        \centering
+       {\includegraphics[width=\linewidth,clip=true]{Plots/snr_lisa_330_220_q_chieff.pdf}}
+        \caption{The SNR dependence of the QQNM, $\begin{pmatrix}
+            3, & 3, & 0, & + \\
+            2, & 2, & 0, & +
+        \end{pmatrix}$, on progenitor binaries' mass ratio $q$ and effective
+        spin $\chi_{\rm eff}$, assuming LISA. The binary systems have a total mass of $8\times 10^{6}M_{\odot}$ and a redshift of 1. }
+        \label{fig:330+_220+_SNR_2D_LISA}
+    \end{figure}
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=\linewidth]{Plots/snr_lisa_330_2-20_mass.pdf}
+%     \includegraphics[width=\linewidth]{Plots/snr_ce_330_2-20_mass.pdf}
+%     \caption{The SNR dependence of $\begin{pmatrix}
+%         3, & 3,  & 0, & + \\
+%         2, & -2, & 0, & -
+%     \end{pmatrix}$ on progenitor binaries' total mass $M_{\rm tot}$, using LISA
+%     (top) and CE (bottom), with $q=2.75,\chi_{\rm eff}=0.9$. For CE, we choose $D
+%     _{L}=410$ Mpc, while for LISA we set $z=1$.}
+%     \label{fig:SNR_3301_2-20-1_mass}
+% \end{figure}

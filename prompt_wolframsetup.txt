@@ -1,0 +1,26 @@
+I'm starting a new research project of re-Deriving second order Teukolsky equations, and hopefully proceed to deriving 3rd order Teukolsky euqations using the current formalism. nonlinear_Teukolsky/arXiv-2401.15516v2.tar.gz is a paper that explains the formalism. nonlinear_Teukolsky/arXiv-2410.14529v3.tar.gz and nonlinear_Teukolsky/arXiv-2508.13294v2.tar.gz several nontrivial calculations based on the formalism. The main focus of the broad scope of this project is still focused on things like nonlinear_Teukolsky/arXiv-2401.15516v2.tar.gz.
+
+As a first step in this is setting up necessary wolfram Mathematica code bases for the relevant derivations. This requires careful understanding and advanced uses of wolfram langauge, and the deep understanding of general relativity, especially the Newman-Penrose formalism, for developing the derivations detailed in nonlinear_Teukolsky/arXiv-2401.15516v2.tar.gz
+
+- The scope of this current conversation is a bird-eye view of the entire project. Establishing a framework for the future infrastructure. Not the very details of particular calculations. Besure to set up the repo in such a way to enable and facilitate future development. The actual development of reproducing second order Teukolsky and proceeding to third order Teukolsky will cost approximately 3 months of intense development, trial-and-error, and debug, making use hundreds of long-running agent conversations.
+- I already have wolfram script installed and activated:@/Users/bytedance/.cursor/projects/Users-bytedance/terminals/1.txt:11-20 
+- Some good past references of wolfram language codes:
+  - https://github.com/JLRipley314/2nd-order-teuk-derivations 
+  - all repos in BlackHolePerturbationToolkit https://github.com/orgs/BlackHolePerturbationToolkit/repositories 
+- For the physics part, first unzip the papers, understand them, then trace back the references and try to understand as much as you can within reasonable context budget (I expect ~10 sessions of 200k context-window-summarizations would be needed to read through necessary background and taking notes to knowledge folder. Especially some good books like Chandrasekhar's)
+- For the mathematica coding part, I believe you are not super familiar with all the technical details of symbolic calculations. Have a deep dive into the mathematica documentation, carefully read good examples, understand at least all the functions and technics used in the above references of wolfram language codes. I expect also ~10 sessions of 200k context-window-summarizations would be needed to try-and-learn, and take notes of wolfram language techniques.
+- Once the physics part and the mathematica coding part is done, and a good amount of knowledge is dumped in the knowledge folder (with super clean dir structure for the ease of quickly identifying the needed knowledge once a utility is raised), The actual setup work can be started: Now carefully read the each and every step of the derivation in nonlinear_Teukolsky/arXiv-2401.15516v2.tar.gz. Do not work in a hurry implementing the derivations right now. Remember, the scope of current agent conversation is establishing a framework of infrastructure, i.e. infra of infra of the actual work. Focus on how to establish a workflow so that the future development is smooth and rigorous. A good amount of wolfram language code should be written and carefully tested. But they should be utility and infra (actually infra of infra) functions and scripts, that you identify as needed by having established a whole understanding of the entire project.
+
+
+----
+
+The above is some un-structured words about the setup I want to make for the nonlinear-Teukolsky equation project. The text is written by a human and may not be accurately understood by future LLM agent that execute the wolfram infra framework setup work. Carefully understand what the above paragraphs mean, by actually follow some steps and unzip/read/execute relevant documents and codes. Once a full picture is clear, re-read the above un-structured words, understand the project depicted by the human, then re-express them in a more structured, clear words. 
+
+That re-expressed, more structured, clear words would be regarded as the actual intention of this stage in the big project.
+
+----
+
+Based on intention, write a plan @nonlinear_Teukolsky/instructions_wolframsetup.md that split the goal into executable milestones, tasks, steps, with individual steps being stuff verifiable in a few agent steps. The plan should maximize the agent work quality. Refer to @spark_deployment/instructions.md@durov_code_translation_multi_agent/instructions.md @warp_differentiable_NR/instructions.md @Feishu_Merlin_MCP_backup/instructions.md for examples. (this project will be executed by single-agent only, ignore the multi-agent part of the demo instructions)
+
+After the the plan is made, go ahead and execute the work following the plan @nonlinear_Teukolsky/instructions_wolframsetup.md , NEVER end the conversation. Execute jobs slowly one by one, focus on one task/step at a time. Fully execute the entire plan
+

@@ -1,0 +1,615 @@
+\documentclass[aps, prl, twocolumn, nofootinbib, superscriptaddress]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{booktabs, array}
+\usepackage[T1]{fontenc}
+
+% \usepackage{caption}
+\usepackage[caption=false]{subfig}
+\usepackage{tikz}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{multirow}
+\usepackage{makecell}
+% \usepackage[dvipsnames, usenames]{xcolor}
+
+\definecolor{linkcolor}{rgb}{0.0,0.3,0.5}
+\usepackage[
+    hypertexnames=false,
+    unicode,
+    colorlinks=true,
+    linkcolor=linkcolor,
+    citecolor=linkcolor,
+    filecolor=linkcolor,
+    urlcolor=linkcolor,
+    pdfusetitle
+]{hyperref}
+\usepackage{orcidlink}
+
+\newcommand{\sizheng}[1]{\textcolor{blue}{#1}}
+\newcommand{\neev}[1]{{\color{red} #1}}
+\newcommand{\red}{\textcolor{red}}
+
+\newcommand{\rmd}{\mathrm{d}}
+\newcommand{\thorn}{\text{\th}}
+\newcommand{\etal}{\textit{et al.\ }}
+
+\newcommand{\Perimeter}{\affiliation{Perimeter Institute for Theoretical Physics, Waterloo, ON N2L2Y5, Canada}}
+
+
+\graphicspath{./Plots}
+\begin{document}
+    \title{Quadratic Mode Couplings in Rotating Black Holes and Their
+    Detectability}
+    \author{Neev Khera \orcidlink{0000-0003-3515-2859}}
+    \email{nkhera@tsinghua.edu.cn}
+    \affiliation{Department of Physics, University of Guelph, Guelph, Ontario, Canada N1G 2W1}
+    \affiliation{Department of Astronomy, Tsinghua University, Beijing 100084, China}
+    \author{Sizheng Ma \orcidlink{0000-0002-4645-453X}}
+    \email{sma2@perimeterinstitute.ca}
+    \Perimeter
+    \author{Huan Yang \orcidlink{0000-0002-9965-3030}}
+    \email{hyangdoa@tsinghua.edu.cn} \affiliation{Department of Astronomy, Tsinghua University, Beijing 100084, China}
+    \date{September 2024}
+    \begin{abstract}
+        Quadratic quasinormal modes encode fundamental properties of black hole spacetimes.
+        They are also one of the key ingredients of nonlinearities of General
+        Relativity in the ringdown stage of binary black hole coalescence. In this
+        work, we classify all possible quadratic coupling channels of
+        quasinormal modes for a generic Kerr black hole, and use a frequency-domain
+        pseudospectral code with hyperboloidal slicing to calculate these couplings.
+        After accounting for all the channels in systems with reflection
+        symmetry, our results become consistent with those extracted from numerical
+        simulations and time-domain fits. 
+        This agreement provides a compelling example demonstrating the success of black hole second-order perturbation theory.
+        We also explore potential applications of our calculations in future ringdown data analysis by carrying out a detectability survey for various quadratic modes. We find that a few of them are observationally relevant for third-generation
+        ground-based detectors like Cosmic Explorer, as well as the space-borne detector
+        LISA (Laser Interferometer Space Antenna). 
+        % we report a general formalism to classify and calculate nonlinear coupling coefficients for quadratic quasinormal modes in a Kerr background. This formalism is based on a frequency domain pseudospectral code to solve nonlinear Teukolsky equation in hyperboloidal slicing, so that complete description of mode couplings for various black hole spin is now available. We present  results for all $\ell=2$ mode and also a few leading higher $\ell$ modes. With these theoretical information we also make forecast for the detectability of quadratic modes for Cosmic Explorer as an example of third-generation ground-based detectors  and the space-borne detector LISA (Laser Interferometer Space Antenna), for black hole binaries with various spins and component masses.
+        %  \begin{itemize}
+        %       \item We calculate nonlinear coupling coefficients for nonlinear quasinormal modes in a Kerr background, including conjugated channels which has been missed
+        %      \item We use a frequency domain pseudospectral code to solve nonlinear Teukolsky equation in hyhperboloidal slicing numerically.
+        %     \item We make forcast of the detectability using ET/CE and LISA based on the mode coupling coefficients.
+        %\end{itemize}
+    \end{abstract}
+    \maketitle
+
+    % \textcolor{PineGreen}{
+    % \begin{itemize}
+    %     % \item[$\square$] TODO: do we want to call \cite{Ma:2024qcv} Paper I?
+    %     \item[$\square$] TODO: my current convention: using $(l,,m,n,p)$ to refer to a physical QNM entity , while using $\omega_{lmn}^p$ to stand for its frequency value
+    %     % \item [$\square$] TODO: add fitting formulas
+    %     % \item [$\square$] TODO: mention detectability in the title?
+    % \end{itemize}
+    % }
+
+    \section{Introduction}
+    \label{sec:introduction} Black hole (BH) ringdown after binary BH
+    coalescence encodes key information about the spacetime of the final BH
+    \cite{Berti:2009kk,Konoplya:2011qq,Berti:2018vdi}, as well as the binary's inspiral
+    properties, such as the mass ratio, spins, etc~\cite{London:2014cma,London:2018gaq,Hughes:2019zmt,Cheung:2023vki,Pacilio:2024tdl,MaganaZertuche:2024ajz}.
+    Theoretically, it is important to characterize various linear and non-linear
+    signals in the ringdown stage and their connection to the inspiral
+    parameters, as predicted by General Relativity (GR). In particular, understanding
+    nonlinear signals not only enables direct tests of nonlinearities in GR, but
+    also allows more theoretically meaningful ringdown fits at earlier times. This
+    is particularly important for data analysis, as fitting the ringdown from
+    earlier times generally leads to a higher signal-to-noise ratio (SNR).
+
+    Among various BH nonlinearities
+    \cite{Mitman:2022qdl,Cheung:2022rbm,Ma:2022wpv,Zhu:2024rej,Redondo-Yuste:2023seq,Cheung:2023vki,Zhu:2024dyl,May:2024rrg,Khera:2023oyf,Ma:2024qcv,Bucciotti:2024zyp,Bucciotti:2024jrv,Bourg:2024jme,Redondo-Yuste:2023ipg,Sberna:2021eui,BenAchour:2024skv,Perrone:2023jzq,Kehagias:2023ctr},
+    quadratic quasinormal modes (QQNMs) stand out due to their conceptual simplicity
+    and their potential observability using current ringdown fitting techniques \cite{Carullo:2019flw,Isi:2021iql,Siegel:2023lxl,Siegel:2024jqd,Capano:2021etf,Wang:2023xsy,Ma:2023vvr,Ma:2023cwe}.
+    QQNMs have been identified by fitting numerical time-domain simulation data
+    at infinity
+    \cite{Mitman:2022qdl,Cheung:2022rbm,Ma:2022wpv,Zhu:2024rej,Redondo-Yuste:2023seq,Cheung:2023vki}
+    and on the BH horizon \cite{Khera:2023oyf}. However, a complete and accurate
+    characterization of the modes relies on frequency domain methods, which is the
+    focus of this work.
+
+    Along with an earlier work \cite{Ma:2024qcv} (hereafter Paper I), we develop
+    two independent frequency-domain methods to handle QQNMs for {\it generic}
+    Kerr BHs. In Paper I, we analytically reconstructed the metric and solved
+    the frequency-domain second-order Campanelli–Lousto-Teukolsky equation
+    \cite{Campanelli:1998jv} along a complex contour. Alternatively, in this
+    paper, we adopt the reduced second-order Teukolsky equation \cite{Green:2019nam,soton469806}
+    and use the pseudo-spectral method to numerically assemble its source term.
+    Subsequently, we solve the equation spectrally in hyperboloidal slicing \cite{Zenginoglu:2011jz,Zenginoglu:2007jw,PanossoMacedo:2024nkw}.
+    Both methods generate consistent results for the coupling coefficient of the
+    prograde mode $\ell=m=2,n=0$ for BH spins $\chi \in [0,0.95]$. Furthermore, we extend our discussions in Paper I by providing a comprehensive classification of all possible mode-coupling
+    channels that contribute to the same frequency of quadratic modes. This classification allows us to
+    resolve the disagreement between our previous QQNM calculations in Paper I and numerical simulations. 
+
+    % \red{We classify different channels of mode couplings (in particular, the mirror-mode channel) and relate them to linear modes with different mirror symmetries. This helps to resolve discrepancies in comparisons with time-domain simulation results, which depend on the initial data.}
+
+    Leveraging the recent ringdown surrogate model\footnote{See also
+    \cite{MaganaZertuche:2024ajz}.} \cite{Pacilio:2024tdl}, we discuss potential applications of our calculations in future ringdown data analysis. As an example, we carry out a parameter survey to forecast the SNRs of several
+    quadratic modes measured by Cosmic Explorer
+    (CE) and Laser Interferometer Space Antenna (LISA) \cite{Baker:2019nia,Evans:2021gyd}, complementing the recent study by
+    Yi \etal \cite{Yi:2024elj}. Our findings indicate that multiple QQNMs are relevant for future ringdown analysis. 
+    
+    Throughout this work we adopt the geometric unit by setting $G=c=1$. Complex
+    conjugates are represented by overlines. We use $(l,m,n,p)$ to stand for a QNM, where $p={\rm sgn}({\rm Re}(\omega))$; and $\omega$ to denote frequency values.
+    % We refer readers to Appendix A of \cite{Giesler:2024} for a brief summary of different QNM notations.
+    Due to the reflection symmetry of Kerr, QNMs come in pairs with frequency values related via
+    \begin{align}
+        \omega^{p}_{\ell mn}=-\bar{\omega}^{-p}_{\ell-mn}, \label{eq:qnm_kerr_symmetry}
+    \end{align}
+    where modes with $(m,p)$ and $(-m,-p)$ (and the same
+    $l,n$) are mirrors of each other.
+
+    \section{QQNMs with hyperboloidal slicing}
+    QNMs are known to diverge at spatial infinity and at the bifurcate horizon.
+    While this divergence poses no physical issue because they do not lie in the
+    region where the QNMs are a good approximation, it can cause numerical challenges.
+    In Paper I, we deal with the divergence by using the complex plane approach.
+    Here, we adopt an alternative method---hyperboloidal time slicing---which
+    avoids the problematic regions. This enables direct numerical treatments of
+    the reduced second-order Teukolsky equation \cite{Green:2019nam,soton469806}
+    \begin{align}
+        \mathcal{T}\left[\Psi_{4}^{(2)}\right] = S_{4}^{(2)}. \label{eq:second_order_Teukolsky_eqn}
+    \end{align}
+    Using the hyperboloidal slicing, it has been shown that QNMs are eigenvectors
+    of the non-normal time evolution operator~\cite{Jaramillo:2020tuu}. The
+    separability of the Teukolsky equation can be used to find the eigenvectors
+    in a more efficient way, as shown in~\cite{Ripley:2022ypi}.
+
+
+    To obtain the source term $S_{4}^{(2)}$, we take a different approach from the
+    analytic treatment used in Paper I---here, the source is computed
+    numerically from the Einstein Tensor. Specifically, we consider the
+    second-order perturbation of the metric
+    \begin{equation}
+        g_{ab}= g^{\circ}_{ab}+ \epsilon h_{ab}^{(1)}+ \epsilon^{2}h_{ab}^{(2)}+
+        \mathcal{O}\left(\epsilon^{3}\right)\,,
+    \end{equation}
+    where $\epsilon$ is a book-keeping parameter that counts the orders. The Einstein
+    Tensor, as a functional of the metric, can then be expanded as
+    \begin{align}
+        G_{ab}[g_{ab}] = & \epsilon G_{ab}^{(1)}[h_{ab}^{(1)}] + \epsilon^{2}G_{ab}^{(1)}[h_{ab}^{(2)}] + \epsilon^{2}G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}] \notag \\
+                         & +\mathcal{O}\left(\epsilon^{3}\right)\,,
+    \end{align}
+    where $G_{ab}^{(1)}$ and $2 G_{ab}^{(2)}$ are the first and second functional
+    derivatives of the Einstein Tensor with respect to the metric. To first
+    order, we take the GW strain to be a sum of QNMs. We solve for
+    $h_{ab}^{(1)}$ by numerically computing the Hertz potential for QNMs in the
+    Outgoing Radiation Gauge (ORG), using the separation technique described in~\cite{Ripley:2022ypi}.
+    Note that for a QNM with frequency $\omega$, $h_{ab}^{(1)}$ will have both frequencies
+    $\omega$ and $-\bar{\omega}$, which comes from the complex conjugations
+    necessary to make $h_{ab}^{(1)}$ real.
+
+    Next, by imposing Einstein's equations at second order, we get the equation
+    \begin{equation}
+        \label{eq:Einstein-2}G_{ab}^{(1)}[h_{ab}^{(2)}] = - G_{ab}^{(2)}[h_{ab}^{(1)}
+        , h_{ab}^{(1)}]\,,
+    \end{equation}
+    thus $h_{ab}^{(2)}$ satisfies the linearized Einstein equations with
+    $- G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}]/8\pi$ acting as the effective
+    stress-energy tensor at this order. After computing $G_{ab}^{(2)}[h_{ab}^{(1)}
+    , h_{ab}^{(1)}]$ from the linearized metric $h_{ab}^{(1)}$, we convert it to
+    the source $S_{4}^{(2)}$ for $\Psi_{4}^{(2)}[h_{ab}^{(2)}]$ in Eq.~\eqref{eq:second_order_Teukolsky_eqn}.
+    Note that while Eq.~\eqref{eq:Einstein-2} only provides the source for the part
+    of $\Psi_{4}$ that depends linearly on $h_{ab}^{(2)}$, in ORG quadratic
+    contribution to $\Psi_{4}^{(2)}$ from $h_{ab}^{(1)}$ vanishes.
+
+    Finally, we numerically solve the Teukolsky equations with no-incoming boundary
+    conditions to obtain $\Psi_{4}^{(2)}$ and $\Psi_{0}^{(2)}$ for the quadratic
+    modes. More details can be found in the Supplementary Material.
+
+    % \textcolor{red}{Original version}
+
+    % QNMs are known to diverge at spatial infinity and at the bifurcate horizon. While this divergence poses no physical issue, as these regions lie outside the domain where QNMs provide a good approximation of the spacetime, it does cause numerical challenges.
+    % In Paper I, we deal with the divergence by using the complex plane approach.
+    % Here, we adopt an alternative method --- hyperboloidal time slicing --- which renders the QNMs finite in the problematic regions. All quantities are then expanded in Chebyshev polynomials radially and spin-weighted spherical harmonics in the angular directions. Multiplications are performed using fast transforms from the spectral basis to a grid. All results in this paper are with the radial expansion truncated at degree $n_{\text{max}}=63$, the spherical harmonic expansion truncating at $\ell_{\text{max}}=31$ and with 256 bit floating point numbers from the \texttt{MultiFloats} librar~\cite{MultiFloats}.
+
+    % Using a hyperboloidal approach, it has been shown that QNMs are eigenvectors of the non-normal time evolution operator~\cite{Jaramillo:2020tuu}. The separability of the Teukolsky equation can be used to find the eigenvectors in a more efficient way, as shown in~\cite{Ripley:2022ypi}.
+    % To solve the quadratic mode, we go to second order in perturbation theory so that the metric is of the form
+    % \begin{equation}
+    %     g_{ab} = g^\circ_{ab} + \epsilon h_{ab}^{(1)} + \epsilon^2 h_{ab}^{(2)} + \mathcal{O}\left(\epsilon^3\right)\,,
+    % \end{equation}
+    % where $\epsilon$ is a book-keeping parameter that counts the orders.
+    % The Einstein Tensor, as a functional of the metric, can then be expanded as
+    % \begin{align}
+    %     G_{ab}[g_{ab}] = &\epsilon G_{ab}^{(1)}[h_{ab}^{(1)}] + \epsilon^2 G_{ab}^{(1)}[h_{ab}^{(2)}] + \epsilon^2G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}] \notag \\
+    %     &+\mathcal{O}\left(\epsilon^3\right)\,,
+    % \end{align}
+    % where $G_{ab}^{(1)}$ and $2 G_{ab}^{(2)}$ are the first and second functional derivatives of the Einstein Tensor with respect to the metric. To first order, we take $h_{ab}^{(1)}$ to be a sum of QNMs. We solve for $h_{ab}^{(1)}$  by solving for the Hertz potential for QNMs using the separation technique described in~\cite{Ripley:2022ypi}.  Next, we perform metric reconstruction in the Outgoing Radiation Gauge (ORG) for the Hertz potential. Note that for a QNM with frequency $\omega$,  $h_{ab}^{(1)}$ will have both frequencies $\omega$ and $-\bar{\omega}$, which comes from the complex conjugations necessary to make $h_{ab}^{(1)}$ real. Next, by imposing Einstein's equations to second order, we get the equation
+    % \begin{equation}
+    %     \label{eq:Einstein-2}
+    %     G_{ab}^{(1)}[h_{ab}^{(2)}] = - G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}]\,,
+    % \end{equation}
+    % and therefore $h_{ab}^{(2)}$ satisfied the linearized Einstein equations with $- G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}]/8\pi$ acting as the effective stress-energy tensor at this order. Consequently, the linearized  Weyl scalars $\Psi_4^{(2)}[h_{ab}^{(2)}]$ or  $\Psi_0^{(2)}[h_{ab}^{(2)}]$ satisfy the Teukolsky equation with an effective source. Therefore, we compute $G_{ab}^{(2)}[h_{ab}^{(1)}, h_{ab}^{(1)}]$ from the linearized metric, and then we solve Teukolsky equations with the no-incoming boundary conditions numerically in the hyperboloidal approach to obtain $\Psi_4^{(2)}$ and $\Psi_0^{(2)}$ for the quadratic modes. For more details on the numerical approach are in the supplementary material.
+
+    \section{Classification of mode couplings}
+    Quadratic coupling channels can be viewed in two perspectives. The first 
+    traces the relationship from linear parent modes to quadratic daughter modes.
+    Consider two linear QNMs $(\ell_{1},m_{1},n_{1},p_{1})$ and $(\ell_{2},m_{2},
+    n_{2},p_{2})$, with strain amplitudes $A_{1}$ and $A_{2}$.
+    The corresponding linearized metric $h_{ab}^{(1)}$ has four frequency components
+    $\omega_{\ell_1m_1n_1}^{p_1}$, $-\bar{\omega}_{\ell_1m_1n_1}^{p_1}$, $\omega_{\ell_2m_2n_2}
+    ^{p_2}$, and $-\bar{\omega}_{\ell_2m_2n_2}^{p_2}$, with the amplitudes $A_{1}$,
+    $\bar{A}_{1}$, $A_{2}$ and $\bar{A}_{2}$, generated by the frequency pairs of the linear modes $(\ell_{1}, m_{1}, n_{1}, p_{1})$ and $(\ell_{2}, m_{2}, n_{2}, p_{2})$.
+    Consequently, the source term in Eq.~\eqref{eq:Einstein-2} yields four quadratic
+    frequencies:
+    \begin{align}
+        \omega_{\ell_1m_1n_1}^{p_1}+\omega_{\ell_2m_2n_2}^{p_2},        &  & \omega_{\ell_1m_1n_1}^{p_1}-\bar{\omega}_{\ell_2m_2n_2}^{p_2}, \notag        \\
+        -\bar{\omega}_{\ell_1m_1n_1}^{p_1}+\omega_{\ell_2m_2n_2}^{p_2}, &  & -\bar{\omega}_{\ell_1m_1n_1}^{p_1}-\bar{\omega}_{\ell_2m_2n_2}^{p_2}, \notag
+    \end{align}
+    with source terms proportional to the products $A_{1}A_{2}$, $A_{1}\bar{A}_{2}$,
+    $\bar{A}_{1}A_{2}$ and $\bar{A}_{1}\bar{A}_{2}$, respectively. This gives
+    rise to {\it four} distinct channels through which two linear QNMs can
+    generate QQNMs at different frequencies.
+
+    The first perspective, which maps two parent modes to four daughter modes,
+    is often practically inconvenient. Instead, it is more intuitive to adopt
+    the opposite viewpoint: \emph{given a certain QQNM frequency, what are its parent
+    modes?} To formalize this, we will use the following notation to denote a QQNM
+    frequency component:
+    \begin{align}
+        \begin{pmatrix}\ell_{1},&m_{1},&n_{1},&p_{1}\\ \ell_{2},&m_{2},&n_{2},&p_{2}\end{pmatrix}. \label{eq:QQNM_notation}
+    \end{align}
+    Its time and azimuthal dependence is expressed as:
+    \begin{align}
+        \sim e^{-i(\omega_{\ell_1,m_1,n_1}^{p_1}+\omega_{\ell_2,m_2,n_2}^{p_2} ) t}e^{i(m_1+m_2)\phi}.
+    \end{align}
+    This notation represents the set of all QQNMs with that frequency, including various channels, and is not restricted to fixed daughter spherical/spheroidal harmonic.
+    With this notation, several key observations can be made. First, QQNMs with
+    this frequency only appear in the $(m_{1}+m_{2})$ GW harmonics due to
+    the azimuthal angular selection rule. Second, different pairs of modes (up to exchange symmetry $1\leftrightarrow
+    2$) generally produce distinct frequencies. An exception occurs for Schwarzschild
+    BHs, where spherical symmetry makes QNM frequencies independent of $m$. Nonetheless,
+    different $(m_{1},m_{2})$ pairs indicate distinct coupling channels. The total
+    QQNM amplitude in a GW harmonic is the sum of all possible pairs $(m_{1},m_{2}
+    )$ with $m_{1}+m_{2}$ fixed.
+
+    The QQNM frequency in Eq.~\eqref{eq:QQNM_notation} is generated by four linear
+    QNMs:
+    \begin{align}
+        (\ell_{1},m_{1},n_{1},p_{1}), &  & (\ell_{1},-m_{1},n_{1},-p_{1}), \notag \\
+        (\ell_{2},m_{2},n_{2},p_{2}), &  & (\ell_{2},-m_{2},n_{2},-p_{2}), \notag
+    \end{align}
+    with respective strain amplitudes $A_{1}$, $A_{-1}$, $A_{2}$, and $A_{-2}$. It is
+    worth noting that while the frequency values of
+    $(\ell_{1},m_{1},n_{1},p_{1})$ and $(\ell_{1},-m_{1},n_{1},-p_{1})$ are
+    related via Eq.~\eqref{eq:qnm_kerr_symmetry}, their amplitudes $A_{\pm 1}$ are independent, except in nonprecessing systems, where reflection symmetry imposes
+    \begin{align}
+        A_{-1}=(-1)^{\ell_1}\bar{A}_{1}. \label{eq:nonprecessing_linear_amplitudes}
+    \end{align}
+    The four linear QNMs, coupled through the following four channels give rise
+    to the same QQNM frequency:
+    \begin{subequations}
+        \begin{align}
+             & (\ell_{1},m_{1},n_{1},p_{1}) \otimes (\ell_{2},m_{2},n_{2},p_{2}),     &  & ++, \label{eq:++_channel} \\
+             & (\ell_{1},m_{1},n_{1},p_{1}) \otimes (\ell_{2},-m_{2},n_{2},-p_{2}),   &  & +-,\label{eq:+-_channel}  \\
+             & (\ell_{1},-m_{1},n_{1},-p_{1}) \otimes (\ell_{2},m_{2},n_{2},p_{2}),   &  & -+,                       \\
+             & (\ell_{1},-m_{1},n_{1},-p_{1}) \otimes (\ell_{2},-m_{2},n_{2},-p_{2}), &  & --.
+        \end{align}
+    \end{subequations}
+    Below we will refer to them as $++$, $+-$, $-+$, and $--$, respectively. For
+    example, the $(+-)$ channel corresponds to the interaction where the linear mode
+    $(\ell_{2},-m_{2},n_{2},-p_{2})$ generates a frequency component $-\bar{\omega}
+    _{\ell_2-m_2n_2}^{-p_2}$ in the linearized metric, which is numerically
+    equal to $\omega_{\ell_2m_2n_2}^{p_2}$ due to Eq.~\eqref{eq:qnm_kerr_symmetry}.
+    This component then interacts with the frequency $\omega_{\ell_1m_1n_1}^{p_1}$
+    generated by the first linear mode $(\ell_{1},m_{1},n_{1},p_{1})$. Denoting
+    the strain amplitude of the QQNM
+    as $A_{Q}$ (using either the spherical or spheroidal basis), we have
+    \begin{align}
+        A_{Q}= & R_{++}A_{1}A_{2}+R_{+-}A_{1}\bar{A}_{-2}+R_{-+}\bar{A}_{-1}A_{2}\notag \\
+               & +R_{--}\bar{A}_{-1}\bar{A}_{-2}. \label{eq:AQ_Al}
+    \end{align}
+    where the coefficients $R$'s are fully determined by the dimensionless spin
+    of a Kerr BH, and the angular mode under consideration. Here we use
+    spin-weighted spherical/spheroidal harmonics as the mode basis to facilitate
+    direct comparison with previous results, such as those from numerical
+    relativity and from Paper I. Alternatively, modes can also be classified by
+    parity, see the Supplementary Material for more details.
+
+    For nonprecessing binaries, Eq.~\eqref{eq:AQ_Al} reduces to
+    \begin{align}
+        R^{\rm total}\equiv \frac{A_{Q}}{A_{1}A_{2}}= & R_{++}+(-1)^{\ell_2}R_{+-}\notag                                                       \\
+                                                      & +(-1)^{\ell_1}R_{-+}+(-1)^{\ell_1+\ell_2}R_{--}, \label{eq:total_ratio_non_precessing}
+    \end{align}
+    where we have used Eq.~\eqref{eq:nonprecessing_linear_amplitudes}. Notice that
+    the right-hand side (RHS) is an intrinsic property of a Kerr BH, independent
+    of the linear mode amplitudes. We define the RHS as the total amplitude ratio
+    $R^{\rm total}$, which characterizes the excitability of the QQNM.
+
+    The $(--)$ channel deserves more attention. We find that $R_{--}$ always vanishes
+    identically, regardless of the types of parent modes and the spin of the
+    Kerr BH. This result follows directly from the second-order Teukolsky equation
+    in Eq.~\eqref{eq:second_order_Teukolsky_eqn}, where the source $S_{4}^{(2)}$
+    takes the following form in ORG \cite{Ma:2024qcv}:
+    \begin{align}
+        S_{4}^{(2)}= (\ldots)^{(1)}\Psi_{4}^{(1)}+ (\ldots)^{(1)}\Psi_{3}^{(1)}+ (\ldots)^{(1)}\Psi_{2}^{(1)}. \label{eq:source_S4}
+    \end{align}
+    The structure of $S_{4}^{(2)}$ explicitly illustrates how two parent modes
+    couple. The first parent mode contributes the three Weyl scalars
+    $\Psi_{4}^{(1)}$, $\Psi_{3}^{(1)}$, and $\Psi_{2}^{(1)}$, which are then multiplied
+    by the terms contributed by the second parent mode (indicated in parentheses).
+    For a given linear QNM $(l,m,n,p)$, the expressions for $\Psi_{4}^{(1)}$,
+    $\Psi_{3}^{(1)}$, and $\Psi_{2}^{(1)}$ were analytically derived in Paper I \cite{Ma:2024qcv},
+    see Eqs.~(38), (42), and (46) therein. An intriguing feature emerges: all three
+    Weyl scalars contain only a single frequency component, $\omega_{lmn}^{p}$, with
+    no contribution from the $-\bar{\omega}_{lmn}^{p}$ frequency component
+    in the linearized metric that is associated with the mode $(\ell, m, n, p)$. As a result, the source in Eq.~\eqref{eq:source_S4}
+    contains no terms resulting from the product of two conjugated frequency components.
+
+    \section{Results and Comparisons}
+    The QQNM $\begin{pmatrix}
+        220+ \\
+        220+
+    \end{pmatrix}$ in the $l=m=4$ harmonic has been extensively discussed in the
+    literature \cite{Ma:2022wpv,Mitman:2022qdl,Cheung:2022rbm,Zhu:2024rej,Redondo-Yuste:2023seq,Bucciotti:2024zyp,Bucciotti:2024jrv,Bourg:2024jme,Ma:2024qcv}.
+    In particular, in Paper I, we found that the computed amplitude ratio, $R_{++}$ for the $(4,4)$ mode in Eq.~\eqref{eq:AQ_Al}, was
+    smaller than those extracted from numerical relativity
+    \cite{Zhu:2024rej,Redondo-Yuste:2023seq}. We speculated that the difference was
+    due to parity freedom in the parent modes (see Sec.~VI.~B in
+    \cite{Ma:2024qcv}). This was later confirmed in
+    \cite{Bucciotti:2024zyp,Bucciotti:2024jrv,Bourg:2024jme} for Schwarzschild
+    BHs. In this work, after classifying all mode-coupling channels, we revisit the
+    discrepancy for Kerr BHs.
+
+    \begin{figure}[!ht]
+        \centering
+        \includegraphics[width=\linewidth]{Plots/comparison_2201_2201_mag.pdf}
+        \includegraphics[width=\linewidth]{Plots/comparison_2201_2201_phase.pdf}
+        \caption{A comparison between the complex contour method (cyan dots,
+        from Paper I), time-domain numerical simulations (green, blue, and orange
+        dots, from Zhu \etal \cite{Zhu:2024rej}), and our current hyperboloidal
+        slicing method (gray, black, and magenta curves). The gray curve represents
+        the total amplitude ratio $R^{\rm total}$ for nonprecessing binaries [Eq.~\eqref{eq:total_ratio_non_precessing}];
+        the black curve corresponds to $R_{++}$ in Eq.~\eqref{eq:++_channel}; and
+        the magenta curve shows $R_{+-}$ in Eq.~\eqref{eq:+-_channel}. The mode
+        amplitudes extracted by Zhu \etal~\cite{Zhu:2024rej} used spin-weighted
+        spherical harmonics, while Paper I adopted spin-weighted spheroidal harmonics.
+        Here we use spin-weighted spheroidal harmonics to make a fair comparison
+        with Paper I. Results between these two angular bases differ by $\le 1\%$
+        (see Supplementary Material).}
+        \label{fig:ratio_comparison_2201_2201}
+    \end{figure}
+
+    As shown by the black solid lines in Fig.~\ref{fig:ratio_comparison_2201_2201},
+    we first compute the magnitude and phase of $R_{++}$ as functions of the
+    dimensionless spin $\chi$. Good agreement is observed with the results obtained
+    in Paper I, as represented by cyan dots. The magenta curves correspond to the
+    results for $R_{+-}$. Unlike $R_{++}$, the magnitude of $R_{+-}$ exhibits a weaker
+    and non-monotonic dependence on spin, and its value is smaller than that of
+    $R_{++}$ by a factor of $\sim7$.
+
+    For nonprecessing binaries, the total excitability of the QQNM is characterized
+    by $R^{\rm total}$ [Eq.~\eqref{eq:total_ratio_non_precessing}]. The gray
+    curves in Fig.~\ref{fig:ratio_comparison_2201_2201} show its dependence on spin.
+    For a Schwarzschild BH, $R^{\rm total}=0.1534e^{-0.06787i}$, in agreement
+    with the values reported in
+    \cite{Bucciotti:2024zyp,Bucciotti:2024jrv,Bourg:2024jme}. For Kerr BHs, the
+    results (for $R^{\rm total}$) extracted from numerical-relativity scattering
+    experiments \cite{Zhu:2024rej} are shown as green, blue, and orange dots in
+    Fig.~\ref{fig:ratio_comparison_2201_2201}. Our findings are consistent with
+    theirs.
+
+    We note that the values of $R$'s depend on the choice of angular basis ---
+    Paper I adopts spin-weighted spheroidal harmonics whereas numerical
+    relativity simulations use spin-weighted spherical harmonics. In the Supplementary
+    Material, we compare $R$ across these two bases, finding that they differ by
+    only $\sim 1\%$ even when $\chi=0.95$. For a fair comparison with Paper I, we
+    use spin-weighted spheroidal harmonics for the black and magenta curves in Fig.~\ref{fig:ratio_comparison_2201_2201}.
+
+    Besides $\begin{pmatrix}
+        220+ \\
+        220+
+    \end{pmatrix}$, we also study six more QQNMs, including $\begin{pmatrix}
+        330+ \\
+        220+
+    \end{pmatrix}$, $\begin{pmatrix}
+        440+         \\
+        2\text{-}20-
+    \end{pmatrix}$, $\begin{pmatrix}
+        440+         \\
+        3\text{-}20-
+    \end{pmatrix}$,
+    $\begin{pmatrix}
+        220+ \\
+        200+
+    \end{pmatrix}$, $\begin{pmatrix}
+        220+ \\
+        200-
+    \end{pmatrix}$, and $\begin{pmatrix}
+        330+         \\
+        2\text{-}20-
+    \end{pmatrix}$. These modes are heuristically picked, motivated by the observational relevance of the $(3,3,0,+)$ mode\footnote{Other linear modes, such as $(210+)$ \cite{Siegel:2023lxl,Zhu:2023fnf}, are also relevant.} and the the recent QQNMs discovered in numerical waveforms~\cite{Giesler:2024hcr}.
+    We use polynomials to fit their $R$ for
+    different channels as functions of $\chi$:
+    \begin{align}
+        R=Ae^{i\phi}, \quad \text{with}~A=\sum_{i=0}^{7}A_{i}\chi^{i},\phi=\sum_{i=0}^{7}\phi_{i}\chi^{i}. \label{eq:fitting_R_chi}
+    \end{align}
+    The values of the coefficients are provided in tables in the Supplementary Material. 
+
+    \section{Implications for future ringdown data analysis}
+    
+    We now analyze the significance of the QQNMs on future ringdown data analysis by including all channels. For a binary system, the remnant surrogate model from \cite{Varma:2018aht} predicts the remnant's spin, which can be used in Eq.~\eqref{eq:fitting_R_chi} to compute quadratic amplitude ratios. When combined with the \texttt{postmerger} ringdown model \cite{Pacilio:2024tdl}, these ratios enable precise quadratic amplitude predictions. This information has the potential to improve future Bayesian analyses by narrowing prior ranges and reducing the parameter space. Note that our calculations include precessing systems.
+
+    Designing a systematic Bayesian framework that incorporates our results is beyond the scope of this paper. Instead, as a figure of merit, we illustrate a practical application of our calculations by estimating the SNR of various QQNMs that have not been previously discussed in the literature. Below, we follow the method outlined in \cite{Flanagan:1997sx,Berti:2005ys,Yi:2024elj}
+    to compute these SNRs. For simplicity, we average the SNRs over all angles, which
+    yields the orthogonal condition between two antenna patterns $F_{+,\times}$ for
+    CE:
+    \begin{align}
+        \left<F_{+,\times}^{2}\right>=\frac{1}{5}, \quad \left<F_{+}F_{\times}\right>=0. \notag
+    \end{align}
+    For LISA, there is an additional factor of $3/2$. As pointed out in Paper I,
+    a QQNM is present in different $\ell$ harmonics. Its total SNR is given by
+    \begin{align}
+        \rho = \sqrt{\sum_{\ell}\rho_{\ell,m}^{2}}.
+    \end{align}
+    In practice, we find that the first $\ell$ harmonic typically dominates the total
+    SNR.
+
+    \begin{figure}[tb]
+        \centering
+        {\includegraphics[width=\linewidth,clip=true]{Plots/snr_ce_330_220_q_chieff.pdf}}
+        \caption{The SNR dependence of the QQNM, $\begin{pmatrix}
+            3, & 3, & 0, & + \\
+            2, & 2, & 0, & +
+        \end{pmatrix}$, on progenitor binaries' mass ratio $q$ and effective
+        spin $\chi_{\rm eff}$, assuming CE. The binary systems have a total mass of ${60}M_{\odot}$ and
+        a luminosity distance of 410 Mpc.}
+        \label{fig:330+_220+_SNR_2D}
+    \end{figure}
+
+    In this paper, we adopt a conservative estimate by choosing the starting time
+    to be $10M_{\rm tot}$ after the peak, where $M_{\rm tot}$ is the total mass
+    of the binary system. Selecting an earlier starting time can moderately
+    increase the SNRs, since QQNMs decay faster than linear fundamental modes.
+
+    Figure \ref{fig:330+_220+_SNR_2D} shows the SNR dependence of the QQNM $\begin{pmatrix}
+        330+ \\
+        220+
+    \end{pmatrix}$ on the mass ratio $q$ and the effective inspiral
+    spin $\chi_{\rm eff}$. This analysis is performed for CE using $M_{\rm tot}=60M_\odot$ and a luminosity distance of 410 Mpc. For simplicity, we set both component spins equal, $\chi_{1}=\chi_{2}=\chi_{\rm eff}$. We can see that the optimal binary configuration occurs at $q\sim 2.75$ and maximally positive $\chi_{\rm eff}$, yielding SNR $\sim4.7$.
+
+     Here, we focus on a representative binary by fixing
+    $M_{\rm tot}$ and $D_{L}$. The total mass affects the SNR in two ways: (1)
+    it scales the overall strain linearly; and (2) it sets the central frequency
+    of a QQNM. Varying $M_{\rm tot}\in [20,200]M_{\odot}$, we find that SNR increases monotonically from 0.2 to 59. The corresponding plot is included in the Supplementary Material.
+    %For CE, SNR increases monotonically
+    %from 0.2 to 59 over $M_{\rm tot}\in [20,200]M_{\odot}$, while for LISA, it reaches
+    %a maximum for $M_{\rm tot}=2\times 10^{7}M_{\odot}$, with a value of 1386.}
+
+    Besides $\begin{pmatrix}
+        330+ \\
+        220+
+    \end{pmatrix}$, Table \ref{table:QQNMs_SNR} summarizes the SNRs of various QQNMs. Most are significant enough for LISA detection, while for CE, the SNRs fall just below the typical threshold ($\sim 8$) at the given $M_{\rm tot}$ and $D_{L}$, though they could be higher for more massive or closer binaries. Nevertheless, our results suggest the importance of subdominant QQNMs and the difficulty of future ringdown data analysis:
+    While the QQNMs may lack sufficient SNR for precise parameter estimation, omitting them --- as noted in \cite{Giesler:2024hcr} --- can introduce systematic errors in linear mode fitting, destabilizing extracted amplitudes. Thus, a robust ringdown analysis pipeline will be essential for future detectors. 
+
+  \begin{table}
+    \centering
+    \caption{Optimal SNRs of various QQNMs, assuming CE with $M_{\rm tot}=60M_\odot$ and $D_L=410$ Mpc, and LISA with $M_{\rm tot}=8\times 10^6M_\odot$ and a redshift of 1. The SNRs are obtained from optimal binary configurations that maximize SNR for the specified $M_{\rm tot}$ and $D_L$.}
+    \begin{tabular}{c c c c} \hline\hline
+     \multirow{2}{*}{QQNM} & Optimal  &  \multicolumn{2}{c}{SNR}  \\
+     & configuration & CE & LISA  \\ \hline
+     $\begin{pmatrix}
+            2, & 2, & 0, & + \\
+            2, & 2, & 0, & +
+        \end{pmatrix}$ &\makecell{$q\sim1$ \\ large $\chi_{\rm eff}$} & 9 & 970 \\  \hline
+     $\begin{pmatrix}
+            3, & 3, & 0, & + \\
+            2, & 2, & 0, & +
+        \end{pmatrix}$ &\makecell{$q\sim 2.75$ \\ large $\chi_{\rm eff}$} & 4.7 & 653 \\ \hline 
+    $\begin{pmatrix}
+            4, & 4, & 0, & + \\
+            2, & -2, & 0, & -
+        \end{pmatrix}$ &\makecell{$q\sim 4.25$ \\ large $\chi_{\rm eff}$} & 3 & 140  \\ \hline
+    $\begin{pmatrix}
+            3, & 3, & 0, & + \\
+            2, & -2, & 0, & -
+        \end{pmatrix}$ &\makecell{$q\sim 2.75$ \\ large $\chi_{\rm eff}$} & 5 & 60  \\ \hline 
+    $\begin{pmatrix}
+            4, & 4, & 0, & + \\
+            3, & -2, & 0, & -
+        \end{pmatrix}$ &\makecell{$q\sim 8$ \\ large $\chi_{\rm eff}$} &$0.084$  & 2.1  \\ \hline \hline
+     \end{tabular}
+     \label{table:QQNMs_SNR}
+\end{table}
+
+
+    % \begin{figure}
+    %         \includegraphics[width=\linewidth]{quadratic_(2, 2, 0, 1)_(2, 2, 1, 1)_scri_abs_++.pdf}
+    %         \includegraphics[width=\linewidth]{quadratic_(2, 2, 0, 1)_(2, 2, 1, 1)_scri_phase_++.pdf}
+    %     \caption{Amplitude and phase of the coupling coefficient for the nonlinear mode $(2,2,0,+)\times(2,2,1,1)$ at the null infinity}
+    % \end{figure}
+    % \begin{figure}
+    %         \includegraphics[width=\linewidth]{quadratic_2201_220-1_scri_abs.pdf}
+    %         \includegraphics[width=\linewidth]{quadratic_2201_220-1_scri_phase.pdf}
+    %     \caption{Amplitude and phase of the coupling coefficient for the nonlinear mode $(2,2,0,+)\times(2,2,0,-)$ at null infinity}
+    %     \label{fig:enter-label}
+    % \end{figure}
+    % \begin{figure}
+    %         \includegraphics[width=\linewidth]{quadratic_2201_220-1_hor_abs.pdf}
+    %         \includegraphics[width=\linewidth]{quadratic_2201_220-1_hor_phase.pdf}
+    %     \caption{Amplitude and phase of the coupling coefficient for the nonlinear mode $(2,2,0,+)\times(2,2,0,1)$ at the horizon}
+    %     \label{fig:enter-label}
+    % \end{figure}
+
+    % \begin{figure}
+    %     \centering
+    %     \includegraphics[width=\linewidth]{quadratic_2201_2-20-1_and_2201^2_scri_abs_+-.pdf}
+    %     \includegraphics[width=\linewidth]{quadratic_2201_2-20-1_and_2201^2_scri_phase_+-.pdf}
+    %     \caption{Caption}
+    %     \label{fig:enter-label}
+    % \end{figure}
+
+    % \begin{table*}
+    %     \centering
+    %     \begin{tabular}{r@{}lccc} \toprule
+    %         \multicolumn{2}{c}{Quadratic mode} & output $(\ell, m)$ & channel & frequency \\ \midrule
+    %          $(2, 2, 0, +)$&$ \;+ \; (2, 2, 0, +)$ & (4, 4) & $(+,+)$& 2$\omega_{220}^{+}$ \\
+    %          $(2, 2, 0, +)$&$ \; - \; (2, -2, 0, -)$ & (4, 4) & $(+,-)$ & $2\omega_{220}^{+}$  \\
+    %           $-(2, -2, 0, -)$&$ \;-\; (2, -2, 0, -)$ & (4, 4) & $(-,-)$ & $2\omega_{220}^{+}$ (vanishes)\\ \midrule
+    %          $(2, 2, 0, +) $&$ \;+\; (2, 2, 0, -)$ & (4, 4) & $(+,+)$ & $\omega_{220}^{+} + \omega_{220}^{-} $\\
+    %          $-(2, -2, 0, -) $&$ \;+\; (2, 2, 0, -) $& (4, 4) & $(-,+)$ & $\omega_{220}^{+} + \omega_{220}^{-} $\\
+    %         $(2, 2, 0, +) $&$ \;-\; (2, -2, 0, +)$ & (4, 4) & $(+,-)$ & $\omega_{220}^{+} + \omega_{220}^{-} $\\
+    %                 $-(2, -2, 0, -)  $&$ \;-\; (2, -2, 0, +)$ & $(4, 4)$ & $(-,-)$ & $\omega_{220}^{+} + \omega_{220}^{-} $\\ \midrule
+    %                     $(2, 2, 0, +) $&$ \;+\; (2, 2, 1, +)$ & (4, 4) & $(+,+)$& $\omega_{220}^{+}+\omega_{221}^{+}$ \\
+    %          $(2, 2, 0, +) $&$ \;-\; (2, -2, 1, -)$ & (4, 4) & $(+,-)$ & $\omega_{220}^{+}+\omega_{221}^{+}$  \\
+    %           $-(2, -2, 0, -)  $&$ \;-\; (2, -2, 1, -)$ & (4, 4) & $(-,-)$ & $\omega_{220}^{+}+\omega_{221}^{+}$ \\
+    %            $-(2, -2, 0, -)  $&$ \;-\; (2, -2, 1, -)$ & (4, 4) & $(-,+)$ & $\omega_{220}^{+}+\omega_{221}^{+}$ \\ \midrule
+    %          $(2, 2, 0, -) $&$ \;+\; (2, 2, 0, -) $&  (4, 4) & $(+,+)$& $2\omega_{220}^-$ \\
+    %          $(2, 2, 0, +) $&$ \;+\; (3, 3, 0, +) $& (5, 5) &$(+,+)$&$\omega_{220}^{+}+\omega_{320}^{+}$\\
+    %          $(4, 4, 0, +) $&$ \;+\; (2, -2, 0, -) $& (2, 2) &$(+,+)$&$\omega_{440}^{+} -\bar{\omega}_{220}^{+}$\\
+    %          $(4, 4, 0, +) $&$ \;+\; (3, -2, 0, -) $& (2, 2)&$(+,+)$&$\omega_{440}^{+}-\bar{\omega}_{320}^{+}$\\
+    %          $(2, 2, 0, +) $&$ \;+\; (2, 0, 0, -) $& (2, 2) &$(+,+)$&$\omega_{220}^{+}+\omega_{200}^{-}$\\ \bottomrule
+    %     \end{tabular}
+    %     \caption{List of modes for which the quadratic mode couplings will be presented in the paper. We have used Eq.~\eqref{eq:mirror-freq} to convert to simplify and relate frequencies. \sizheng{The second row  $(2, 2, 0, +) \; - \; (2, -2, 0, -)$ actually stands for $\omega_{220}^+ +\bar{\omega}_{220}^+$. I think we need to add a complex conjugate to the second mode. }}
+    %     \label{tab:my_label}
+    % \end{table*}
+
+    \section{Discussion}
+    Together with Paper I, we have presented two independent frequency-domain methods
+    for analyzing QQNMs --- the complex contour technique and the hyperboloidal slicing
+    approach. Both methods produce consistent results for $R_{++}$ of
+    $\begin{pmatrix}
+        220+ \\
+        220+
+    \end{pmatrix}$. We have also classified the four possible coupling channels for
+    a QQNM. Notably, the coupling between two mirrored modes (labeled by $--$) vanishes
+    exactly. After accounting for all coupling channels in systems with
+    reflection symmetry, our results for Kerr BHs match those from numerical simulations
+    and time-domain fits, which therefore resolves the tension between Paper I and Zhu \etal \cite{Zhu:2024rej}.
+
+    The agreement between our theoretical predictions and numerical relativity results provides a compelling quantitative demonstration---one of only a few such examples (e.g. \cite{Nicasio:1998aj,Gleiser:1996yc})---of the success of BH second-order perturbation theory. Our theoretical analysis reveals that the quadratic ratios reported in \cite{Zhu:2024rej,Redondo-Yuste:2023seq} are limited to nonprecessing binaries. By contrast, the excitation of QQNMs in precessing binaries is expected to encode richer information about parent modes and progenitors' parity. This opens an avenue for future studies to investigate how QQNMs amplitudes can infer precession parameters.
+
+
+    % We have presented a formalism to classify and evaluate second-order quasinormal mode amplitude and phase of Kerr BHs, as generated by couplings of linear modes. The calculation is carried through with two different methods in the frequency domain - the complex contour technique and the hyperboloidal slicing approach, which produce consistent result within the accuracy of our numerical scheme. There are four possible coupling channels, where we show explicitly the coupling between two ``conjugated" modes are zero. The coupling strength in each channel together with symmetry condition of the initial data, finally allows us to explicitly compare the results with those from numerical simulations for generic BH spins, which also agree within the error bars of the simulations.
+    We have also illustrated potential applications of our calculations in future ringdown data analysis. As a figure of merit, we performed an SNR survey. Our results indicate that multiple QQNMs are likely to play a nonnegligible role in BH spectroscopy with future detectors. Therefore, a robust ringdown data analysis framework will be required to account for a substantial number of linear modes and QQNMs, in order to avoid systematic biases and prevent false alarms of deviations from GR.
+    %Our calculations could prove essential in improving the robustness of such pipelines by using theoretically obtained amplitudes to reduce the parameter space. Future studies can investigate effective strategies to achieve this goal.
+    
+
+    Although this work, together with Paper I, has offered a comprehensive
+    discussion on QQNMs, a complete account of all second-order effects has yet to
+    be provided. Intriguing avenues for future study include the memory effect
+    of a QNM, quadratic tails, and the possibility of resolving the nonlinear
+    tails from numerical simulations, using techniques such as Cauchy-characteristic
+    matching \cite{Ma:2023qjn}.
+
+    % \textcolor{blue}{mention other quadratic order effects, such as memory, quadratic tail, etc. Still stuff to understand even at quadratic order.}
+
+    %==========================================================================
+    \begin{acknowledgments}
+        \section{Acknowledgments}
+        We thank Hengrui Zhu for sharing the data in Fig.~\ref{fig:ratio_comparison_2201_2201}.
+        We thank Andrew Spiers for pointing out the difference between the Campanelli–Lousto–Teukolsky
+        equation and the reduced second-order Teukolsky equation. Research at
+        Perimeter Institute is supported in part by the Government of Canada
+        through the Department of Innovation, Science and Economic Development and
+        by the Province of Ontario through the Ministry of Colleges and Universities.
+        N.K. is supported by the Natural Science and Engineering Council of Canada.
+    \end{acknowledgments}
+
+    %==========================================================================
+    % \appendix
+
+    % \bibliographystyle{plain}
+    \bibliography{references}
+
+    \include{supplementary}
+\end{document}

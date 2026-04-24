@@ -1,0 +1,1007 @@
+%merlin.mbs apsrev4-1.bst 2010-07-25 4.21a (PWD, AO, DPC) hacked
+%Control: key (0)
+%Control: author (8) initials jnrlst
+%Control: editor formatted (1) identically to author
+%Control: production of article title (-1) disabled
+%Control: page (0) single
+%Control: year (1) truncated
+%Control: production of eprint (0) enabled
+\begin{thebibliography}{87}%
+\makeatletter
+\providecommand \@ifxundefined [1]{%
+ \@ifx{#1\undefined}
+}%
+\providecommand \@ifnum [1]{%
+ \ifnum #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \@ifx [1]{%
+ \ifx #1\expandafter \@firstoftwo
+ \else \expandafter \@secondoftwo
+ \fi
+}%
+\providecommand \natexlab [1]{#1}%
+\providecommand \enquote  [1]{``#1''}%
+\providecommand \bibnamefont  [1]{#1}%
+\providecommand \bibfnamefont [1]{#1}%
+\providecommand \citenamefont [1]{#1}%
+\providecommand \href@noop [0]{\@secondoftwo}%
+\providecommand \href [0]{\begingroup \@sanitize@url \@href}%
+\providecommand \@href[1]{\@@startlink{#1}\@@href}%
+\providecommand \@@href[1]{\endgroup#1\@@endlink}%
+\providecommand \@sanitize@url [0]{\catcode `\\12\catcode `\$12\catcode
+  `\&12\catcode `\#12\catcode `\^12\catcode `\_12\catcode `\%12\relax}%
+\providecommand \@@startlink[1]{}%
+\providecommand \@@endlink[0]{}%
+\providecommand \url  [0]{\begingroup\@sanitize@url \@url }%
+\providecommand \@url [1]{\endgroup\@href {#1}{\urlprefix }}%
+\providecommand \urlprefix  [0]{URL }%
+\providecommand \Eprint [0]{\href }%
+\providecommand \doibase [0]{http://dx.doi.org/}%
+\providecommand \selectlanguage [0]{\@gobble}%
+\providecommand \bibinfo  [0]{\@secondoftwo}%
+\providecommand \bibfield  [0]{\@secondoftwo}%
+\providecommand \translation [1]{[#1]}%
+\providecommand \BibitemOpen [0]{}%
+\providecommand \bibitemStop [0]{}%
+\providecommand \bibitemNoStop [0]{.\EOS\space}%
+\providecommand \EOS [0]{\spacefactor3000\relax}%
+\providecommand \BibitemShut  [1]{\csname bibitem#1\endcsname}%
+\let\auto@bib@innerbib\@empty
+%</preamble>
+\bibitem [{\citenamefont {Buonanno}\ \emph {et~al.}(2007)\citenamefont
+  {Buonanno}, \citenamefont {Cook},\ and\ \citenamefont
+  {Pretorius}}]{Buonanno:2006ui}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Buonanno}}, \bibinfo {author} {\bibfnamefont {G.~B.}\ \bibnamefont {Cook}},
+  \ and\ \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Pretorius}},\
+  }\href {\doibase 10.1103/PhysRevD.75.124018} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume} {D75}},\ \bibinfo {pages}
+  {124018} (\bibinfo {year} {2007})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/0610122} {arXiv:gr-qc/0610122 [gr-qc]}
+  \BibitemShut {NoStop}%
+%%CITATION = GR-QC/0610122;%%
+\bibitem [{\citenamefont {Berti}\ \emph {et~al.}(2007)\citenamefont {Berti},
+  \citenamefont {Cardoso}, \citenamefont {Gonzalez}, \citenamefont {Sperhake},
+  \citenamefont {Hannam}, \citenamefont {Husa},\ and\ \citenamefont
+  {Bruegmann}}]{Berti:2007fi}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Berti}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}},
+  \bibinfo {author} {\bibfnamefont {J.~A.}\ \bibnamefont {Gonzalez}}, \bibinfo
+  {author} {\bibfnamefont {U.}~\bibnamefont {Sperhake}}, \bibinfo {author}
+  {\bibfnamefont {M.}~\bibnamefont {Hannam}}, \bibinfo {author} {\bibfnamefont
+  {S.}~\bibnamefont {Husa}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {B.}~\bibnamefont {Bruegmann}},\ }\href {\doibase 10.1103/PhysRevD.76.064034}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {76}},\ \bibinfo {pages} {064034} (\bibinfo {year} {2007})},\
+  \Eprint {http://arxiv.org/abs/gr-qc/0703053} {arXiv:gr-qc/0703053}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Giesler}\ \emph {et~al.}(2019)\citenamefont
+  {Giesler}, \citenamefont {Isi}, \citenamefont {Scheel},\ and\ \citenamefont
+  {Teukolsky}}]{Giesler:2019uxc}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Giesler}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Isi}},
+  \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Scheel}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Teukolsky}},\ }\href {\doibase
+  10.1103/PhysRevX.9.041060} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev.}\ }\textbf {\bibinfo {volume} {X9}},\ \bibinfo {pages} {041060}
+  (\bibinfo {year} {2019})},\ \Eprint {http://arxiv.org/abs/1903.08284}
+  {arXiv:1903.08284 [gr-qc]} \BibitemShut {NoStop}%
+%%CITATION = ARXIV:1903.08284;%%
+\bibitem [{\citenamefont {Carter}(1971)}]{Carter:NoHair}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Carter}},\ }\href {\doibase 10.1103/PhysRevLett.26.331} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {26}},\ \bibinfo {pages} {331} (\bibinfo {year} {1971})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Berti}\ \emph {et~al.}(2006)\citenamefont {Berti},
+  \citenamefont {Cardoso},\ and\ \citenamefont {Will}}]{Berti:2005ys}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Berti}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}}, \
+  and\ \bibinfo {author} {\bibfnamefont {C.~M.}\ \bibnamefont {Will}},\ }\href
+  {\doibase 10.1103/PhysRevD.73.064030} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume} {D73}},\ \bibinfo {pages}
+  {064030} (\bibinfo {year} {2006})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/0512160} {arXiv:gr-qc/0512160 [gr-qc]}
+  \BibitemShut {NoStop}%
+%%CITATION = GR-QC/0512160;%%
+\bibitem [{\citenamefont {Berti}\ \emph {et~al.}(2016)\citenamefont {Berti},
+  \citenamefont {Sesana}, \citenamefont {Barausse}, \citenamefont {Cardoso},\
+  and\ \citenamefont {Belczynski}}]{Berti:2016lat}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Berti}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Sesana}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Barausse}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {K.}~\bibnamefont {Belczynski}},\ }\href {\doibase
+  10.1103/PhysRevLett.117.101102} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {117}},\ \bibinfo {pages}
+  {101102} (\bibinfo {year} {2016})},\ \Eprint
+  {http://arxiv.org/abs/1605.09286} {arXiv:1605.09286 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph {et~al.}(2017)\citenamefont {Yang},
+  \citenamefont {Yagi}, \citenamefont {Blackman}, \citenamefont {Lehner},
+  \citenamefont {Paschalidis}, \citenamefont {Pretorius},\ and\ \citenamefont
+  {Yunes}}]{Yang:2017zxs}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Yagi}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Blackman}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Lehner}}, \bibinfo {author} {\bibfnamefont
+  {V.}~\bibnamefont {Paschalidis}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {Pretorius}}, \ and\ \bibinfo {author} {\bibfnamefont
+  {N.}~\bibnamefont {Yunes}},\ }\href {\doibase 10.1103/PhysRevLett.118.161101}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf
+  {\bibinfo {volume} {118}},\ \bibinfo {pages} {161101} (\bibinfo {year}
+  {2017})},\ \Eprint {http://arxiv.org/abs/1701.05808} {arXiv:1701.05808
+  [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbott}\ \emph {et~al.}(2016)\citenamefont {Abbott}
+  \emph {et~al.}}]{TheLIGOScientific:2016src}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~P.}\ \bibnamefont
+  {Abbott}} \emph {et~al.} (\bibinfo {collaboration} {LIGO Scientific,
+  Virgo}),\ }\href {\doibase 10.1103/PhysRevLett.116.221101} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {116}},\ \bibinfo {pages} {221101} (\bibinfo {year} {2016})},\
+  \bibinfo {note} {[Erratum: Phys. Rev. Lett.121,no.12,129902(2018)]},\ \Eprint
+  {http://arxiv.org/abs/1602.03841} {arXiv:1602.03841 [gr-qc]} \BibitemShut
+  {NoStop}%
+%%CITATION = ARXIV:1602.03841;%%
+\bibitem [{\citenamefont {Abbott}\ \emph
+  {et~al.}(2021{\natexlab{a}})\citenamefont {Abbott} \emph
+  {et~al.}}]{LIGOScientific:2020tif}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbott}} \emph {et~al.} (\bibinfo {collaboration} {LIGO Scientific,
+  Virgo}),\ }\href {\doibase 10.1103/PhysRevD.103.122002} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {103}},\
+  \bibinfo {pages} {122002} (\bibinfo {year} {2021}{\natexlab{a}})},\ \Eprint
+  {http://arxiv.org/abs/2010.14529} {arXiv:2010.14529 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Abbott}\ \emph {et~al.}(2020)\citenamefont {Abbott}
+  \emph {et~al.}}]{Abbott:2020mjq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbott}} \emph {et~al.} (\bibinfo {collaboration} {LIGO Scientific,
+  Virgo}),\ }\href {\doibase 10.3847/2041-8213/aba493} {\bibfield  {journal}
+  {\bibinfo  {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume} {900}},\
+  \bibinfo {pages} {L13} (\bibinfo {year} {2020})},\ \Eprint
+  {http://arxiv.org/abs/2009.01190} {arXiv:2009.01190 [astro-ph.HE]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Abbott}\ \emph
+  {et~al.}(2021{\natexlab{b}})\citenamefont {Abbott} \emph
+  {et~al.}}]{LIGOScientific:2021sio}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Abbott}} \emph {et~al.} (\bibinfo {collaboration} {LIGO Scientific, VIRGO,
+  KAGRA}),\ }\href@noop {} {\  (\bibinfo {year} {2021}{\natexlab{b}})},\
+  \Eprint {http://arxiv.org/abs/2112.06861} {arXiv:2112.06861 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Berti}\ \emph {et~al.}(2018)\citenamefont {Berti},
+  \citenamefont {Yagi}, \citenamefont {Yang},\ and\ \citenamefont
+  {Yunes}}]{Berti:2018vdi}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Berti}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Yagi}},
+  \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Yang}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {N.}~\bibnamefont {Yunes}},\ }\href {\doibase
+  10.1007/s10714-018-2372-6} {\bibfield  {journal} {\bibinfo  {journal} {Gen.
+  Rel. Grav.}\ }\textbf {\bibinfo {volume} {50}},\ \bibinfo {pages} {49}
+  (\bibinfo {year} {2018})},\ \Eprint {http://arxiv.org/abs/1801.03587}
+  {arXiv:1801.03587 [gr-qc]} \BibitemShut {NoStop}%
+%%CITATION = ARXIV:1801.03587;%%
+\bibitem [{\citenamefont {Carullo}\ \emph {et~al.}(2019)\citenamefont
+  {Carullo}, \citenamefont {Del~Pozzo},\ and\ \citenamefont
+  {Veitch}}]{Carullo:2019flw}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Carullo}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Del~Pozzo}},
+  \ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Veitch}},\ }\href
+  {\doibase 10.1103/PhysRevD.99.123029, 10.1103/PhysRevD.100.089903} {\bibfield
+   {journal} {\bibinfo  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume}
+  {D99}},\ \bibinfo {pages} {123029} (\bibinfo {year} {2019})},\ \bibinfo
+  {note} {[Erratum: Phys. Rev.D100,no.8,089903(2019)]},\ \Eprint
+  {http://arxiv.org/abs/1902.07527} {arXiv:1902.07527 [gr-qc]} \BibitemShut
+  {NoStop}%
+%%CITATION = ARXIV:1902.07527;%%
+\bibitem [{\citenamefont {Isi}\ \emph {et~al.}(2019)\citenamefont {Isi},
+  \citenamefont {Giesler}, \citenamefont {Farr}, \citenamefont {Scheel},\ and\
+  \citenamefont {Teukolsky}}]{Isi:2019aib}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Isi}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Giesler}},
+  \bibinfo {author} {\bibfnamefont {W.~M.}\ \bibnamefont {Farr}}, \bibinfo
+  {author} {\bibfnamefont {M.~A.}\ \bibnamefont {Scheel}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {S.~A.}\ \bibnamefont {Teukolsky}},\ }\href {\doibase
+  10.1103/PhysRevLett.123.111102} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {123}},\ \bibinfo {pages}
+  {111102} (\bibinfo {year} {2019})},\ \Eprint
+  {http://arxiv.org/abs/1905.00869} {arXiv:1905.00869 [gr-qc]} \BibitemShut
+  {NoStop}%
+%%CITATION = ARXIV:1905.00869;%%
+\bibitem [{\citenamefont {Siegel}\ \emph {et~al.}(2023)\citenamefont {Siegel},
+  \citenamefont {Isi},\ and\ \citenamefont {Farr}}]{Siegel:2023lxl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Siegel}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Isi}}, \ and\
+  \bibinfo {author} {\bibfnamefont {W.~M.}\ \bibnamefont {Farr}},\ }\href
+  {\doibase 10.1103/PhysRevD.108.064008} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {108}},\ \bibinfo
+  {pages} {064008} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2307.11975} {arXiv:2307.11975 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Capano}\ \emph {et~al.}(2023)\citenamefont {Capano},
+  \citenamefont {Cabero}, \citenamefont {Westerweck}, \citenamefont {Abedi},
+  \citenamefont {Kastha}, \citenamefont {Nitz}, \citenamefont {Wang},
+  \citenamefont {Nielsen},\ and\ \citenamefont {Krishnan}}]{Capano:2021etf}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.~D.}\ \bibnamefont
+  {Capano}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont {Cabero}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Westerweck}}, \bibinfo
+  {author} {\bibfnamefont {J.}~\bibnamefont {Abedi}}, \bibinfo {author}
+  {\bibfnamefont {S.}~\bibnamefont {Kastha}}, \bibinfo {author} {\bibfnamefont
+  {A.~H.}\ \bibnamefont {Nitz}}, \bibinfo {author} {\bibfnamefont {Y.-F.}\
+  \bibnamefont {Wang}}, \bibinfo {author} {\bibfnamefont {A.~B.}\ \bibnamefont
+  {Nielsen}}, \ and\ \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Krishnan}},\ }\href {\doibase 10.1103/PhysRevLett.131.221402} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {131}},\ \bibinfo {pages} {221402} (\bibinfo {year} {2023})},\
+  \Eprint {http://arxiv.org/abs/2105.05238} {arXiv:2105.05238 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Finch}\ and\ \citenamefont
+  {Moore}(2022)}]{Finch:2022ynt}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Finch}}\ and\ \bibinfo {author} {\bibfnamefont {C.~J.}\ \bibnamefont
+  {Moore}},\ }\href {\doibase 10.1103/PhysRevD.106.043005} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {106}},\ \bibinfo {pages} {043005} (\bibinfo {year} {2022})},\ \Eprint
+  {http://arxiv.org/abs/2205.07809} {arXiv:2205.07809 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Cotesta}\ \emph {et~al.}(2022)\citenamefont
+  {Cotesta}, \citenamefont {Carullo}, \citenamefont {Berti},\ and\
+  \citenamefont {Cardoso}}]{Cotesta:2022pci}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Cotesta}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont {Carullo}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Berti}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}},\ }\href {\doibase
+  10.1103/PhysRevLett.129.111102} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {129}},\ \bibinfo {pages}
+  {111102} (\bibinfo {year} {2022})},\ \Eprint
+  {http://arxiv.org/abs/2201.00822} {arXiv:2201.00822 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ma}\ \emph {et~al.}(2023{\natexlab{a}})\citenamefont
+  {Ma}, \citenamefont {Sun},\ and\ \citenamefont {Chen}}]{Ma:2023vvr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ma}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Sun}}, \ and\
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.107.084010} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {107}},\ \bibinfo {pages}
+  {084010} (\bibinfo {year} {2023}{\natexlab{a}})},\ \Eprint
+  {http://arxiv.org/abs/2301.06639} {arXiv:2301.06639 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wang}\ \emph {et~al.}(2023)\citenamefont {Wang},
+  \citenamefont {Capano}, \citenamefont {Abedi}, \citenamefont {Kastha},
+  \citenamefont {Krishnan}, \citenamefont {Nielsen}, \citenamefont {Nitz},\
+  and\ \citenamefont {Westerweck}}]{Wang:2023xsy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.-F.}\ \bibnamefont
+  {Wang}}, \bibinfo {author} {\bibfnamefont {C.~D.}\ \bibnamefont {Capano}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Abedi}}, \bibinfo
+  {author} {\bibfnamefont {S.}~\bibnamefont {Kastha}}, \bibinfo {author}
+  {\bibfnamefont {B.}~\bibnamefont {Krishnan}}, \bibinfo {author}
+  {\bibfnamefont {A.~B.}\ \bibnamefont {Nielsen}}, \bibinfo {author}
+  {\bibfnamefont {A.~H.}\ \bibnamefont {Nitz}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Westerweck}},\ }\href@noop {} {\  (\bibinfo
+  {year} {2023})},\ \Eprint {http://arxiv.org/abs/2310.19645} {arXiv:2310.19645
+  [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Gleiser}\ \emph {et~al.}(1996)\citenamefont
+  {Gleiser}, \citenamefont {Nicasio}, \citenamefont {Price},\ and\
+  \citenamefont {Pullin}}]{Gleiser:1995gx}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~J.}\ \bibnamefont
+  {Gleiser}}, \bibinfo {author} {\bibfnamefont {C.~O.}\ \bibnamefont
+  {Nicasio}}, \bibinfo {author} {\bibfnamefont {R.~H.}\ \bibnamefont {Price}},
+  \ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Pullin}},\ }\href
+  {\doibase 10.1088/0264-9381/13/10/001} {\bibfield  {journal} {\bibinfo
+  {journal} {Class. Quant. Grav.}\ }\textbf {\bibinfo {volume} {13}},\ \bibinfo
+  {pages} {L117} (\bibinfo {year} {1996})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/9510049} {arXiv:gr-qc/9510049} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Campanelli}\ and\ \citenamefont
+  {Lousto}(1999)}]{Campanelli:1998jv}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Campanelli}}\ and\ \bibinfo {author} {\bibfnamefont {C.~O.}\ \bibnamefont
+  {Lousto}},\ }\href {\doibase 10.1103/PhysRevD.59.124022} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {59}},\ \bibinfo {pages} {124022} (\bibinfo {year} {1999})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/9811019} {arXiv:gr-qc/9811019} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Zlochower}\ \emph {et~al.}(2003)\citenamefont
+  {Zlochower}, \citenamefont {Gomez}, \citenamefont {Husa}, \citenamefont
+  {Lehner},\ and\ \citenamefont {Winicour}}]{Zlochower:2003yh}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont
+  {Zlochower}}, \bibinfo {author} {\bibfnamefont {R.}~\bibnamefont {Gomez}},
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Husa}}, \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Lehner}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {J.}~\bibnamefont {Winicour}},\ }\href {\doibase
+  10.1103/PhysRevD.68.084014} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {68}},\ \bibinfo {pages} {084014}
+  (\bibinfo {year} {2003})},\ \Eprint {http://arxiv.org/abs/gr-qc/0306098}
+  {arXiv:gr-qc/0306098} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph
+  {et~al.}(2015{\natexlab{a}})\citenamefont {Yang}, \citenamefont {Zimmerman},\
+  and\ \citenamefont {Lehner}}]{Yang:2014tla}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}}, \
+  and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Lehner}},\ }\href
+  {\doibase 10.1103/PhysRevLett.114.081101} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {114}},\ \bibinfo
+  {pages} {081101} (\bibinfo {year} {2015}{\natexlab{a}})},\ \Eprint
+  {http://arxiv.org/abs/1402.4859} {arXiv:1402.4859 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph
+  {et~al.}(2015{\natexlab{b}})\citenamefont {Yang}, \citenamefont {Zhang},
+  \citenamefont {Green},\ and\ \citenamefont {Lehner}}]{Yang:2015jja}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Zhang}},
+  \bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont {Green}}, \ and\
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Lehner}},\ }\href
+  {\doibase 10.1103/PhysRevD.91.084007} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {91}},\ \bibinfo
+  {pages} {084007} (\bibinfo {year} {2015}{\natexlab{b}})},\ \Eprint
+  {http://arxiv.org/abs/1502.08051} {arXiv:1502.08051 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Sberna}\ \emph {et~al.}(2022)\citenamefont {Sberna},
+  \citenamefont {Bosch}, \citenamefont {East}, \citenamefont {Green},\ and\
+  \citenamefont {Lehner}}]{Sberna:2021eui}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Sberna}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Bosch}},
+  \bibinfo {author} {\bibfnamefont {W.~E.}\ \bibnamefont {East}}, \bibinfo
+  {author} {\bibfnamefont {S.~R.}\ \bibnamefont {Green}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Lehner}},\ }\href {\doibase
+  10.1103/PhysRevD.105.064046} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {105}},\ \bibinfo {pages}
+  {064046} (\bibinfo {year} {2022})},\ \Eprint
+  {http://arxiv.org/abs/2112.11168} {arXiv:2112.11168 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Redondo-Yuste}\ \emph
+  {et~al.}(2023{\natexlab{a}})\citenamefont {Redondo-Yuste}, \citenamefont
+  {Pere\~niguez},\ and\ \citenamefont {Cardoso}}]{Redondo-Yuste:2023ipg}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Redondo-Yuste}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Pere\~niguez}}, \ and\ \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont
+  {Cardoso}},\ }\href@noop {} {\  (\bibinfo {year} {2023}{\natexlab{a}})},\
+  \Eprint {http://arxiv.org/abs/2312.04633} {arXiv:2312.04633 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ma}\ \emph {et~al.}(2022)\citenamefont {Ma},
+  \citenamefont {Mitman}, \citenamefont {Sun}, \citenamefont {Deppe},
+  \citenamefont {H\'ebert}, \citenamefont {Kidder}, \citenamefont {Moxon},
+  \citenamefont {Throwe}, \citenamefont {Vu},\ and\ \citenamefont
+  {Chen}}]{Ma:2022wpv}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ma}}, \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Mitman}}, \bibinfo
+  {author} {\bibfnamefont {L.}~\bibnamefont {Sun}}, \bibinfo {author}
+  {\bibfnamefont {N.}~\bibnamefont {Deppe}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {H\'ebert}}, \bibinfo {author} {\bibfnamefont {L.~E.}\
+  \bibnamefont {Kidder}}, \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Moxon}}, \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont {Throwe}},
+  \bibinfo {author} {\bibfnamefont {N.~L.}\ \bibnamefont {Vu}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.106.084036} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {106}},\ \bibinfo {pages}
+  {084036} (\bibinfo {year} {2022})},\ \Eprint
+  {http://arxiv.org/abs/2207.10870} {arXiv:2207.10870 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Mitman}\ \emph {et~al.}(2023)\citenamefont {Mitman}
+  \emph {et~al.}}]{Mitman:2022qdl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Mitman}} \emph {et~al.},\ }\href {\doibase 10.1103/PhysRevLett.130.081402}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf
+  {\bibinfo {volume} {130}},\ \bibinfo {pages} {081402} (\bibinfo {year}
+  {2023})},\ \Eprint {http://arxiv.org/abs/2208.07380} {arXiv:2208.07380
+  [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cheung}\ \emph {et~al.}(2023)\citenamefont {Cheung}
+  \emph {et~al.}}]{Cheung:2022rbm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.~H.-Y.}\
+  \bibnamefont {Cheung}} \emph {et~al.},\ }\href {\doibase
+  10.1103/PhysRevLett.130.081401} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {130}},\ \bibinfo {pages}
+  {081401} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2208.07374} {arXiv:2208.07374 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Khera}\ \emph {et~al.}(2023)\citenamefont {Khera},
+  \citenamefont {Ribes~Metidieri}, \citenamefont {Bonga}, \citenamefont
+  {Jim\'enez~Forteza}, \citenamefont {Krishnan}, \citenamefont {Poisson},
+  \citenamefont {Pook-Kolb}, \citenamefont {Schnetter},\ and\ \citenamefont
+  {Yang}}]{Khera:2023oyf}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Khera}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Ribes~Metidieri}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Bonga}}, \bibinfo {author} {\bibfnamefont {X.}~\bibnamefont
+  {Jim\'enez~Forteza}}, \bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Krishnan}}, \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Poisson}},
+  \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Pook-Kolb}}, \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Schnetter}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {H.}~\bibnamefont {Yang}},\ }\href {\doibase
+  10.1103/PhysRevLett.131.231401} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {131}},\ \bibinfo {pages}
+  {231401} (\bibinfo {year} {2023})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nakano}\ and\ \citenamefont
+  {Ioka}(2007)}]{Nakano:2007cj}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Nakano}}\ and\ \bibinfo {author} {\bibfnamefont {K.}~\bibnamefont {Ioka}},\
+  }\href {\doibase 10.1103/PhysRevD.76.084007} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {76}},\ \bibinfo
+  {pages} {084007} (\bibinfo {year} {2007})},\ \Eprint
+  {http://arxiv.org/abs/0708.0450} {arXiv:0708.0450 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ioka}\ and\ \citenamefont
+  {Nakano}(2007)}]{Ioka:2007ak}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.}~\bibnamefont
+  {Ioka}}\ and\ \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Nakano}},\
+  }\href {\doibase 10.1103/PhysRevD.76.061503} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {76}},\ \bibinfo
+  {pages} {061503} (\bibinfo {year} {2007})},\ \Eprint
+  {http://arxiv.org/abs/0704.3467} {arXiv:0704.3467 [astro-ph]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Loutrel}\ \emph {et~al.}(2021)\citenamefont
+  {Loutrel}, \citenamefont {Ripley}, \citenamefont {Giorgi},\ and\
+  \citenamefont {Pretorius}}]{Loutrel:2020wbw}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {N.}~\bibnamefont
+  {Loutrel}}, \bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont {Ripley}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Giorgi}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Pretorius}},\ }\href {\doibase
+  10.1103/PhysRevD.103.104017} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo {pages}
+  {104017} (\bibinfo {year} {2021})},\ \Eprint
+  {http://arxiv.org/abs/2008.11770} {arXiv:2008.11770 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ripley}\ \emph {et~al.}(2021)\citenamefont {Ripley},
+  \citenamefont {Loutrel}, \citenamefont {Giorgi},\ and\ \citenamefont
+  {Pretorius}}]{Ripley:2020xby}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont
+  {Ripley}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Loutrel}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Giorgi}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Pretorius}},\ }\href {\doibase
+  10.1103/PhysRevD.103.104018} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo {pages}
+  {104018} (\bibinfo {year} {2021})},\ \Eprint
+  {http://arxiv.org/abs/2010.00162} {arXiv:2010.00162 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Lagos}\ and\ \citenamefont
+  {Hui}(2023)}]{Lagos:2022otp}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Lagos}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Hui}},\
+  }\href {\doibase 10.1103/PhysRevD.107.044040} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {107}},\ \bibinfo
+  {pages} {044040} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2208.07379} {arXiv:2208.07379 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Spiers}\ \emph {et~al.}(2023)\citenamefont {Spiers},
+  \citenamefont {Pound},\ and\ \citenamefont {Moxon}}]{Spiers:2023cip}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Spiers}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Pound}}, \
+  and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Moxon}},\ }\href
+  {\doibase 10.1103/PhysRevD.108.064002} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {108}},\ \bibinfo
+  {pages} {064002} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2305.19332} {arXiv:2305.19332 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Perrone}\ \emph {et~al.}(2024)\citenamefont
+  {Perrone}, \citenamefont {Barreira}, \citenamefont {Kehagias},\ and\
+  \citenamefont {Riotto}}]{Perrone:2023jzq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Perrone}}, \bibinfo {author} {\bibfnamefont {T.}~\bibnamefont {Barreira}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kehagias}}, \ and\
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Riotto}},\ }\href
+  {\doibase 10.1016/j.nuclphysb.2023.116432} {\bibfield  {journal} {\bibinfo
+  {journal} {Nucl. Phys. B}\ }\textbf {\bibinfo {volume} {999}},\ \bibinfo
+  {pages} {116432} (\bibinfo {year} {2024})},\ \Eprint
+  {http://arxiv.org/abs/2308.15886} {arXiv:2308.15886 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Bucciotti}\ \emph {et~al.}(2023)\citenamefont
+  {Bucciotti}, \citenamefont {Kuntz}, \citenamefont {Serra},\ and\
+  \citenamefont {Trincherini}}]{Bucciotti:2023ets}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.}~\bibnamefont
+  {Bucciotti}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Kuntz}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Serra}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Trincherini}},\ }\href {\doibase
+  10.1007/JHEP12(2023)048} {\bibfield  {journal} {\bibinfo  {journal} {JHEP}\
+  }\textbf {\bibinfo {volume} {12}},\ \bibinfo {pages} {048} (\bibinfo {year}
+  {2023})},\ \Eprint {http://arxiv.org/abs/2309.08501} {arXiv:2309.08501
+  [hep-th]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kehagias}\ \emph {et~al.}(2023)\citenamefont
+  {Kehagias}, \citenamefont {Perrone}, \citenamefont {Riotto},\ and\
+  \citenamefont {Riva}}]{Kehagias:2023ctr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Kehagias}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Perrone}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Riotto}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {F.}~\bibnamefont {Riva}},\ }\href {\doibase
+  10.1103/PhysRevD.108.L021501} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {108}},\ \bibinfo {pages}
+  {L021501} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2301.09345} {arXiv:2301.09345 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Redondo-Yuste}\ \emph
+  {et~al.}(2023{\natexlab{b}})\citenamefont {Redondo-Yuste}, \citenamefont
+  {Carullo}, \citenamefont {Ripley}, \citenamefont {Berti},\ and\ \citenamefont
+  {Cardoso}}]{Redondo-Yuste:2023seq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Redondo-Yuste}}, \bibinfo {author} {\bibfnamefont {G.}~\bibnamefont
+  {Carullo}}, \bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont {Ripley}},
+  \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont {Berti}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}},\ }\href@noop {} {\
+  (\bibinfo {year} {2023}{\natexlab{b}})},\ \Eprint
+  {http://arxiv.org/abs/2308.14796} {arXiv:2308.14796 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Zhu}\ \emph {et~al.}(2024)\citenamefont {Zhu} \emph
+  {et~al.}}]{Zhu:2024rej}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Zhu}} \emph {et~al.},\ }\href@noop {} {\  (\bibinfo {year} {2024})},\
+  \Eprint {http://arxiv.org/abs/2401.00805} {arXiv:2401.00805 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Chrzanowski}}(1975)}]{1975PhRvD..11.2042C}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.~L.}\ \bibnamefont
+  {{Chrzanowski}}},\ }\href {\doibase 10.1103/PhysRevD.11.2042} {\bibfield
+  {journal} {\bibinfo  {journal} {\prd}\ }\textbf {\bibinfo {volume} {11}},\
+  \bibinfo {pages} {2042} (\bibinfo {year} {1975})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cohen}\ and\ \citenamefont
+  {Kegeles}(1975)}]{COHEN19755}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Cohen}}\ and\ \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont
+  {Kegeles}},\ }\href {\doibase https://doi.org/10.1016/0375-9601(75)90583-6}
+  {\bibfield  {journal} {\bibinfo  {journal} {Physics Letters A}\ }\textbf
+  {\bibinfo {volume} {54}},\ \bibinfo {pages} {5} (\bibinfo {year}
+  {1975})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Kegeles}}\ and\ \citenamefont
+  {{Cohen}}(1979)}]{1979PhRvD..19.1641K}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~S.}\ \bibnamefont
+  {{Kegeles}}}\ and\ \bibinfo {author} {\bibfnamefont {J.~M.}\ \bibnamefont
+  {{Cohen}}},\ }\href {\doibase 10.1103/PhysRevD.19.1641} {\bibfield  {journal}
+  {\bibinfo  {journal} {\prd}\ }\textbf {\bibinfo {volume} {19}},\ \bibinfo
+  {pages} {1641} (\bibinfo {year} {1979})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Kokkotas}\ and\ \citenamefont
+  {Schmidt}(1999)}]{Kokkotas:1999bd}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {K.~D.}\ \bibnamefont
+  {Kokkotas}}\ and\ \bibinfo {author} {\bibfnamefont {B.~G.}\ \bibnamefont
+  {Schmidt}},\ }\href {\doibase 10.12942/lrr-1999-2} {\bibfield  {journal}
+  {\bibinfo  {journal} {Living Rev. Rel.}\ }\textbf {\bibinfo {volume} {2}},\
+  \bibinfo {pages} {2} (\bibinfo {year} {1999})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/9909058} {arXiv:gr-qc/9909058} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Berti}\ \emph {et~al.}(2009)\citenamefont {Berti},
+  \citenamefont {Cardoso},\ and\ \citenamefont {Starinets}}]{Berti:2009kk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Berti}}, \bibinfo {author} {\bibfnamefont {V.}~\bibnamefont {Cardoso}}, \
+  and\ \bibinfo {author} {\bibfnamefont {A.~O.}\ \bibnamefont {Starinets}},\
+  }\href {\doibase 10.1088/0264-9381/26/16/163001} {\bibfield  {journal}
+  {\bibinfo  {journal} {Class. Quant. Grav.}\ }\textbf {\bibinfo {volume}
+  {26}},\ \bibinfo {pages} {163001} (\bibinfo {year} {2009})},\ \Eprint
+  {http://arxiv.org/abs/0905.2975} {arXiv:0905.2975 [gr-qc]} \BibitemShut
+  {NoStop}%
+%%CITATION = ARXIV:0905.2975;%%
+\bibitem [{\citenamefont
+  {Chandrasekhar}(1985)}]{chandrasekhar1998mathematical}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Chandrasekhar}},\ }\href@noop {} {\emph {\bibinfo {title} {{The mathematical
+  theory of black holes}}}}\ (\bibinfo {year} {1985})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {{Teukolsky}}(1973)}]{Teukolsky:1973ApJ}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
+  {{Teukolsky}}},\ }\href {\doibase 10.1086/152444} {\bibfield  {journal}
+  {\bibinfo  {journal} {Astrophysical Journal}\ }\textbf {\bibinfo {volume}
+  {185}},\ \bibinfo {pages} {635} (\bibinfo {year} {1973})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Penrose}\ and\ \citenamefont
+  {Rindler}(1984)}]{penrose1984spinors}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Penrose}}\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Rindler}},\ }\href@noop {} {\emph {\bibinfo {title} {Spinors and space-time:
+  Volume 1, Two-spinor calculus and relativistic fields}}},\ Vol.~\bibinfo
+  {volume} {1}\ (\bibinfo  {publisher} {Cambridge University Press},\ \bibinfo
+  {year} {1984})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Teukolsky}(1972)}]{PhysRevLett.29.1114}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~A.}\ \bibnamefont
+  {Teukolsky}},\ }\href {\doibase 10.1103/PhysRevLett.29.1114} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo
+  {volume} {29}},\ \bibinfo {pages} {1114} (\bibinfo {year}
+  {1972})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Leaver}(1985)}]{leaver1985analytic}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~W.}\ \bibnamefont
+  {Leaver}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Proceedings of the Royal Society of London. A. Mathematical and Physical
+  Sciences}\ }\textbf {\bibinfo {volume} {402}},\ \bibinfo {pages} {285}
+  (\bibinfo {year} {1985})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Green}\ \emph {et~al.}(2020)\citenamefont {Green},
+  \citenamefont {Hollands},\ and\ \citenamefont {Zimmerman}}]{Green:2019nam}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
+  {Green}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Hollands}}, \
+  and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Zimmerman}},\ }\href
+  {\doibase 10.1088/1361-6382/ab7075} {\bibfield  {journal} {\bibinfo
+  {journal} {Class. Quant. Grav.}\ }\textbf {\bibinfo {volume} {37}},\ \bibinfo
+  {pages} {075001} (\bibinfo {year} {2020})},\ \Eprint
+  {http://arxiv.org/abs/1908.09095} {arXiv:1908.09095 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wald}(1978)}]{PhysRevLett.41.203}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.~M.}\ \bibnamefont
+  {Wald}},\ }\href {\doibase 10.1103/PhysRevLett.41.203} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {41}},\
+  \bibinfo {pages} {203} (\bibinfo {year} {1978})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Whiting}\ and\ \citenamefont
+  {Price}(2005)}]{Whiting:2005hr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~F.}\ \bibnamefont
+  {Whiting}}\ and\ \bibinfo {author} {\bibfnamefont {L.~R.}\ \bibnamefont
+  {Price}},\ }\href {\doibase 10.1088/0264-9381/22/15/003} {\bibfield
+  {journal} {\bibinfo  {journal} {Class. Quant. Grav.}\ }\textbf {\bibinfo
+  {volume} {22}},\ \bibinfo {pages} {S589} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Keidl}\ \emph {et~al.}(2007)\citenamefont {Keidl},
+  \citenamefont {Friedman},\ and\ \citenamefont {Wiseman}}]{Keidl:2006wk}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~S.}\ \bibnamefont
+  {Keidl}}, \bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont {Friedman}},
+  \ and\ \bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont {Wiseman}},\
+  }\href {\doibase 10.1103/PhysRevD.75.124009} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {75}},\ \bibinfo
+  {pages} {124009} (\bibinfo {year} {2007})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/0611072} {arXiv:gr-qc/0611072} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Keidl}\ \emph {et~al.}(2010)\citenamefont {Keidl},
+  \citenamefont {Shah}, \citenamefont {Friedman}, \citenamefont {Kim},\ and\
+  \citenamefont {Price}}]{Keidl:2010pm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {T.~S.}\ \bibnamefont
+  {Keidl}}, \bibinfo {author} {\bibfnamefont {A.~G.}\ \bibnamefont {Shah}},
+  \bibinfo {author} {\bibfnamefont {J.~L.}\ \bibnamefont {Friedman}}, \bibinfo
+  {author} {\bibfnamefont {D.-H.}\ \bibnamefont {Kim}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {L.~R.}\ \bibnamefont {Price}},\ }\href {\doibase
+  10.1103/PhysRevD.82.124012} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {82}},\ \bibinfo {pages} {124012}
+  (\bibinfo {year} {2010})},\ \bibinfo {note} {[Erratum: Phys.Rev.D 90, 109902
+  (2014)]},\ \Eprint {http://arxiv.org/abs/1004.2276} {arXiv:1004.2276 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ori}(2003)}]{Ori:2002uv}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Ori}},\ }\href {\doibase 10.1103/PhysRevD.67.124010} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {67}},\
+  \bibinfo {pages} {124010} (\bibinfo {year} {2003})},\ \Eprint
+  {http://arxiv.org/abs/gr-qc/0207045} {arXiv:gr-qc/0207045} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Starobinsky}(1973)}]{Starobinsky:1973aij}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~A.}\ \bibnamefont
+  {Starobinsky}},\ }\href@noop {} {\bibfield  {journal} {\bibinfo  {journal}
+  {Sov. Phys. JETP}\ }\textbf {\bibinfo {volume} {37}},\ \bibinfo {pages} {28}
+  (\bibinfo {year} {1973})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Teukolsky}\ and\ \citenamefont
+  {Press}(1974)}]{Teukolsky:1974yv}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Teukolsky}}\ and\ \bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Press}},\ }\href {\doibase 10.1086/153180} {\bibfield  {journal} {\bibinfo
+  {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume} {193}},\ \bibinfo
+  {pages} {443} (\bibinfo {year} {1974})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nichols}\ \emph {et~al.}(2012)\citenamefont
+  {Nichols}, \citenamefont {Zimmerman}, \citenamefont {Chen}, \citenamefont
+  {Lovelace}, \citenamefont {Matthews}, \citenamefont {Owen}, \citenamefont
+  {Zhang},\ and\ \citenamefont {Thorne}}]{Nichols:2012jn}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont
+  {Nichols}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}},
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}}, \bibinfo {author}
+  {\bibfnamefont {G.}~\bibnamefont {Lovelace}}, \bibinfo {author}
+  {\bibfnamefont {K.~D.}\ \bibnamefont {Matthews}}, \bibinfo {author}
+  {\bibfnamefont {R.}~\bibnamefont {Owen}}, \bibinfo {author} {\bibfnamefont
+  {F.}~\bibnamefont {Zhang}}, \ and\ \bibinfo {author} {\bibfnamefont {K.~S.}\
+  \bibnamefont {Thorne}},\ }\href {\doibase 10.1103/PhysRevD.86.104028}
+  {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo
+  {volume} {86}},\ \bibinfo {pages} {104028} (\bibinfo {year} {2012})},\
+  \Eprint {http://arxiv.org/abs/1208.3038} {arXiv:1208.3038 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{BHP()}]{BHPToolkit}%
+  \BibitemOpen
+  \href@noop {} {\enquote {\bibinfo {title} {{Black Hole Perturbation
+  Toolkit}},}\ }\bibinfo {howpublished}
+  {(\href{http://bhptoolkit.org/}{bhptoolkit.org})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Detweiler}\ and\ \citenamefont
+  {Szedenits}(1979)}]{Detweiler:1979xr}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~L.}\ \bibnamefont
+  {Detweiler}}\ and\ \bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Szedenits}},\ }\href {\doibase 10.1086/157182} {\bibfield  {journal}
+  {\bibinfo  {journal} {Astrophys. J.}\ }\textbf {\bibinfo {volume} {231}},\
+  \bibinfo {pages} {211} (\bibinfo {year} {1979})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Leaver}(1986)}]{Leaver:1986gd}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.~W.}\ \bibnamefont
+  {Leaver}},\ }\href {\doibase 10.1103/PhysRevD.34.384} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {34}},\
+  \bibinfo {pages} {384} (\bibinfo {year} {1986})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Mark}\ \emph {et~al.}(2015)\citenamefont {Mark},
+  \citenamefont {Yang}, \citenamefont {Zimmerman},\ and\ \citenamefont
+  {Chen}}]{Mark:2014aja}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont
+  {Mark}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Yang}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.91.044025} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {91}},\ \bibinfo {pages} {044025}
+  (\bibinfo {year} {2015})},\ \Eprint {http://arxiv.org/abs/1409.5800}
+  {arXiv:1409.5800 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Zimmerman}\ \emph {et~al.}(2015)\citenamefont
+  {Zimmerman}, \citenamefont {Yang}, \citenamefont {Mark}, \citenamefont
+  {Chen},\ and\ \citenamefont {Lehner}}]{Zimmerman:2014aha}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Zimmerman}}, \bibinfo {author} {\bibfnamefont {H.}~\bibnamefont {Yang}},
+  \bibinfo {author} {\bibfnamefont {Z.}~\bibnamefont {Mark}}, \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Chen}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {L.}~\bibnamefont {Lehner}},\ }\href {\doibase
+  10.1007/978-3-319-10488-1_19} {\bibfield  {journal} {\bibinfo  {journal}
+  {Astrophys. Space Sci. Proc.}\ }\textbf {\bibinfo {volume} {40}},\ \bibinfo
+  {pages} {217} (\bibinfo {year} {2015})},\ \Eprint
+  {http://arxiv.org/abs/1406.4206} {arXiv:1406.4206 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yang}\ and\ \citenamefont
+  {Zhang}(2023)}]{Yang:2022wlm}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Zhang}},\
+  }\href {\doibase 10.1103/PhysRevD.107.064045} {\bibfield  {journal} {\bibinfo
+   {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {107}},\ \bibinfo
+  {pages} {064045} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2210.01724} {arXiv:2210.01724 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Green}\ \emph {et~al.}(2023)\citenamefont {Green},
+  \citenamefont {Hollands}, \citenamefont {Sberna}, \citenamefont {Toomani},\
+  and\ \citenamefont {Zimmerman}}]{Green:2022htq}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont
+  {Green}}, \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Hollands}},
+  \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Sberna}}, \bibinfo
+  {author} {\bibfnamefont {V.}~\bibnamefont {Toomani}}, \ and\ \bibinfo
+  {author} {\bibfnamefont {P.}~\bibnamefont {Zimmerman}},\ }\href {\doibase
+  10.1103/PhysRevD.107.064030} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {107}},\ \bibinfo {pages}
+  {064030} (\bibinfo {year} {2023})},\ \Eprint
+  {http://arxiv.org/abs/2210.15935} {arXiv:2210.15935 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Li}\ \emph {et~al.}(2023)\citenamefont {Li},
+  \citenamefont {Wagle}, \citenamefont {Chen},\ and\ \citenamefont
+  {Yunes}}]{Li:2022pcy}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.}~\bibnamefont
+  {Li}}, \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Wagle}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {N.}~\bibnamefont {Yunes}},\ }\href {\doibase
+  10.1103/PhysRevX.13.021029} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. X}\ }\textbf {\bibinfo {volume} {13}},\ \bibinfo {pages} {021029}
+  (\bibinfo {year} {2023})},\ \Eprint {http://arxiv.org/abs/2206.10652}
+  {arXiv:2206.10652 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hussain}\ and\ \citenamefont
+  {Zimmerman}(2022)}]{Hussain:2022ins}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Hussain}}\ and\ \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont
+  {Zimmerman}},\ }\href {\doibase 10.1103/PhysRevD.106.104018} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume}
+  {106}},\ \bibinfo {pages} {104018} (\bibinfo {year} {2022})},\ \Eprint
+  {http://arxiv.org/abs/2206.10653} {arXiv:2206.10653 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Wagle}\ \emph {et~al.}(2023)\citenamefont {Wagle},
+  \citenamefont {Li}, \citenamefont {Chen},\ and\ \citenamefont
+  {Yunes}}]{Wagle:2023fwl}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Wagle}}, \bibinfo {author} {\bibfnamefont {D.}~\bibnamefont {Li}}, \bibinfo
+  {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {N.}~\bibnamefont {Yunes}},\ }\href@noop {} {\  (\bibinfo
+  {year} {2023})},\ \Eprint {http://arxiv.org/abs/2311.07706} {arXiv:2311.07706
+  [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Cannizzaro}\ \emph {et~al.}(2023)\citenamefont
+  {Cannizzaro}, \citenamefont {Sberna}, \citenamefont {Green},\ and\
+  \citenamefont {Hollands}}]{Cannizzaro:2023jle}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Cannizzaro}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Sberna}},
+  \bibinfo {author} {\bibfnamefont {S.~R.}\ \bibnamefont {Green}}, \ and\
+  \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont {Hollands}},\ }\href@noop
+  {} {\  (\bibinfo {year} {2023})},\ \Eprint {http://arxiv.org/abs/2309.10021}
+  {arXiv:2309.10021 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{SpE()}]{SpECwebsite}%
+  \BibitemOpen
+  \href@noop {} {\enquote {\bibinfo {title} {The {S}pectral {E}instein
+  {C}ode},}\ }\bibinfo {note}
+  {\url{http://www.black-holes.org/SpEC.html}}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Iozzo}\ \emph {et~al.}(2021)\citenamefont {Iozzo},
+  \citenamefont {Boyle}, \citenamefont {Deppe}, \citenamefont {Moxon},
+  \citenamefont {Scheel}, \citenamefont {Kidder}, \citenamefont {Pfeiffer},\
+  and\ \citenamefont {Teukolsky}}]{Iozzo:2020jcu}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {D.~A.~B.}\
+  \bibnamefont {Iozzo}}, \bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Boyle}}, \bibinfo {author} {\bibfnamefont {N.}~\bibnamefont {Deppe}},
+  \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont {Moxon}}, \bibinfo
+  {author} {\bibfnamefont {M.~A.}\ \bibnamefont {Scheel}}, \bibinfo {author}
+  {\bibfnamefont {L.~E.}\ \bibnamefont {Kidder}}, \bibinfo {author}
+  {\bibfnamefont {H.~P.}\ \bibnamefont {Pfeiffer}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {S.~A.}\ \bibnamefont {Teukolsky}},\ }\href {\doibase
+  10.1103/PhysRevD.103.024039} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {103}},\ \bibinfo {pages}
+  {024039} (\bibinfo {year} {2021})},\ \Eprint
+  {http://arxiv.org/abs/2010.15200} {arXiv:2010.15200 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Stein}(2019)}]{Stein:2019mop}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~C.}\ \bibnamefont
+  {Stein}},\ }\href {\doibase 10.21105/joss.01683} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Open Source Softw.}\ }\textbf {\bibinfo {volume}
+  {4}},\ \bibinfo {pages} {1683} (\bibinfo {year} {2019})},\ \Eprint
+  {http://arxiv.org/abs/1908.10377} {arXiv:1908.10377 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Isi}\ and\ \citenamefont {Farr}(2021)}]{Isi:2021iql}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Isi}}\ and\ \bibinfo {author} {\bibfnamefont {W.~M.}\ \bibnamefont {Farr}},\
+  }\href@noop {} {\  (\bibinfo {year} {2021})},\ \Eprint
+  {http://arxiv.org/abs/2107.05609} {arXiv:2107.05609 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Ma}\ \emph {et~al.}(2023{\natexlab{b}})\citenamefont
+  {Ma}, \citenamefont {Sun},\ and\ \citenamefont {Chen}}]{Ma:2023cwe}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Ma}}, \bibinfo {author} {\bibfnamefont {L.}~\bibnamefont {Sun}}, \ and\
+  \bibinfo {author} {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevLett.130.141401} {\bibfield  {journal} {\bibinfo  {journal}
+  {Phys. Rev. Lett.}\ }\textbf {\bibinfo {volume} {130}},\ \bibinfo {pages}
+  {141401} (\bibinfo {year} {2023}{\natexlab{b}})},\ \Eprint
+  {http://arxiv.org/abs/2301.06705} {arXiv:2301.06705 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph
+  {et~al.}(2013{\natexlab{a}})\citenamefont {Yang}, \citenamefont {Zimmerman},
+  \citenamefont {Zengino\u{g}lu}, \citenamefont {Zhang}, \citenamefont
+  {Berti},\ and\ \citenamefont {Chen}}]{Yang:2013uba}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zengino\u{g}lu}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Zhang}}, \bibinfo
+  {author} {\bibfnamefont {E.}~\bibnamefont {Berti}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.88.044047} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {88}},\ \bibinfo {pages} {044047}
+  (\bibinfo {year} {2013}{\natexlab{a}})},\ \Eprint
+  {http://arxiv.org/abs/1307.8086} {arXiv:1307.8086 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Casals}\ \emph {et~al.}(2016)\citenamefont {Casals},
+  \citenamefont {Gralla},\ and\ \citenamefont {Zimmerman}}]{Casals:2016mel}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {M.}~\bibnamefont
+  {Casals}}, \bibinfo {author} {\bibfnamefont {S.~E.}\ \bibnamefont {Gralla}},
+  \ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont {Zimmerman}},\
+  }\href {\doibase 10.1103/PhysRevD.94.064003} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {94}},\ \bibinfo
+  {pages} {064003} (\bibinfo {year} {2016})},\ \Eprint
+  {http://arxiv.org/abs/1606.08505} {arXiv:1606.08505 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Hod}(2008{\natexlab{a}})}]{Hod:2008se}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Hod}},\ }\href {\doibase 10.1016/j.physletb.2008.08.002} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Lett. B}\ }\textbf {\bibinfo {volume}
+  {666}},\ \bibinfo {pages} {483} (\bibinfo {year} {2008}{\natexlab{a}})},\
+  \Eprint {http://arxiv.org/abs/0810.5419} {arXiv:0810.5419 [gr-qc]}
+  \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hod}(2008{\natexlab{b}})}]{Hod:2008zz}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Hod}},\ }\href {\doibase 10.1103/PhysRevD.78.084035} {\bibfield  {journal}
+  {\bibinfo  {journal} {Phys. Rev. D}\ }\textbf {\bibinfo {volume} {78}},\
+  \bibinfo {pages} {084035} (\bibinfo {year} {2008}{\natexlab{b}})},\ \Eprint
+  {http://arxiv.org/abs/0811.3806} {arXiv:0811.3806 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph {et~al.}(2012)\citenamefont {Yang},
+  \citenamefont {Nichols}, \citenamefont {Zhang}, \citenamefont {Zimmerman},
+  \citenamefont {Zhang},\ and\ \citenamefont {Chen}}]{Yang:2012he}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {D.~A.}\ \bibnamefont {Nichols}},
+  \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Zhang}}, \bibinfo
+  {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}}, \bibinfo {author}
+  {\bibfnamefont {Z.}~\bibnamefont {Zhang}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.86.104006} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {86}},\ \bibinfo {pages} {104006}
+  (\bibinfo {year} {2012})},\ \Eprint {http://arxiv.org/abs/1207.4253}
+  {arXiv:1207.4253 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Yang}\ \emph
+  {et~al.}(2013{\natexlab{b}})\citenamefont {Yang}, \citenamefont {Zhang},
+  \citenamefont {Zimmerman}, \citenamefont {Nichols}, \citenamefont {Berti},\
+  and\ \citenamefont {Chen}}]{Yang:2012pj}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {H.}~\bibnamefont
+  {Yang}}, \bibinfo {author} {\bibfnamefont {F.}~\bibnamefont {Zhang}},
+  \bibinfo {author} {\bibfnamefont {A.}~\bibnamefont {Zimmerman}}, \bibinfo
+  {author} {\bibfnamefont {D.~A.}\ \bibnamefont {Nichols}}, \bibinfo {author}
+  {\bibfnamefont {E.}~\bibnamefont {Berti}}, \ and\ \bibinfo {author}
+  {\bibfnamefont {Y.}~\bibnamefont {Chen}},\ }\href {\doibase
+  10.1103/PhysRevD.87.041502} {\bibfield  {journal} {\bibinfo  {journal} {Phys.
+  Rev. D}\ }\textbf {\bibinfo {volume} {87}},\ \bibinfo {pages} {041502}
+  (\bibinfo {year} {2013}{\natexlab{b}})},\ \Eprint
+  {http://arxiv.org/abs/1212.3271} {arXiv:1212.3271 [gr-qc]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Aretakis}(2010)}]{Aretakis:2010gd}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Aretakis}},\ }\href@noop {} {\  (\bibinfo {year} {2010})},\ \Eprint
+  {http://arxiv.org/abs/1006.0283} {arXiv:1006.0283 [math.AP]} \BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Aretakis}(2011{\natexlab{a}})}]{Aretakis:2011ha}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Aretakis}},\ }\href {\doibase 10.1007/s00220-011-1254-5} {\bibfield
+  {journal} {\bibinfo  {journal} {Commun. Math. Phys.}\ }\textbf {\bibinfo
+  {volume} {307}},\ \bibinfo {pages} {17} (\bibinfo {year}
+  {2011}{\natexlab{a}})},\ \Eprint {http://arxiv.org/abs/1110.2007}
+  {arXiv:1110.2007 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Aretakis}(2011{\natexlab{b}})}]{Aretakis:2011hc}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Aretakis}},\ }\href {\doibase 10.1007/s00023-011-0110-7} {\bibfield
+  {journal} {\bibinfo  {journal} {Annales Henri Poincare}\ }\textbf {\bibinfo
+  {volume} {12}},\ \bibinfo {pages} {1491} (\bibinfo {year}
+  {2011}{\natexlab{b}})},\ \Eprint {http://arxiv.org/abs/1110.2009}
+  {arXiv:1110.2009 [gr-qc]} \BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Aretakis}(2015)}]{Aretakis:2012ei}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Aretakis}},\ }\href {\doibase 10.4310/ATMP.2015.v19.n3.a1} {\bibfield
+  {journal} {\bibinfo  {journal} {Adv. Theor. Math. Phys.}\ }\textbf {\bibinfo
+  {volume} {19}},\ \bibinfo {pages} {507} (\bibinfo {year} {2015})},\ \Eprint
+  {http://arxiv.org/abs/1206.6598} {arXiv:1206.6598 [gr-qc]} \BibitemShut
+  {NoStop}%
+\end{thebibliography}%
