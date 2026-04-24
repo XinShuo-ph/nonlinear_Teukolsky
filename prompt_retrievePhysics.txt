@@ -1,0 +1,36 @@
+@nonlinear_Teukolsky/instructions_wolframsetup.md is generated following the prompt @nonlinear_Teukolsky/prompt_wolframsetup.txt
+However, the agent did not work as I intended. The bad behaviors that I currently see are:
+1. The agent did not first use several TODOs to do a first exploreation, like I wanted in line 17 and 19 of nonlinear_Teukolsky/prompt_wolframsetup.txt. Rather, it simply loaded several files into context and then go ahead and start writing instructions_wolframsetup.md. The better behaviors is, first use several TODOs to do a first exploreation, like I wanted in line 17 and 19 of nonlinear_Teukolsky/prompt_wolframsetup.txt, that would download several papers (references of the current 3 papers), pull several repos, and actually explore them. 
+2. Even following the current instructions_wolframsetup.md, the agent did not correctly work on M1.
+  - expected behavior: slowly read the paper, look for important references, go to arxiv and download .tex sources of the references. And the reference backtrace goes on. This would cost a great amount of context (several 200k context window, I expect to see at least 10 context summarizations in M1).
+  - actual behavior: the agent only read one paper (the 2401 one) and went ahead writing in the knowledge folder. This is simply rewriting that paper, not deep dive into the physics behind.
+3. For M2, similar problems exist. The agent did not deeply explore and understand the codebase I referenced. But went ahead writing several .md files into the knowledge folder, without even decently testing the codes.
+4. Then the agent started to work on M3. Without the careful understanding in M1 and M2, as well as the preparation/re-expression before writing the instructions_wolframsetup.md, I do not think the current code delivered is of highest quality the current agent can achieve.
+
+However, the current version should be saved. Make smart use of git. I expect to do this kind of retrievePhysics improvement of instruction plans several times until I see desired behaviors of the agent. For each improvement, I expect to start from the clean repo (only the prompt, instructions, and papers), frequently use git to go back and fourth in the iterations of improvement. I have already documented the first trial, and made a clean init repo.
+
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git status
+On branch first_trial
+nothing to commit, working tree clean
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git branch
+* first_trial
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git log --oneline --graph --decorate --all
+* ae0a435 (HEAD -> first_trial) first iteration following nonlinear_Teukolsky/prompt_wolframsetup.txt
+* 5676262 clear initial status
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git checkout -b main 5676262
+Switched to a new branch 'main'
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git log --oneline --graph --decorate --all
+* ae0a435 (first_trial) first iteration following nonlinear_Teukolsky/prompt_wolframsetup.txt
+* 5676262 (HEAD -> main) clear initial status
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git branch
+  first_trial
+* main
+(base) THYGXQRCV0:nonlinear_Teukolsky bytedance$ git checkout first_trial
+Switched to branch 'first_trial'
+
+----
+TODO:
+- review the information above
+- review @.cursor/projects/Users-bytedance/agent-transcripts/d08b46fd-41c8-4355-891a-07727b21e919/d08b46fd-41c8-4355-891a-07727b21e919.jsonl
+- based on the prompt/instructions and the unexpected behavior, write new prompt/instructions to fix. Document this as branch "second trial".
+ 
