@@ -1,0 +1,696 @@
+\section{Post-Newtonian expansion of the Regge-Wheeler equation}
+\label{sec:ReggeWheeler}
+
+In this section, we review a post-Newtonian expansion method for
+the Schwarzschild background, based on the Regge-Wheeler equation.
+We focus on the gravitational waves emitted to infinity, but
+not on those absorbed by the black hole. The black hole absorption
+is deferred to Section~\ref{sec:MSTformalism}, in which we review
+the Mano-Suzuki-Takasugi method for solving the Teukolsky equation.
+
+Since we are interested in the waves emitted to infinity,
+as seen from Eq.~(\ref{eq:Rinfty}), what we need is a method 
+to evaluate the ingoing-wave Teukolsky
+function $R^{\rm in}_{\ell m\omega}$, or its counterpart
+of the Regge-Wheeler equation, $X^{\rm in}_{\ell m\omega}$,
+which are related by Eq.~(\ref{eq:xtor}).
+In addition, we assume $\omega>0$ whenever it is necessary
+throughout this section. Formulas and equations for $\omega<0$
+are obtained from the symmetry 
+$\bar{X}^{\rm in}_{\ell m\omega}=X^{\rm in}_{\ell -m-\omega}$.
+
+\subsection{Basic assumptions}
+
+We consider the case of a test particle with mass $\mu$ in an orbit
+which is nearly circular around a black hole with mass 
+$M\gg\mu$. 
+For a nearly circular orbit, say at $r\sim r_0$,
+what we need to know is the behavior of
+ $R^{\rm in}_{\ell m\omega}$ at $r\sim r_0$. 
+In addition, the contribution of $\omega$ to $R^{\rm in}_{\ell m\omega}$ 
+comes mainly from $\omega\sim m\Omega_\varphi$, where
+$\Omega_\varphi\sim (M/r_0^3)^{1/2}$ is the orbital angular frequency.
+
+Thus, if we express the Regge-Wheeler
+equation (\ref{eq:rw}) in terms of a non-dimensional variable
+$z\equiv \omega r$, with a non-dimensional parameter
+$\epsilon\equiv 2M\omega$, we are interested in the behavior
+of $X^{\rm in}_{\ell m\omega}(z)$ at
+$z\sim\omega r_0\sim m (M/r_0)^{1/2}\sim v$ with
+ $\epsilon\sim 2m (M/r_0)^{3/2}$ $\sim v^3$, where
+$v\equiv (M/r_0)^{1/2}$ is the characteristic orbital velocity.
+The post-Newtonian expansion assumes that $v$ is much smaller
+than the velocity of light; $v\ll 1$. Consequently, we have
+$\epsilon\ll v\ll 1$ under the post-Newtonian expansion.
+
+To obtain $X^{\rm in}_{\ell m\omega}$ (which we denote below by
+$X_\ell$ for simplicity) under these assumptions,
+we find it convenient to rewrite the Regge-Wheeler equation
+in an alternative form. It is
+\begin{equation}
+\Big[{d^2\over dz^2}+{2\over z}{d\over dz}
++\Big(1-{\ell(\ell+1)\over z^2}\Big)\Big]\xi_\ell
+=\epsilon e^{-iz}{d\over dz}\left[{1\over z^3}
+   {d\over dz}\left(e^{iz}z^2\xi_\ell(z)\right)\right],
+\label{eq:xieq}
+\end{equation}
+where $\xi_\ell$ is a function related to $X_\ell$ as
+\begin{equation}
+X_{\ell}=ze^{-i\epsilon\ln(z-\epsilon)}\xi_{\ell}\,.
+\label{eq:xidef}
+\end{equation}
+The ingoing-wave boundary condition of $\xi_\ell$ is derived
+ from Eqs.~(\ref{eq:xinasy}) and (\ref{eq:xidef}) as 
+\begin{equation}
+\xi_{\ell}\to\cases{
+A^{\rm inc}_\ell e^{i\epsilon\ln\epsilon} z^{-1} e^{-iz}
++ A^{\rm ref}_\ell e^{-i\epsilon\ln\epsilon} z^{-1}
+e^{i(z+ 2\epsilon \ln z)}\,& 
+for $r^* \to \infty$, \cr
+A^{\rm trans}_\ell \epsilon^{-1}
+e^{i \epsilon (\ln \epsilon - 1)}\, & for
+$r^* \to -\infty$. }
+\label{eq:xiasy}
+\end{equation}
+The above form of the Regge-Wheeler equation is used
+in the following subsections.
+
+It should be noted that if we recover the gravitational constant
+$G$, we have $\epsilon=2GM\omega$. Thus, the expansion in terms of 
+$\epsilon$ corresponds to the post-Minkowski expansion, and
+expanding the Regge-Wheeler equation
+with the assumption $\epsilon\ll 1$ gives a set of iterative
+wave equations on the flat spacetime background. 
+One of the most significant differences between the 
+black hole perturbation theory and any theory based on 
+the flat spacetime background is the presence of 
+the black hole horizon in the former case. 
+Thus, if we naively expand the Regge-Wheeler equation 
+with respect to $\epsilon$, the horizon boundary condition
+becomes unclear, since there is no horizon on the
+flat spacetime. To establish the boundary condition at 
+the horizon, we need to treat the Regge-Wheeler equation 
+near the horizon separately. We thus have to find a
+solution near the horizon and the solution
+obtained by the post-Minkowski expansion must be
+matched with it in the region where both solutions
+are valid.
+
+It may be of interest to note the difference between 
+the matching used in the BDI approach for the
+post-Newtonian expansion~\cite{ref:blanchet,ref:BDI}
+and the matching used here. 
+In the BDI approach, the matching is done between 
+the post-Minkowskian metric and the near-zone post-Newtonian metric.
+In our case, the matching is done between the post-Minkowskian
+gravitational field and the gravitational field near
+the black hole horizon. 
+
+\subsection{Horizon solution; $\bm{z\ll 1}$}
+
+In this subsection, we first consider the solution
+near the horizon, which we call the horizon solution,
+based on \cite{ref:PoSa}.
+To do so, we assume
+$z \ll 1$ and treat $\epsilon$ as a small 
+number, but leave the ratio $z/\epsilon$ arbitrary.
+We change the independent variable to $x=1-z/\epsilon$
+and the wave function to
+\begin{eqnarray}
+Z =\left({\epsilon\over z}\right)^3{X_\ell\over A^{\rm trans}_\ell}
+=\left({\epsilon\over z}\right)^2 {\epsilon\,\xi_\ell\over
+A^{\rm trans}_\ell e^{i \epsilon (\ln \epsilon - 1)}}\,.
+\end{eqnarray}
+Note that the horizon corresponds to $x=0$.
+We then have
+\begin{eqnarray}
+&&x(x-1)Z'' + \bigl[2(3-i\epsilon)x-(1-2i\epsilon)\bigr] Z'
+\nonumber \\ 
+&&\qquad
++\bigl[6-\ell(\ell+1)-5i\epsilon+
+\epsilon^2(2-3x+x^2) \bigr] Z = 0,
+\label{eq:Zeq}
+\end{eqnarray}
+where a prime denotes differentiation with respect to $x$. 
+We look for a solution which is regular at $x=0$.
+
+First, we consider the lowest order solution
+by setting $\epsilon=0$ in Eq.~(\ref{eq:Zeq}).
+The boundary condition (\ref{eq:xiasy}) 
+requires that $Z=1$ at $x=0$.
+The solution which satisfies the boundary condition is 
+\begin{eqnarray}
+Z=\sum_{n=0}^{\ell-2} {(2-\ell)_n (\ell+3)_n\over n!} x^n\,;
+\quad
+(a)_n={\Gamma(a+n)\over \Gamma(a)}. 
+\label{eq:Zeq0}
+\end{eqnarray}
+Thus, the lowest order solution is a polynomial of order $\ell-2$
+in $x=1-z/\epsilon$. 
+
+Next, we consider the solution accurate to $O(\epsilon)$. 
+We neglect the terms of $O(\epsilon^2)$ in Eq.~(\ref{eq:Zeq}).
+Then its takes the form of a hypergeometric equation, 
+\begin{equation}
+x(x-1)Z'' + \bigl[(a+b+1)x-c\bigr] Z'+abZ=0, 
+\end{equation}
+with parameters
+\begin{eqnarray}
+a &=& -(\ell-2) - i \epsilon + O(\epsilon^2), \nonumber \\
+b &=& \ell+3-i \epsilon + O(\epsilon^2), \label{eq:hypara} \\
+c &=& 1-2i\epsilon. \nonumber
+\end{eqnarray}
+The two linearly independent solutions are $F(a,b;c;x)$ and
+$x^{1-c} F(a+1-c,b+1-c;2-c;x)$, where $F$ is the hypergeometric
+function. However, only the first solution
+is regular at $x=0$. 
+We therefore obtain
+\begin{equation}
+\xi_\ell(z) = A^{\rm trans}_\ell\epsilon^{-1}
+e^{i \epsilon (\ln\epsilon - 1)} \left({z\over\epsilon}\right)^2
+F\left(a,b;c;1-{z\over\epsilon}\right).
+\label{eq:xihorizon}
+\end{equation}
+
+The above solution must be matched with the solution obtained
+from the post-Minkowski expansion of Eq.~(\ref{eq:xieq}),
+which we call the outer solution, in a region both solutions are valid.
+It is the region where the post-Newtonian expansion is applied,
+i.e., the region $\epsilon\ll z\ll1$.
+For this purpose, we rewrite Eq.~(\ref{eq:xihorizon}) 
+as (see, e.g., Eq.~(15.3.8) of \cite{ref:handbook})
+\begin{eqnarray}
+\xi_\ell&=&
+A^{\rm trans}_\ell\epsilon^{-1}
+e^{i\epsilon(\ln\epsilon-1)}
+\biggl[\left({z\over \epsilon}\right)^{\ell+i\epsilon}
+\frac{\Gamma(c) \Gamma(b-a)}{\Gamma(b)\Gamma(c-a)}
+F(a,c-b;a-b+1;{\epsilon\over z})
+\cr
+&&\qquad
++\left({z\over \epsilon}\right)^{-\ell-1+i\epsilon}
+\frac{\Gamma(c) \Gamma(a-b)}{\Gamma(a)\Gamma(c-b)}
+F(b,c-a;b-a+1;{\epsilon\over z})\biggr]. 
+\label{eq:xihorizon2}
+\end{eqnarray}
+This naturally allows the expansion in $\epsilon/z$.
+It should be noted that 
+the second term in the square brackets of the above expression
+is meaningless as it is, since the factor $\Gamma(a-b)$
+diverges for integer $\ell$.
+So, when evaluating the second term,
+we first have to extend $\ell$ to a non-integer number. Then,
+only after expanding it in terms of $\epsilon$, we should take 
+the limit of an integer $\ell$. One then finds that this 
+procedure gives rise to an additional factor of $O(\epsilon)$.
+For $\epsilon/z\ll1$, it therefore becomes
+$O(\epsilon^{2\ell+2})$ higher in $\epsilon$ than the first term.
+Then we obtain
+\begin{eqnarray}
+\xi_\ell(\epsilon \ll z \ll 1) &=&
+\frac{(2\ell)!}{(\ell-2)!(\ell+2)!}
+\frac{z^\ell}{\epsilon^{\ell+1}}
+\biggl[1 + i \epsilon (a_\ell +\ln z)
+\nonumber \\ 
+& & \qquad
+-\frac{(\ell-2)(\ell+2)}{2\ell} \frac{\epsilon}{z} +
+O(\epsilon^2) \biggr],
+\label{eq:xihorizon3}
+\end{eqnarray}
+where 
+\begin{equation}
+a_\ell = 2\gamma + \psi(\ell-1) + \psi(\ell+3) - 1, 
+\end{equation}
+and $\psi(n)$ is the digamma function,
+\begin{equation}
+\psi(n)=-\gamma+\sum_{k=1}^{n-1} k^{-1},
+\end{equation}
+and $\gamma \simeq 0.57721$ is the Euler constant.
+
+As we will see below, the above solution is accurate enough
+to determine the boundary condition
+of the outer solution up to 6PN order of expansion.
+
+\subsection{Outer solution; $\bm{\epsilon \ll 1}$}
+
+We now solve Eq.~(\ref{eq:xieq}) in the limit $\epsilon \ll 1$,
+i.e., by applying the post-Minkowski expansion to it.
+In this subsection, we consider the solution to $O(\epsilon)$.
+Then  we match the solution to the horizon solution given by
+Eq.~(\ref{eq:xihorizon3}) at $\epsilon\ll z\ll1$.
+
+By setting 
+\begin{equation}
+\xi_\ell(z) = \sum_{n=0}^{\infty} \epsilon^n \xi_\ell^{(n)}(z), 
+\label{eq:xiexpand}
+\end{equation}
+each $\xi_\ell^{(n)}(z)$ is found to satisfy
+\begin{equation}
+\Big[{d^2\over dz^2}+{2\over z}{d\over dz}
++\Big(1-{\ell(\ell+1)\over z^2}\Big)\Big]\xi_\ell^{(n)}
+=e^{-iz}{d\over dz}\left[{1\over z^3}
+   {d\over dz}\left(e^{iz}z^2\xi_\ell^{(n-1)}(z)\right)\right].
+\label{eq:xieq2}
+\end{equation}
+Equation (\ref{eq:xieq2}) is an inhomogeneous spherical Bessel
+equation. It is the simplicity of this equation which motivated
+the introduction of the auxiliary function $\xi_\ell$~\cite{ref:sasaki}.
+
+The zeroth-order solution, $\xi_\ell^{(0)}$, satisfies the homogeneous 
+spherical Bessel equation, and must be a linear combination 
+of the spherical Bessel functions of the first and 
+second kinds, $j_\ell(z)$ and $n_\ell(z)$. 
+Here, we demand the compatibility with the horizon solution
+(\ref{eq:xihorizon3}). Since $j_\ell(z)\sim z^\ell$ and 
+$n_\ell(z)\sim z^{-\ell-1}$, $n_\ell(z)$ does not match 
+with the horizon solution at the leading order of $\epsilon$. 
+We therefore have 
+\begin{equation}
+\xi_\ell^{(0)}(z) = \alpha_\ell^{(0)} j_\ell(z).
+\label{eq:xi0}
+\end{equation}
+The constant $\alpha_\ell^{(0)}$ represents the overall 
+normalization of the solution. Since it can be chosen
+arbitrary, we set $\alpha_\ell^{(0)}=1$ below.
+
+The procedure to
+obtain $\xi_\ell^{(1)}(z)$ was described in detail in
+\cite{ref:sasaki}. 
+Using the Green function $G(z,z') = j_\ell(z_<) n_\ell(z_>)$, 
+Eq.~(\ref{eq:xieq2}) may be put into an indefinite integral
+form,
+\begin{eqnarray}
+\xi_\ell^{(n)}&=&n_\ell\int^z dz z^2 e^{-iz}j_\ell
+\left[{1\over z^3}(e^{iz}z^2 \xi_\ell^{(n-1)}(z))'\right]'\cr
+&&
+-j_\ell\int^z dz z^2 e^{-iz}n_\ell
+\left[{1\over z^3}(e^{iz}z^2 \xi_\ell^{(n-1)}(z))'\right]'.
+\label{eq:xigreen}
+\end{eqnarray}
+The calculation is tedious but straightforward.
+All the necessary formulas to obtain
+$\xi^{(n)}_{\ell}$ for $n\le2$ are given in Appendix 
+of \cite{ref:sasaki} or Appendix D of \cite{ref:supplement}.
+Using those formulas, we have for $n=1$,
+\begin{eqnarray}
+\xi^{(1)}_{\ell}
+&=&
+\alpha_\ell^{(1)}j_\ell+\beta_\ell^{(1)} n_\ell \cr
+&&
++{(\ell-1)(\ell+3)\over2(\ell+1)(2\ell+1)}j_{\ell+1}
+    -\left({\ell^2-4\over2\ell(2\ell+1)}
+        +{2\ell-1\over\ell(\ell-1)}\right)j_{\ell-1}
+\cr
+&&
++R_{\ell,0} j_0
++\sum_{m=1}^{\ell-2}\left({1\over m}+{1\over m+1}\right)
+           R_{\ell,m} j_m
+-2D_{\ell}^{nj}+ij_\ell\ln z. 
+\label{eq:xi1}
+\end{eqnarray}
+Here, $D_{\ell}^{nj}$ and $R_{\ell,m}$ are functions
+defined as follows. The function $D_{\ell}^{nj}$ is given by
+\begin{equation}
+D_{\ell}^{nj}={1\over 2}\left[j_{\ell} \,{\rm Si}(2z)-n_{\ell} 
+\left({\rm Ci}(2z)-\gamma-\ln 2z\right)\right], 
+\end{equation}
+where ${\rm Ci}(x)=-\int^{\infty}_x dt\cos t/t$ and 
+${{\rm Si}(x)}=\int^x_0 dt\sin t/t$. 
+The function $R_{m,k}$
+is defined by $R_{m,k} =z^2 (n_m j_k -j_m n_k)$.
+It is a polynomial in inverse powers of $z$ given by
+\begin{equation}
+R_{m,k}= -\sum_{r=0}^{[(m -k -1)/2]} (-1)^r
+    {\Gamma(m-k-r)\Gamma\left(m+{1\over 2}-r \right)
+    \over r!\,\Gamma(m -k -2r)\Gamma\left(k +{3\over 2}+r\right)}
+    \left({2\over z}\right)^{m-k-1-2r},    
+\label{eq:Rmkdef}
+\end{equation}
+for $m>k$, and 
+\begin{equation}
+ R_{m,k}=-R_{k,m}.
+\label{eq:Rmksym}
+\end{equation}
+for $m<k$. 
+
+Here, we again perform the matching with the horizon solution
+(\ref{eq:xihorizon3}). It should be noted that $\xi^{(1)}_\ell$
+given by Eq.~(\ref{eq:xi1}) is regular in the limit $z\to0$
+except for the term $\beta^{(1)}_\ell n_\ell$.
+By examining the asymptotic behavior 
+of Eq.~(\ref{eq:xi1}) at $z\ll 1$, we find $\beta_\ell^{(1)}=0$,
+i.e., the solution is regular at $z=0$.
+As for $\alpha_\ell^{(1)}$, it only contributes 
+to the renormalization of $\alpha_\ell^{(0)}$. Hence we 
+set $\alpha_\ell^{(1)}=0$. 
+Thus, the transmission amplitude $A^{\rm trans}_\ell$ is determined 
+to $O(\epsilon)$ as 
+\begin{equation}
+A^{\rm trans}_\ell
+={(\ell-2)!(\ell+2)!\over (2\ell)!(2\ell+1)!}\epsilon^{\ell+1}
+[1-i\epsilon\,a_\ell+O(\epsilon^2)]\,.
+\end{equation}
+It may be noted that this explicit expression for $A^{\rm trans}_\ell$
+is unnecessary for the evaluation of gravitational waves at infinity.
+It is relevant only for the evaluation
+of the black hole absorption.
+
+\subsection{More on the inner boundary condition
+of the outer solution}
+
+In this subsection, we discuss the inner boundary 
+condition of the outer solution in more detail. 
+As we have seen in the previous subsection, 
+the boundary condition of $\xi_{\ell}$ 
+is that it is regular at $z\to0$,
+at least to $O(\epsilon)$. While in the full
+non-linear level, the horizon boundary is at $z=\epsilon$.
+We therefore investigate to what order in $\epsilon$
+the condition of regularity at $z=0$ can be applied.
+
+Let us consider the general form of
+the horizon solution. With $x=1-z/\epsilon$, it
+is expanded in the form,
+\begin{equation}
+\xi_{\ell}
+=\xi_{\ell}^{\{0\}}(x)+\epsilon\, \xi_{\ell}^{\{1\}}(x)
+          +\epsilon^2\, \xi_{\ell}^{\{2\}}(x)+\cdots. 
+\end{equation}
+The lowest order solution $\xi_{\ell}^{\{0\}}(x)$ is given 
+by the polynomial (\ref{eq:Zeq0}). 
+Apart from the common overall factor, it is 
+schematically expressed as
+\begin{eqnarray}
+\xi_{\ell}^{\{0\}}
+=\left(z\over \epsilon\right)^\ell
+\bigg[1+c_1{\epsilon\over z}+\cdots +
+c_{\ell-2}\bigg({\epsilon\over z}\bigg)^{\ell-2}\bigg].
+\end{eqnarray}
+Thus, $\xi_{\ell}^{\{0\}}$ does not have a term matched
+with $n_\ell$, but it matches with $j_\ell$. 
+We have
+ $\xi_{\ell}^{\{0\}}=z^\ell\epsilon^{-\ell}\sim\epsilon^{-\ell}j_\ell$. 
+A term that matches with $n_\ell$ first appears
+from $\xi_{\ell}^{\{1\}}$. This can be seen from 
+the horizon solution valid to $O(\epsilon)$, Eq.~(\ref{eq:xihorizon2}).
+The second term in the square brackets of it produces a term 
+$\epsilon\,(z/\epsilon)^{-\ell-1}=\epsilon^{\ell+2}z^{-\ell-1}
+\sim\epsilon^{\ell+2}n_\ell$. 
+This term therefore becomes $O(\epsilon^{2\ell+2}/z^{2\ell+1})$ 
+higher than the lowest order term $\epsilon^{-\ell}j_\ell$. 
+Since $\ell\geq 2$, this effect first appears at $O(\epsilon^6)$
+in the post-Minkowski expansion, while
+it first appears at $O(v^{13})$ in the post-Newtonian expansion
+if we note that $\epsilon=O(v^3)$ and $z=O(v)$.
+This implies, in particular, that if we are interested in the
+gravitational waves emitted to infinity, we may simply
+impose the regularity at $z=0$ as the inner boundary
+condition of the outer solution for the calculation
+up to 6PN order beyond the quadrupole formula.
+
+The above fact that a non-trivial boundary condition due to the
+presence of the black hole horizon appears at $O(\epsilon^{2\ell+2})$
+in the post-Minkowski expansion can be more easily seen
+as follows. Since $j_\ell=O(z^\ell)$ as $z\rightarrow0$, we have
+$X_\ell\rightarrow O(\epsilon^{\ell+1})e^{-iz^*}$,
+or $A^{\rm trans}_\ell=O(\epsilon^{\ell+1})$,
+where $z^*=z+\epsilon\ln(z-\epsilon)$.
+On the other hand, from the asymptotic behavior of $j_\ell$ at
+$z=\infty$, the coefficients $A^{\rm inc}_\ell$ and $A^{\rm ref}_\ell$ 
+must be of order unity. Then using the Wronskian argument,
+we find
+\begin{equation}
+ |A^{\rm inc}_\ell|-|A^{\rm ref}_\ell|
+={|A^{\rm trans}_\ell|^2\over|A^{\rm inc}_\ell|+|A^{\rm ref}_\ell|}
+    =O(\epsilon^{2\ell+2}).
+\end{equation}
+Thus, we immediately see that a non-trivial boundary condition
+appears at $O(\epsilon^{2\ell+2})$.
+
+It is also useful to keep in mind the above fact when we solve
+for $\xi_\ell$ under the post-Minkowski expansion.
+It implies that we may choose a phase so that
+$A^{\rm inc}_\ell$ and $A^{\rm ref}_\ell$ are complex conjugate 
+to each other, to $O(\epsilon^{2\ell+1})$.
+With this choice, the imaginary part of $X_\ell$, which reflects the 
+boundary condition at horizon, do not appear until
+$O(\epsilon^{2\ell+2})$ because the Regge-Wheeler equation is real. 
+Then recalling the relation of $\xi_\ell$ to $X_\ell$,
+Eq.~(\ref{eq:xidef}), ${\rm Im}\left(\xi^{(n)}_\ell\right)$
+for a given $n\le 2\ell+1$ is completely determined in terms of 
+${\rm Re}\left(\xi^{(r)}_\ell\right)$ for $r\le n-1$.
+That is, we may focus on solving
+only the real part of Eq.~(\ref{eq:xieq2}).
+
+\subsection{Structure of the ingoing-wave function to
+ $\bm{O(\epsilon^2)}$} 
+
+With the boundary condition discussed in the previous 
+section, we can integrate the ingoing-wave
+Regge-Wheeler function iteratively to higher orders of $\epsilon$ 
+in the post-Minkowskian expansion, $\epsilon\ll 1$. 
+This was carried out in \cite{ref:sasaki} to $O(\epsilon^2)$
+and in \cite{ref:TTS} to $O(\epsilon^3)$
+(See \cite{ref:supplement} for details).
+Here, we do not recapitulate the details of the calculation
+since it is already quite involved at $O(\epsilon^2)$,
+with much less space for physical intuition.
+Instead, we describe the general properties of the 
+ingoing-wave function to $O(\epsilon^2)$. 
+
+As discussed in the previous section, 
+the ingoing wave Regge-Wheeler function $X_\ell$ can be 
+made real up to $O(\epsilon^{2\ell+1})$, or to $O(\epsilon^5)$
+of the post-Minkowski expansion if we recall $\ell\geq2$.
+Choosing the phase of $X_\ell$ in this way, 
+let us explicitly write down the expressions of
+ ${\rm Im}(\xi^{(n)}_\ell)$ ($n=1,2$) in terms of
+ ${\rm Re}(\xi_\ell^{(m)})$ ($m\leq n-1$). 
+We decompose the real and imaginary parts of 
+$\xi_\ell^{(n)}$ as 
+\begin{equation}
+\xi_\ell^{(n)}=f_\ell^{(n)}+ig_\ell^{(n)}.
+\end{equation}
+Inserting this expression into Eq.~(\ref{eq:xidef}) and 
+expanding the result with respect to $\epsilon$, 
+and noting $f_\ell^{(0)}=j_\ell$ and $g_\ell^{(0)}=0$, 
+we find 
+\begin{eqnarray}
+X_\ell&=&
+e^{-i\epsilon\ln(z-\epsilon)}z(j_\ell+
+\epsilon(f_\ell^{(1)}+ig_\ell^{(1)})+
+\epsilon^2(f_\ell^{(2)}+ig_\ell^{(2)})+\cdots)
+\nonumber\\
+&=&
+z\left(j_\ell+\epsilon f_\ell^{(1)}
++\epsilon^2\left(f_\ell^{(2)}+g_\ell^{(1)}\ln z-
+{1\over 2}j_\ell(\ln z)^2\right)+\cdots\right)
+\nonumber\\
+&&+iz\left(\epsilon(g_\ell^{(1)}-j_\ell\ln z)+
+\epsilon^2\left(g_\ell^{(2)}+{1\over z}j_\ell-
+f_\ell^{(1)}\ln z\right)+\cdots\right).
+\end{eqnarray}
+Hence, we have 
+\begin{equation}
+g_\ell^{(1)}=j_\ell\,\ln z\,
+\quad
+g_\ell^{(2)}=-{1\over z}\,j_\ell+f_\ell^{(1)}\ln z, 
+\cdots.
+\end{equation}
+We thus have the post-Minkowski expansion of $X_\ell$ as 
+\begin{eqnarray}
+&&
+X_\ell=\sum_{n=0}^{\infty} \epsilon^n X_\ell^{(n)},
+\nonumber\\
+&&
+X_\ell^{(0)}=z\, j_\ell\,,
+\quad
+X_\ell^{(1)}=z f_\ell^{(1)}\,,
+\quad
+X_\ell^{(2)}=z\left(f_\ell^{(2)}
++{1\over 2}j_\ell\,(\ln z)^2\right), \cdots.
+\label{eq:Xinge}
+\end{eqnarray}
+
+Now, let us consider the asymptotic behavior of 
+$X_\ell$ at $z\ll 1$. As we know that $\xi^{(1)}_\ell$
+and $\xi^{(2)}_\ell$ are regular at $z=0$, 
+it is readily obtained by simply assuming 
+Taylor expansion forms for them (including possible
+$\ln z$ terms), inserting them to Eq.~(\ref{eq:xieq2}),
+and comparing the terms of the same order on both
+sides of the equation.
+We denote the right-hand side of Eq.~(\ref{eq:xieq2}) 
+by $S^{(n)}_\ell$.
+
+For $n=1$, we have
+\begin{eqnarray}
+{\rm Re}\left(S^{(1)}_\ell\right)
+&=&
+{1\over z}\left(j_\ell''+{1\over z}j_\ell'
+                       -{4+z^2\over z^2}j_\ell\right)
+\nonumber\\
+&=&
+\cases{O(z)~&for $\ell=2$,\cr
+        O(z^{\ell-3})~&for $\ell\geq 3$.\cr}
+\label{eq:S1}
+\end{eqnarray}
+Inserting this to Eq.~(\ref{eq:xieq2}) with $n=1$
+we find
+\begin{equation}
+{\rm Re}\left(\xi^{(1)}_\ell\right)=f^{(1)}_\ell
+=\cases{O(z^3)~&for $\ell=2$,\cr
+        O(z^{\ell-1})~&for $\ell\geq3$.\cr}
+\label{eq:Rexione}
+\end{equation}
+Of course, this behavior is consistent
+with the full post-Minkowski solution
+given in Eq.~(\ref{eq:xi1}).
+
+For $n=2$, we then have
+\begin{eqnarray}
+{\rm Re}\left(S^{(2)}_\ell\right)
+&=&{1\over z}\left(f^{(1)}_\ell{}''+{1\over z}f^{(1)}_\ell{}'
+                       -{4+z^2\over z^2}f^{(1)}_\ell\right)
+      -{1\over z}\left(2g^{(1)}_\ell{}'+{1\over z}g^{(1)}_\ell\right)
+\nonumber\\
+&=&
+-{1\over z}\left(j_\ell\,\ln z\right)'-{1\over z^2}j_\ell\,\ln z
++\cases{O(z^{\ell-2})~&for $\ell=2,3$,\cr
+        O(z^{\ell-4})~&for $\ell\geq4$,\cr}
+\label{eq:S2}
+\end{eqnarray}
+This gives
+\begin{equation}
+{\rm Re}\left(\xi^{(2)}_\ell\right)=f^{(2)}_\ell
+   =\cases{O(z^\ell)+O(z^\ell)\ln z
+                     -{1\over2}j_\ell(\ln z)^2~&for $\ell=2,3$,\cr
+           O(z^{\ell-2})+O(z^\ell)\ln z
+                     -{1\over2}j_\ell(\ln z)^2~&for $\ell\geq4$.\cr}
+\label{eq:Rexitwo}
+\end{equation}
+Note that the $\ln z$ terms in (\ref{eq:S2}) arising from 
+$g^{(1)}_\ell$ gives the $(\ln z)^2$ term in $f^{(2)}_\ell$
+that just cancels the $j_\ell(\ln z)^2/2$ term of
+$X^{(2)}_\ell$ in Eq.~(\ref{eq:Xinge}).
+
+Inserting Eqs.~(\ref{eq:Rexione}) and (\ref{eq:Rexitwo}) 
+into the relevant expressions in Eq.~(\ref{eq:Xinge}), we find
+\begin{eqnarray}
+X_2&=&
+z^3\left[O(1)+\epsilon\, O(z)
+          +\epsilon^2\left\{O(1)+O(1)\ln z\right\}+\cdots\right],
+\cr
+X_3&=&
+z^3\left[O(z)+\epsilon\, O(1)
+          +\epsilon^2\left\{O(z)+O(z)\ln z\right\}+\cdots\right],
+\label{eq:Xinz0}
+\\
+X_\ell&=&
+z^3\left[O(z^{\ell-2})+\epsilon\, O(z^{\ell-3})
+          +\epsilon^2\left\{O(z^{\ell-4})
+                   +O(z^{\ell-2})\ln z\right\}
+                    +\cdots\right]~(\ell\geq4).
+\nonumber
+\end{eqnarray}
+Note that, for $\ell=2$ and $3$,
+the leading behavior of $X_\ell^{(n)}$ at $n=\ell-1$ 
+is more regular than the naively expected behavior, $\sim z^{\ell+1-n}$,
+which propagates to the consecutive higher order terms in $\epsilon$.
+This behavior seems to hold for general $\ell$, but we do not know a
+physical explanation of it.
+
+Given a post-Newtonian order to which we want to calculate, 
+by setting $z=O(v)$ and $\epsilon=O(v^3)$, the above asymptotic
+behaviors tell us the highest order of $X_\ell^{(n)}$ we need.
+We also see the presence of $\ln z$ terms in $X_\ell^{(2)}$. 
+The logarithmic terms appear as a consequence of the 
+mathematical structure of the Regge-Wheeler equation at $z\ll 1$. 
+The simple power series expansion of $X_\ell^{(n)}$ in terms of $z$
+breaks down at $O(\epsilon^2)$, and we have to add logarithmic
+terms to obtain the solution. 
+These logarithmic terms will give rise to $\ln v$ terms in the 
+wave-form and luminosity formulas at infinity, beginning 
+at $O(v^6)$~\cite{ref:TN,ref:TS}. 
+It is not easy to explain physically how these $\ln v$ terms appear. 
+But the above analysis suggests that the $\ln v$ terms 
+in the luminosity originate from some spatially 
+local curvature effects in the near zone. 
+
+Now we turn to the asymptotic behavior at $z=\infty$.
+For this purpose, let the asymptotic form of $f^{(n)}_\ell$ be
+\begin{equation}
+f^{(n)}_\ell\rightarrow P^{(n)}_\ell j_\ell+Q^{(n)}_\ell n_\ell
+ \quad{\rm as}~z\rightarrow\infty\,.
+\label{eq:PQdef}
+\end{equation}
+Noting Eq.~(\ref{eq:Xinge}) and the equality
+$e^{-i\epsilon\ln(z-\epsilon)}=e^{-iz^*}e^{iz}$, 
+the asymptotic form of $X_\ell$ is expressed as
+\begin{eqnarray}
+X_\ell&\rightarrow&
+       A^{\rm inc}_\ell e^{-i(z^*-\epsilon\ln\epsilon)}
+       +A^{\rm ref}_\ell e^{i(z^*-\epsilon\ln\epsilon)}, 
+\nonumber\\
+A^{\rm inc}_\ell&=&{1\over2}i^{\ell+1}e^{-i\epsilon\ln\epsilon}
+\Bigl[1+\epsilon\left\{P^{(1)}_\ell
+                       +i\left(Q^{(1)}_\ell+\ln z\right)\right\}
+\cr
+&&\qquad
+    +\epsilon^2\left\{\left(P^{(2)}_\ell-Q^{(1)}_\ell\ln z\right\}
+            +i\left(Q^{(2)}_\ell+P^{(1)}_\ell\ln z\right)\right\}
+    +\cdots\Bigr].
+\label{eq:Ainlogform}
+\end{eqnarray}
+Note that
+$$
+\omega r^*=\omega\left(r+2M\ln{r-2M\over2M}\right)
+           =z^*-\epsilon\ln\epsilon,
+\label{eq:zrstar}
+$$
+because of our definition of $z^*$, $z^*=z+\epsilon+\ln(z-\epsilon)$.
+The phase factor $e^{-i\epsilon\ln\epsilon}$ of $A^{\rm inc}_\ell$
+originates from this definition, but it represents a physical phase
+shift due to wave propagation on the curved background.
+
+As one may immediately notice,
+the above expression for $A^{\rm inc}_\ell$ 
+contains $\ln z$-dependent terms.
+Since $A^{\rm inc}_\ell$ should be constant,
+$P^{(n)}_\ell$ and $Q^{(n)}_\ell$ should contain appropriate
+$\ln z$-dependent terms which exactly cancel the $\ln z$-dependent
+terms in the formula (\ref{eq:Ainlogform}).
+To be explicit, we must have
+\begin{eqnarray}
+ P^{(1)}_\ell&=&p^{(1)}_\ell\,,
+\cr
+ Q^{(1)}_\ell&=&q^{(1)}_\ell-\ln z\,,
+\cr
+ P^{(2)}_\ell&=&p^{(2)}_\ell+q^{(1)}_\ell\ln z-(\ln z)^2\,,
+\cr
+ Q^{(2)}_\ell&=&q^{(2)}_\ell-p^{(1)}_\ell\ln z\,,
+\label{eq:PQlog}
+\end{eqnarray}
+where $p^{(n)}_\ell$ and $q^{(n)}_\ell$ are constants.
+These relations can be used to check the consistency of
+the solution $f^{(n)}$ obtained by integration.
+In terms of $p^{(n)}_\ell$ and $q^{(n)}_\ell$,
+$A^{\rm inc}_\ell$ is expressed as
+\begin{equation}
+ A^{\rm inc}_\ell
+  ={1\over2}i^{\ell+1}e^{-i\epsilon\ln\epsilon}
+    \left[1+\epsilon\left(p^{(1)}_\ell+iq^{(1)}_\ell\right)
+          +\epsilon^2\left(p^{(2)}_\ell+iq^{(2)}_\ell\right)
+          +\cdots\right].
+\label{eq:Ainform}
+\end{equation}
+
+Note that the above form of $A^{\rm inc}_\ell$
+implies that the so-called tail of radiation, which is due to the curvature
+scattering of waves, will contain $\ln v$ terms
+as phase shifts in the waveform, but will not give rise to
+such terms in the luminosity formula. This supports our previous
+argument on the origin of the $\ln v$ terms in the luminosity.
+That is, it is not due to the wave propagation effect but due to
+some near-zone curvature effect.
+

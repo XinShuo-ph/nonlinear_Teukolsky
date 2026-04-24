@@ -1,0 +1,470 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Gravitational waves from a particle orbiting a black hole} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:luminosity}
+
+Based on the ingoing wave functions discussed in the 
+previous two sections, we can derive gravitational wave energy and 
+angular momentum flux emitted to infinity. 
+The formula for the energy and the angular momentum luminosity 
+to infinity are given by Eqs.~(\ref{eq:Eflux}) and (\ref{eq:Jflux}).
+Since most of the calculations are very long, we only show
+the final results. In \cite{ref:supplement}, some details 
+of the calculations are summarized. 
+We define the post-Newtonian expansion parameter by 
+$x\equiv(M\Omega_\varphi)^{1/3}$ where $M$ is the mass of the black hole,
+$\Omega_\varphi$ is the orbital angular frequency of the particle. 
+Since the parameter $x$ is directly related to
+the observable frequency, 
+this result can be compared with the results by another method easily. 
+
+\subsection{Circular orbit around a Schwarzschild black hole}
+First, we show gravitational waves luminosity emitted by a particle 
+in circular orbit around the Schwarzschild black hole~\cite{ref:TS,ref:TTS}.
+In this case, $\Omega_\varphi$ is given, 
+in the Schwarzschild coordinate, by $\Omega_\varphi=(M/r_0^3)^{1/2}$ 
+$\equiv \Omega_c$, where $r_0$ is the orbital radius. 
+The luminosity to $O(x^{11})$ is given by
+\begin{eqnarray}
+\left\langle{dE\over dt}\right\rangle&=&\left({dE\over dt}\right)_N
+\nonumber\\
+&\times&\Biggl[
+1 - {1247\over 336}\,x^2 + 4\,\pi\,{x^3} -{44711\over 9072}\,{x^4} 
+-{8191\,\pi \over 672}\,{x^5} 
+\nonumber\\
+&&+\left( {{6643739519}\over {69854400}} -{{1712\,\gamma }\over {105}}
+ + {{16\,{{\pi }^2}}\over 3} -{{3424\,\ln 2}\over {105}} 
+- {{1712\,\ln x}\over {105}} \right)\,{x^6}
+\nonumber\\
+&&-{16285\,\pi \over {504}}\,{x^7} 
+\nonumber\\
+&&+\left( -{{323105549467}\over {3178375200}} + 
+   {{232597\,\gamma }\over {4410}}  -{{1369\,{{\pi }^2}}\over{126}}
+\right.
+\nonumber\\
+&&\qquad
+\left. + {{39931\,\ln 2}\over {294}} 
+   - {{47385\,\ln 3}\over {1568}} + {{232597\,\ln x}\over {4410}}
+          \right)\,{x^8}
+\nonumber\\
+&&+  \left( {{265978667519\,\pi }\over {745113600}}
+  -{{6848\,{\gamma}\,\pi }\over {105}} 
+  -{{13696\,\pi \,\ln 2}\over {105}} 
+  -{{6848\,\pi\,{\ln x}}\over {105}} \right) x^9 
+\nonumber\\
+&& + \left( -{{2500861660823683}\over {2831932303200}} 
+  + {{916628467\,{\gamma}}\over {7858620}} 
+  - {{424223\,{{\pi }^2}}\over {6804}}\right. 
+\nonumber\\
+&&\qquad
+ \left. - {{83217611\,\ln 2}\over {1122660}} 
+  + {{47385\,\ln 3}\over {196}}
+  + {{916628467\,{\ln x}}\over {7858620}}\right) x^{10}
+\nonumber\\
+&&+\left( {{8399309750401\,\pi }\over {101708006400}} 
+  + {{177293\,{\gamma}\,\pi }\over {1176}}\right.
+\nonumber\\
+&&\qquad
+ \left. + {{8521283\,\pi \,\ln 2}\over {17640}} 
+  - {{142155\,\pi \,\ln 3}\over {784}}
+  + {{177293\,\pi\,{\ln x}}\over {1176}}\right) x^{11} \Biggr],
+\label{eq:dEdt11}
+\end{eqnarray}
+where $(dE/dt)_N$ is the Newtonian quadrupole luminosity given by
+\begin{equation}
+\left({dE\over dt}\right)_{\rm N}={32\mu^2M^3\over5r_0^5}
+={32\over5}\left({\mu\over M}\right)^2x^{10}.
+\label{eq:Enewton}
+\end{equation}
+This is the 5.5PN formula beyond the lowest, 
+Newtonian quadrapole formula. 
+We can find that our result agrees with the standard post-Newtonian 
+results up to $O(x^5)$~\cite{ref:BDIWW}
+in the limit  $\mu/M$ $\ll 1$. 
+
+\subsection{Circular orbit on the equatorial plane around a Kerr black
+hole}
+
+Next, we consider a particle 
+in circular orbit on the equatorial plane 
+around a Kerr black hole~\cite{ref:TSTS}. 
+In this case, the orbital angular frequency $\Omega_\varphi$ is given by 
+\begin{eqnarray}
+\Omega_\varphi=
+\Omega_c\left[1-q v^3+q^2 v^6+O(v^9)\right],
+\end{eqnarray}
+where $\Omega_c$ is the orbital angular frequency 
+of the circular orbit in Schwarzschild case, 
+$v=(M/r_0)^{1/2}$, $q=a/M$, and $r_0$ is the orbital radius
+in the Boyer-Lindquist coordinate. 
+The effect of the angular momentum of the black hole is 
+given by the corrections depending on the parameter $q$. 
+Here, $q$ is arbitrary as long as $|q|<1$. 
+The luminosity is given  up to $O(x^8)$ (4PN order) by 
+\begin{eqnarray}
+\left\langle{dE \over dt}\right\rangle
+ &=&\left({dE\over dt}\right)_{\rm N}
+\left( 1 + \left(\hbox{$q$-independent terms}\right)
+ - {{11\,q}\over 4}\,{x^3} + {{33\,{q^2}}\over {16}} \,{x^4} 
+\right.\nonumber\\
+&-& {{59\,q}\over {16}}\,{x^5} 
++\left( - {{65\,\pi \,q}\over 6} + 
+         {{611\,{q^2}}\over {504}}\right)\,{x^6} 
+\nonumber\\
+&+& \left( {{162035\,q}\over {3888}} +{{65\,\pi \,{q^2}}\over 8} 
+          - {{71\,{q^3}}\over {24}} \right) \,{x^7} 
+\nonumber\\
+&+&\left.
+ \left({{359\,\pi \,q}\over {14}} + {{22667\,{q^2}}\over {4536}} 
+        + {{17\,{q^4}}\over {16}}\right)\,{x^8}\right). 
+\end{eqnarray}
+
+\subsection{Slightly eccentric orbit around 
+a Schwarzschild black hole}
+
+Next, we consider a particle 
+in slightly eccentric orbit on the equatorial plane 
+around a Schwarzschild black hole (\cite{ref:supplement},Sec.7). 
+We define $r_0$ as the minimum of radial potential $R(r)/r^4$. 
+We also define an eccentricity parameter $e$ from the maximum 
+radius of the orbit $r_{\rm max}$, which is given by 
+$r_{\rm max}=r_0(1+e)$. 
+These conditions are explicitly given by 
+\begin{eqnarray}
+{\partial(R/r^4)\over \partial r}\bigg|_{r=r_0}=0,
+\quad\mbox{and}\quad R(r_0(1+e))=0.
+\end{eqnarray}
+We assume $e\ll 1$. 
+In this case, $\Omega_\varphi$ is given to $O(e^2)$ by 
+\begin{eqnarray}
+\Omega_\varphi=\Omega_c\left[1-f(v)e^2\right],
+\quad\quad
+f(v)={3(1-3v^2)(1-8v^2)\over 2(1-2v^2)(1-6v^2)},
+\end{eqnarray}
+where $\Omega_c=(M/r_0^3)^{1/2}$ is the orbital 
+angular frequency in the circular orbit case.
+We show the energy and angular momentum luminosity
+which are accurate to $O(e^2)$ and to $O(x^8)$ beyond
+the Newtonian order. They are given by 
+\begin{eqnarray}
+\left\langle{dE \over dt}\right\rangle
+&=&\left({dE\over dt}\right)_{\rm N}
+\Biggl[1 + \left(\hbox{\rm $e$-independent terms}\right)
+\nonumber\\
+&&+ 
+  {e^2}\,\left( {{157}\over {24}} - 
+     {{6781\,{x^2}}\over {168}} + 
+     {{2335\,\pi \,{x^3}}\over {48}} - 
+     {{14929\,{x^4}}\over {189}} - 
+     {{773\,\pi \,{x^5}}\over 3} \right.
+\nonumber\\
+&&+{{156066596771\,{x^6}}\over {69854400}} 
+-{{106144\,{\gamma}\,{x^6}}\over {315}} 
++{{992\,{{\pi }^2}\,{x^6}}\over 9} 
+\nonumber\\
+&&- {{80464\,{x^6}\,\ln 2}\over {315}} 
+-{{234009\,{x^6}\,\ln 3}\over {560}} 
+-{{106144\,{x^6}\,\ln x}\over {315}} 
+\nonumber\\
+&&-{{32443727\,\pi \,{x^7}}\over {48384}} 
+-{{3045355111074427\,{x^8}}\over {671272842240}} 
++{{507208\,{\gamma}\,{x^8}}\over {245}} 
+\nonumber\\
+&&
+-{{31271\,{{\pi }^2}\,{x^8}}\over {63}} 
+-{{151336\,{x^8}\,\ln 2}\over {441}} 
++{{12887991\,{x^8}\,\ln 3}\over {3920}} 
+\nonumber\\
+&&\left.
++{{507208\,{x^8}\,\ln x}\over {245}} 
+\right) \Biggr],
+\label{eq:esdedtx}
+\end{eqnarray}
+and
+\begin{eqnarray}
+\left\langle{dJ_z \over dt}\right\rangle
+&=&\left({dJ\over dt}\right)_{\rm N}
+\Biggl[1+\left(\hbox{\rm $e$-independent terms}\right)
+\nonumber\\
+&&+{e^2}\,\left( {{23}\over 8} 
+- {{3259\,{x^2}}\over {168}} 
++{{209\,\pi \,{x^3}}\over 8} 
+-{{1041349\,{x^4}}\over {18144}} 
+-{{785\,\pi \,{x^5}}\over 6} \right.
+\nonumber\\
+&&+{{91721955203\,{x^6}}\over {69854400}} 
+-{{41623\,{\gamma}\,{x^6}}\over {210}} 
++{{389\,{{\pi }^2}\,{x^6}}\over 6} 
+-{{24503\,{x^6}\,\ln 2}\over {210}} 
+\nonumber\\
+&&
+-{{78003\,{x^6}\,\ln 3}\over {280}} 
+-{{41623\,{x^6}\,\ln x}\over {210}} 
+-{{91565\,\pi \,{x^7}}\over {168}} 
+\nonumber\\
+&&
+-{{105114325363\,{x^8}}\over {72648576}} 
++{{696923\,{\gamma}\,{x^8}}\over {630}} 
+-{{4387\,\pi^2\,{x^8}}\over {18}} 
+\nonumber\\
+&&\left.
+- {{7051\,{x^8}\,\ln 2}\over {10}} 
++{{3986901\,{x^8}\,\ln 3}\over {1960}} 
++{{696923\,{x^8}\,\ln x}\over {630}} 
+\right) \Biggr],
+\end{eqnarray}
+where $(dJ/dt)_{\rm N}$ is the Newtonian angular momentum
+flux expressed in terms of $x$, 
+\begin{equation}
+\left({dJ_z\over dt}\right)_{\rm N}
+={32\over 5}\left(\mu\over M\right)^2 M x^7,
+\label{eq:Jnewtonx}
+\end{equation}
+and the $e$-independent terms in both $\langle dE/dt\rangle$ and 
+$\langle dJ/dt\rangle$ are the same and are given by the terms in the
+case of circular orbit, Eq.~(\ref{eq:dEdt11}).
+
+\subsection{Slightly eccentric orbit around a Kerr black hole}
+
+Next, we consider a particle 
+in slightly eccentric orbit on the equatorial plane 
+around a Kerr black hole~\cite{ref:tagoshi}. 
+We define the orbital radius $r_0$ and the eccentricity 
+in the same way as in the Schwarzschild case by 
+\begin{eqnarray}
+{\partial(R/r^4)\over \partial r}\bigg|_{r=r_0}=0,
+\quad\mbox{and}\quad R(r_0(1+e))=0.
+\end{eqnarray}
+We also assume $e\ll 1$. 
+In this case, $\Omega_\varphi$ is given to $O(e^2)$ by 
+\begin{eqnarray}
+\Omega_\varphi&=&\Omega_c
+\biggl[1 - qv^3
++e^2\left( -{{3}\over {2}} + 
+   {9\over 2}v^2 - {9\over 2}qv^3 + 
+   3\left( 6 + {q^2} \right)v^4 - 
+   60q v^5\right) 
+\nonumber\\
+&&
++ O(v^6) \biggr]. 
+\label{eq:omegaphi}
+\end{eqnarray}
+
+We show the energy and angular momentum luminosity
+which are accurate to $O(e^2)$ and to $O(x^5)$ beyond
+Newtonian order.
+\begin{eqnarray}
+\left\langle{dE \over dt}\right\rangle
+&=&\left({dE\over dt}\right)_{\rm N}
+\Bigl\{1-{\frac {1247}{336}}\,{x}^{2}
+-{11\over 4}\,q{x}^{3}+4\,{x}^{3}\pi 
+-{\frac {44711}{9072}}\,{x}^{4}+{\frac {33}{16}}\,{x}^{4}{q}^{2}
+\nonumber\\
+&&
+-{\frac {59}{16}}\,q{x}^{5}-{\frac {8191}{672}}\,{x}^{5}\pi
++\bigl({\frac {157}{24}}
+-{\frac {6781}{168}}\,{x}^{2}
+-{\frac {2009}{72}}\,q{x}^{3}
++{\frac {2335}{48}}\,{x}^{3}\pi
+\nonumber\\
+&&
+-{\frac {14929}{189}}\,{x}^{4}
++{\frac {281}{16}}\,{x}^{4}{q}^{2}
+-{\frac {2399}{56}}\,q{x}^{5}-{\frac {773}{3}}\,{x}^{5}\pi\bigr){e}^{2}
+\Bigr\}, 
+\end{eqnarray}
+
+\begin{eqnarray}
+\left\langle{dJ_z \over dt}\right\rangle
+&=&\left({dJ_z\over dt}\right)_{\rm N}
+\Bigl\{
+1-{\frac {1247}{336}}\,{x}^{2}
+-{11\over 4}\,q{x}^{3}+4\,{x}^{3}\pi 
+-{\frac {44711}{9072}}\,{x}^{4}
++{\frac {33}{16}}\,{x}^{4}{q}^{2}
+\nonumber\\
+&&
+-{\frac {59}{16}}\,q{x}^{5}-{\frac {8191}{672}}\,{x}^{5}\pi
++\bigl({\frac {23}{8}}
+-{\frac {3259}{168}}\,{x}^{2}
+-{\frac {371}{24}}\,q{x}^{3}+{\frac {209}{8}}\,{x}^{3}\pi
+\nonumber\\
+&&
+-{\frac {1041349}{18144}}\,{x}^{4}+{\frac {171}{16}}\,{x}^{4}{q}^{2}
+-{\frac {243}{8}}\,q{x}^{5}
+-{\frac {785}{6}}\,{x}^{5}\pi \bigr){e}^{2}\Bigr\}.
+\end{eqnarray}
+
+\subsection{Circular orbit with small inclination from the 
+equatorial plane around a Kerr black hole}
+
+Next, we consider a particle 
+in circular orbit with small inclination from the equatorial plane 
+around a Kerr black hole~\cite{ref:SSTT}. 
+In this case, apart from the energy $E$
+and $z$-component of the angular momentum $l_z$, the particle motion 
+has another constant of motion; the Carter constant $C$.
+The orbital plane of the particle precesses
+around the symmetric axis of black hole, and the degree of 
+precession is determined by the value of the Carter constant. 
+We introduce a dimensionless parameter $y$ defined by 
+\begin{eqnarray}
+y={C\over Q^2}, \quad\quad Q^2=l_z^2+a^2(1-E^2).
+\end{eqnarray}
+Given the Carter constant and orbital radius $r_0$, 
+the energy and angular momentum is uniquely determined by 
+$R(r)=0$, and $\partial R(r)/\partial r=0$.
+By solving the geodesic equation with the assumption $y\ll 1$,
+we find that $y^{1/2}$ is equal to the inclination angle 
+from the equatorial plane. 
+The angular frequency $\Omega_\varphi$ is determined 
+to $O(y)$ and $O(v^4)$ as
+\begin{eqnarray}
+\Omega_\varphi=\Omega_c\left[1-qv^3
++{3\over 2}y\left(qv^3-q^2v^4\right)+O(v^6)\right].
+\label{eq:inclinedOmega}
+\end{eqnarray}
+
+We show the energy and the $z$-component angular flux to $O(v^5)$.
+\begin{eqnarray}
+\left\langle {dE \over dt} \right\rangle &=&
+\left({dE\over dt}\right)_{\rm N}
+\biggl( 1 -{1247 \over 336}v^2+4\pi v^3 
+ -{73 \over 12}qv^3\left(1-{y\over2}\right)
+ -{44711 \over 9072}v^4 \cr
+&&+{33 \over 16}q^2v^4-{527 \over 96}q^2v^4 y -{8191 \pi \over 672}v^5
++{3749 \over 336}qv^5\left(1-{y\over2}\right) \biggr). 
+\label{eq:Etotincl}
+\end{eqnarray} 
+
+\begin{eqnarray}
+\left\langle{dJ_z\over dt}\right\rangle
+&=&\left({dJ_z\over dt}\right)_{\rm N}
+\biggl[
+\left(1-{y\over2}\right)-{1247\over336}v^2\left(1-{y\over2}\right)
++4\pi v^3\left(1-{y\over2}\right)
+\cr
+&&-{61\over12}qv^3\left(1-{y\over2}\right)
+-{44711\over9072}v^4\left(1-{y\over2}\right)
++q^2v^4\left({33\over16}-{229\over32}y\right)
+\cr
+&&-{8191\over672}\pi v^5\left(1-{y\over2}\right)
++qv^5\left({417\over56}-{4301\over224}y\right)
+\biggr].
+\label{eq:Jtotincl}
+\end{eqnarray}
+
+Using Eq.~(\ref{eq:inclinedOmega}), we can express $v$ in terms 
+of $x=(M\Omega_\varphi)^{1/3}$ as 
+\begin{eqnarray}
+v=x\left[1 + {q\over 3}x^3+{1\over 2}y\left(-qx^3 +q^2x^4\right) \right]. 
+\end{eqnarray}
+We then express Eqs.~(\ref{eq:Etotincl}) and (\ref{eq:Jtotincl}) 
+in terms of $x$ as 
+\begin{eqnarray}
+\left\langle {dE \over dt} \right\rangle &=&
+\left({dE\over dt}\right)_{\rm N}
+\biggl[1 - \frac{1247}{336}x^2 + \left( 4\,\pi  - \frac{11}{4}q - 
+     \frac{47}{24}qy \right) \,x^3 
+\nonumber\\
+&&
+-\frac{44711}{9072}x^4  
++ q^2 x^4\left(\frac{33}{16} - \frac{47}{96}y \right)
+-\frac{8191\,\pi }{672}x^5 
+\nonumber\\
+&&
++qx^5\left(- \frac{59}{16} + 
+     \frac{11215}{672}y \right) \biggr],
+\\
+\left\langle{dJ_z\over dt}\right\rangle
+&=&\left({dJ_z\over dt}\right)_{\rm N}
+\biggl[
+\left(1-{y\over 2}\right) -{1247\over 336}x^2\left(1-{y\over 2}\right)
++4\pi x^3\left(1-{y\over 2}\right)
+\nonumber\\
+&&-q x^3\left({7\over 2}y+{11\over 4}\left(1-{y\over 2}\right)\right)
+-{44711\over 9072}x^4\left(1-{y\over 2}\right)
++q^2x^4\left({33\over 16}-{117\over 32}y\right)
+\nonumber\\
+&&-{8191\over 672}\pi x^5\left(1-{y\over 2}\right)
++qx^5\left(-{59\over 16}+{687\over 224}y\right)
+\biggr].
+\end{eqnarray}
+
+\subsection{Absorption of gravitational waves by a black hole}
+
+In this section, we evaluate the energy absorption rate 
+by a black hole.
+The energy flux formula is given by \cite{ref:TP}
+\begin{equation}
+\left(dE_{\rm hole}\over dtd\Omega\right)=
+\sum_{\ell m}\int d\omega {{_{2}S_{\ell m}^2}\over 2\pi} 
+{{128 \omega k (k^2+4 {\tilde \epsilon}^2)(k^2+16 {\tilde \epsilon}^2)
+(2 M r_+)^5}\over |C|^2}
+|\tilde{Z}^{\rm H}_{\ell m\omega}|^2, 
+\label{eq:dedthole}
+\end{equation}
+where ${\tilde \epsilon}=\kappa/(4r_+)$ and 
+\begin{eqnarray}
+|C|^2&=&\left((\lambda+2)^2+4 a \omega m -4 a^2 \omega^2\right)
+  \left[\lambda^2+36 a \omega m - 36 a^2 \omega^2\right]
+\nonumber\\
+&&+(2\lambda+3)(96 a^2 \omega^2-48 a \omega m)+144 \omega^2(M^2-a^2).
+\end{eqnarray}
+
+In calculating $\tilde{Z}^{\rm H}_{\ell m\omega}$, 
+we need to evaluate the upgoing solution
+$R^{\rm up}$, and asymptotic amplitude of ingoing, and upgoing 
+solution, $B^{\rm inc}$, $B^{\rm trans}$, 
+and $C^{\rm trans}$ in Eqs.~(\ref{eq:Rin}) and (\ref{eq:Rup}).
+Evaluation of the incident amplitude $B^{\rm trans}$ of 
+the ingoing solution is essential in the calculation. 
+Poisson and Sasaki~\cite{ref:PoSa} evaluated them, in the 
+case of circular orbit around the Schwarzschild black hole, 
+up to $O(\epsilon)$ beyond the lowest order, and obtained the 
+energy flux at the lowest order, using the method 
+we have described in section~\ref{sec:ReggeWheeler}.
+Later, Tagoshi, Mano, and Takasugi~\cite{ref:TMT}
+evaluated the energy absorption 
+rate, in the Kerr case, 
+to $O(v^8)$ beyond the lowest order using the method 
+in section \ref{sec:MSTformalism}. 
+Since the resulting formula is very long and complicated, 
+we only show here to $O(v^3)$ beyond the lowest order. 
+The energy absorption rate is given by 
+\begin{eqnarray}
+\left( {dE\over dt}\right)_{\rm H}&&=
+{32\over 5}\left(\mu\over M\right)^2 x^{10}\, x^5\, \biggl[
+-{1\over 4}\,q-{3\over 4}\,{q}^{3}
++\biggl(-q-{\frac {33}{16}}\,{q}^{3}\biggr){x}^{2} \nonumber\\
+&&
++\biggl(2\,q{B_2}+{1\over 2}+{13\over 2}\,
+\kappa\,{q}^{2}+{\frac {35}{6}}\,{q}^{2}-{1\over 4}\,{q}^{4}
++{1\over 2}\,\kappa \nonumber\\
+&&
++3\,{q}^{4}\kappa+6\,{q}^{3}{B_2}\biggr){x}^{3} \biggr], 
+\label{eq:dEdthole}
+\end{eqnarray}
+where
+\begin{equation}
+B_n={1\over 2i}\left[\psi^{(0)}\left(3+{n i q\over \sqrt{1-q^2}}\right)
+-\psi^{(0)}\left(3-{n i q\over \sqrt{1-q^2}}\right)
+\right],
+\end{equation}
+and $\psi^{(n)}(z)$ is the polygamma function.
+We see that absorption effect begins at $O(v^5)$ beyond
+the quadrapole formula in the case $q\neq 0$.
+If we set $q=0$ in the above formula, 
+we have 
+\begin{equation}
+\left({dE\over dt}\right)_{\rm H}=
+\left(dE\over dt\right)_N \left(x^8+O(v^{10})\right), 
+\end{equation}
+which was obtained by Poisson and Sasaki~\cite{ref:PoSa}.
+
+We note that the leading terms in $(dE/dt)_{\rm H}$
+are negative for $q>0$, i.e., the black hole loses the energy if the
+particle is co-rotating. This is because of the superradiance for modes
+with $k<0$. 
+
+

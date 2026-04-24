@@ -1,0 +1,937 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Analytic solutions of the homogeneous Teukolsky equation
+by means of the series expansion of special functions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:MSTformalism}
+
+In this section, we review a method developed by
+Mano, Suzuki and Takasugi~\cite{ref:MST} who
+found analytic expressions of the solutions of the homogeneous
+Teukolsky equation.
+In this method, the exact solutions of the radial Teukolsky equation
+(\ref{eq:radTeukolsky}) are expressed in two kinds of series expansions.
+One is given by a series of hypergeometric functions
+and the other by a series of the Coulomb wave functions. The former is
+convergent at horizon and the latter at infinity.
+The matching of
+these two solutions are done exactly in the overlapping region of
+convergence.
+They also found that the series expansions are naturally related
+to the low frequency expansion. Properties of the analytic
+solutions were studied in detail in \cite{ref:MT}.
+Thus, the formalism is quite powerful
+when dealing with the post-Newtonian expansion, especially at
+higher orders.
+
+In many cases when we study the perturbation of a Kerr black hole,
+it is more convenient to use the Sasaki-Nakamura equation
+since it has the form of a standard wave equation,
+similar to the Regge-Wheeler equation.
+However, it is not quite suited for investigating analytic
+properties of the solution near the horizon.
+In contrast, the Mano-Suzuki-Takasugi (MST) formalism
+allows us to investigate analytic properties of the solution
+near the horizon systematically. Hence, it can be used to
+compute the higher order post-Newtonian terms of
+the gravitational waves absorbed
+into a rotating black hole.
+
+We also note that this method
+is the only existing method that can be used to calculate the
+gravitational waves emitted to infinity to an arbitrarily high
+post-Newtonian order in principle.
+
+\subsection{Angular eigenvalue}
+
+The solutions of the angular equation (\ref{eq:spheroid})
+that reduce to the spin-weighted spherical harmonics in the
+limit $a\omega\to0$ are called the spin-weighted spheroidal harmonics.
+They are the eigen functions of Eq.~(\ref{eq:spheroid}) with
+$\lambda$ being the eigenvalues.
+The eigenvalues $\lambda$ are necessary for discussions
+of the radial Teukolsky equation.
+For general spin weight $s$, the spin weighted spheroidal harmonics
+obeys 
+\begin{eqnarray}
+& &\Bigl[{1 \over \sin\theta}{d \over d\theta}
+ \Bigl\{\sin\theta {d \over d\theta} \Bigr\}
+-a^2\omega^2\sin^2\theta
+ -{(m+s\cos\theta)^2 \over \sin^2\theta}
+\nonumber\\
+& &~~~~~~~~~~~~~~~
+-2a\omega s \cos\theta+s+2ma\omega+\lambda\Bigr] 
+{}_{s}S_{\ell m}=0. 
+\end{eqnarray}
+
+In the post-Newtonian expansion, the parameter $a\omega$ is assumed
+to be small. Then, it is straightforward to obtain
+a spheroidal harmonic $_{s}S_{\ell m}$ of spin-weight $s$
+and its eigenvalue $\lambda$ perturbatively
+by the standard method~\cite{ref:PT,ref:TSTS,ref:SSTT}.
+
+It is also possible to obtain the spheroidal harmonics
+by expansion in terms of the Jacobi functions~\cite{ref:fackerell}.
+In this method, if we calculate numerically, we can obtain them
+and their eigenvalues for arbitrary value of $a\omega$.
+
+Here we only show an analytic formula for
+the eigenvalue $\lambda$ accurate to $O\left((a\omega)^2\right)$,
+which is needed for the calculation of the radial functions.
+It is given by
+\begin{equation}
+\lambda=\lambda_0+a\omega\lambda_1+a^2\omega^2 \lambda_2
++O((a\omega)^3)
+\label{eq:pnlambda}
+\end{equation}
+where
+\begin{eqnarray}
+&&\lambda_0=\ell(\ell+1)-s(s+1),
+\nonumber\\
+&&\lambda_1=-2m\left(1+{s^2\over {\ell(\ell+1)}}\right),
+\nonumber\\
+&&\lambda_2=1+(H(\ell+1)-H(\ell)-1),
+\end{eqnarray}
+with
+\begin{eqnarray}
+H(\ell)={{2(\ell^2-m^2)(\ell^2-s^2)^2}\over
+{(2\ell-1)\ell^3(2\ell+1)}}.
+\end{eqnarray}
+
+
+\subsection{Horizon solution in series of hypergeometric functions}
+
+As in Sec.~\ref{sec:ReggeWheeler},
+we focus on the ingoing-wave function of the radial
+Teukolsky equation (\ref{eq:radTeukolsky}).
+Since the analysis below is applicable to any spin,
+$|s|=0$, $1/2$, $1$, $3/2$ and $2$, we do not specify it
+except when it is needed.
+Also, the analysis is not restricted to the case $a\omega\ll 1$
+unless so stated explicitly.
+For general spin weight $s$, the homogeneous Teukolsky equation 
+is given by 
+\begin{equation}
+\Delta^{-s}{d\over dr}\left(\Delta^{s+1}{dR_{\ell m\omega}\over dr}\right)
++\left({{K^2-2is(r-M)K}\over \Delta}
++4is\omega r-\lambda\right)R_{\ell m\omega}=0. 
+\label{eq:teukolsky2}
+\end{equation}
+As before, taking account of the symmetry 
+$\bar{R}_{\ell m\omega}=R_{\ell -m -\omega}$,
+we may assume $\epsilon=2M\omega>0$ if necessary.
+
+The Teukolsky equation has two regular
+singularities at $r=r_{\pm}$, and one irregular singularity at
+$r=\infty$. This implies that it cannot be represented in the form
+of a single hypergeometric equation. However, if we focus on the
+solution near the horizon, it may be approximated by a hypergeometric
+equation. This motivates us to consider the solution expressed in terms
+of a series of hypergeometric functions.
+
+We define the independent variable $x$ in place of $z$ ($=\omega r$)
+as
+\begin{equation}
+x={{z_+-z}\over \epsilon\kappa}\,,
+\end{equation}
+where
+\[
+z_{\pm}=\omega r_{\pm}\,,\quad
+\kappa=\sqrt{1-q^2}\,,\quad
+q={a\over M}\,.
+\]
+For later convenience, we also introduce $\tau=(\epsilon-mq)/\kappa$
+and $\epsilon_{\pm}=$ $(\epsilon\pm\tau)/2$. 
+Taking into account the structure of the singularities at $r=r_{\pm}$,
+we put the ingoing-wave Teukolsky function $R_{\ell m\omega}^{\rm in}$ as
+\begin{equation}
+R^{\rm in}_{\ell m\omega}
+=e^{i\epsilon\kappa x}(-x)^{-s-i(\epsilon+\tau)/2}
+(1-x)^{i(\epsilon-\tau)/2}p_{\rm in}(x).
+\label{eq:hyperrin}
+\end{equation}
+Then the radial Teukolsky equation becomes
+\begin{eqnarray}
+&&x(1-x)p_{\rm in}{}''+[1-s-i\epsilon-i\tau-(2-2i\tau)x]p_{\rm in}{}'
+\nonumber\\
+&&\qquad\qquad+[i\tau(1-i\tau)+\lambda+s(s+1)]p_{\rm in}
+\nonumber\\
+&&\qquad=2i\epsilon \kappa[-x(1-x)p_{\rm in}{}'
++(1-s+i\epsilon-i\tau)x\,p_{\rm in}]
+\nonumber\\
+&&\qquad\qquad+[\epsilon^2-i\epsilon \kappa(1-2s)]p_{\rm in}\,,
+\label{eq:pin}
+\end{eqnarray}
+where a prime denotes $d/dx$.
+The left-hand-side of Eq.~(\ref{eq:pin}) is in the form
+of a hypergeometric equation.
+In the limit $\epsilon\to0$, noting Eq.~(\ref{eq:pnlambda}), we find that
+a solution which is finite at $x=0$ is given by
+\begin{equation}
+p_{\rm in}(\epsilon\to0)=F(-\ell-i\tau,\ell+1-i\tau,1-s-i\tau,x).
+\label{eq:pine0}
+\end{equation}
+For a general value of $\epsilon$, Eq.~(\ref{eq:pin}) suggests
+that a solution may be expanded in a series of hypergeometric functions
+with $\epsilon$ being a kind of an expansion parameter.
+This idea was extensively developed by Leaver~\cite{ref:leaver}.
+Leaver obtained solutions of the Teukolsky equation expressed
+in a series of the Coulomb wave functions. The MST formalism
+is an elegant reformulation of the one by Leaver~\cite{ref:leaver}.
+
+The essential point is to introduce the so-called renormalized
+angular momentum $\nu$ which is a generalization of $\ell$ to
+a non-integer value such that the Teukolsky equation admits
+a solution in a convergent series of hypergeometric functions.
+Namely, we add the term $[\nu(\nu+1)-\lambda-s(s+1)]\,p_{\rm in}$
+to both sides of Eq.~(\ref{eq:pin}) to rewrite it as
+\begin{eqnarray}
+&&x(1-x)p_{\rm in}{}''+[1-s-i\epsilon-i\tau-(2-2i\tau)x]p_{\rm in}{}'
+\nonumber\\
+&&\qquad\qquad+[i\tau(1-i\tau)+\nu(\nu+1)]p_{\rm in}
+\nonumber\\
+&&\qquad=2i\epsilon \kappa[-x(1-x)p_{\rm in}{}'
++(1-s+i\epsilon-i\tau)x\,p_{\rm in}]\nonumber\\
+&&\qquad\qquad+[\nu(\nu+1)-\lambda-s(s+1)
++\epsilon^2-i\epsilon \kappa(1-2s)]p_{\rm in}\,.
+\label{eq:pinnew}
+\end{eqnarray}
+Of course, no modification is done to the original equation, and
+$\nu$ is just an irrelevant parameter at this stage.
+A trick is to consider the right-hand-side of the above equation
+as a perturbation, and look for a formal solution specified by
+the index $\nu$ in a series expansion form.
+Then, only after we obtain the formal solution,
+we require that the series should converge and this requirement
+determines the value of $\nu$.
+Note that, if we take the limit $\epsilon\to0$,
+we must have $\nu\to\ell$ (or $\nu\to-\ell-1$), to assure
+ $[\nu(\nu+1)-\lambda-s(s+1)]\to0$
+and to recover the solution (\ref{eq:pine0})
+
+Let us denote the formal solution specified by
+a value of $\nu$ by $p_{\rm in}^{\nu}$. We express it
+in the series form,
+\begin{eqnarray}
+p_{\rm in}^{\nu}&=&\sum_{n=-\infty}^{\infty} a_n\, p_{n+\nu}(x),
+\label{eq:pinexpand}
+\\
+p_{n+\nu}(x)&=&F(n+\nu+1-i\tau,-n-\nu-i\tau;1-s-i\epsilon-i\tau;x).
+\end{eqnarray}
+Here, the hypergeometric functions $p_{n+\nu}(x)$ satisfy
+the recurrence relations~\cite{ref:MST},
+\begin{eqnarray}
+xp_{n+\nu}&=&-{(n+\nu+1-s-i\epsilon)(n+\nu+1-i\tau)
+\over{2(n+\nu+1)(2n+2\nu+1)}}p_{n+\nu+1}
+\nonumber\\
+&+&{1\over{2}}\left[1+{i\tau(s+i\epsilon)\over{(n+\nu)(n+\nu+1)}}\right]
+p_{n+\nu}\nonumber\\
+&-&{(n+\nu+s+i\epsilon)(n+\nu+i\tau)\over{2(n+\nu)(2n+2\nu+1)}}p_{n+\nu-1},
+\end{eqnarray}
+\begin{eqnarray}
+x(1-x)p'_{n+\nu}&=&{(n+\nu+i\tau)(n+\nu+1-i\tau)(n+\nu+1-s-i\epsilon)
+\over{2(n+\nu+1)(2n+2\nu+1)}}p_{n+\nu+1}\nonumber\\
+&+&{1\over{2}}(s+i\epsilon)
+\left[1+{i\tau(1-i\tau)\over{(n+\nu)(n+\nu+1)}}\right]
+p_{n+\nu}\nonumber\\
+&-&{(n+\nu+1-i\tau)(n+\nu+i\tau)(n+\nu+s+i\epsilon)
+\over{2(n+\nu)(2n+2\nu+1)}}p_{n+\nu-1},
+\end{eqnarray}
+Inserting the series (\ref{eq:pinexpand}) into Eq.~(\ref{eq:pinnew})
+and using the above recurrence relations,
+we obtain a three-term recurrence relation
+among the expansion coefficients
+$a_n$. It is given by
+\begin{equation}
+\alpha_n^{\nu} a_{n+1}+\beta_n^{\nu} a_n
++\gamma_n^{\nu} a_{n-1}=0,
+\label{eq:recurrence}
+\end{equation}
+where
+\begin{eqnarray}
+\alpha_n^{\nu}&=&{i\epsilon \kappa
+(n+\nu+1+s+i\epsilon)(n+\nu+1+s-i\epsilon)(n+\nu+1+i\tau)
+\over{(n+\nu+1)(2n+2\nu+3)}},
+\nonumber\\
+\beta_n^{\nu}&=&-\lambda-s(s+1)+(n+\nu)(n+\nu+1)
++\epsilon^2+\epsilon(\epsilon-mq)\nonumber\\
+&&+{\epsilon (\epsilon-mq)(s^2+\epsilon^2) \over{(n+\nu)(n+\nu+1)}},
+\label{eq:alpbetgam}\\
+\gamma_n^{\nu}&=&-{i\epsilon \kappa (n+\nu-s+i\epsilon)
+(n+\nu-s-i\epsilon)(n+\nu-i\tau)
+\over{(n+\nu)(2n+2\nu-1)}}.\nonumber
+\end{eqnarray}
+The convergence of the series (\ref{eq:pinexpand}) is determined
+by the asymptotic behaviors of the coefficients ${a_n^\nu}$
+at $n\to\pm\infty$.
+We thus discuss properties of
+the three-term recurrence relation (\ref{eq:recurrence}), and
+the role of the parameter $\nu$ in detail.
+
+The general solution of the recurrence relation (\ref{eq:recurrence})
+is expressed in terms of two linearly independent solutions
+$\{f_n^{(1)}\}$ and $\{f_{n}^{(2)}\}$ ($n=\pm1$, $\pm2,\cdots$).
+According to the theory of three-term recurrence relations
+(\cite{ref:gautschi}, p.31) 
+when there exists a pair of solutions which satisfy
+\begin{equation}
+\lim_{n\rightarrow \infty} {f_n^{(1)}\over f_n^{(2)}}=0\quad
+\left(\lim_{n\rightarrow -\infty} {f_n^{(1)}\over f_n^{(2)}}
+=0\right),
+\end{equation}
+then the solution $\{f_n^{(1)}\}$
+is called {\it minimal} as $n\to\infty$ ($n\to-\infty$).
+Any non-minimal solution is called {\it dominant}.
+The minimal solution (either as $n\to\infty$ or as $n\to-\infty$)
+is determined uniquely up to an overall normalization factor.
+
+The three-term recurrence relation is closely
+related to continued fractions.
+We introduce
+\begin{equation}
+R_n\equiv {a_{n}\over a_{n-1}}\,,\quad
+L_n\equiv {a_{n}\over a_{n+1}}\,.
+\end{equation}
+We can express $R_n$ and $L_n$ in terms of continued fractions as
+\begin{eqnarray}
+R_n&=&-{\gamma_n^\nu\over {\beta_n^\nu+\alpha_n^\nu R_{n+1}}}
+\nonumber\\
+&=&-{\gamma_{n}^\nu\over \beta_{n}^\nu-}\,
+{\alpha_{n}\gamma_{n+1}^\nu\over \beta_{n+1}^\nu-}\,
+{\alpha_{n+1}\gamma_{n+2}^\nu\over \beta_{n+2}^\nu-}\cdots,
+\label{eq:Rncont}\\
+L_n&=&-{\alpha_n^\nu\over {\beta_n^\nu+\gamma_n^\nu L_{n-1}}}
+\nonumber\\
+&=&-{\alpha_{n}^\nu\over \beta_{n}^\nu-}\,
+{\alpha_{n-1}\gamma_{n}^\nu\over \beta_{n-1}^\nu-}\,
+{\alpha_{n-2}\gamma_{n-1}^\nu\over \beta_{n-2}^\nu-}\cdots.
+\label{eq:Lncont}
+\end{eqnarray}
+These expressions for $R_n$ and $L_n$ are valid if
+the respective continued fractions converge.
+It is proved (\cite{ref:gautschi}, p.31) that the continued fraction
+(\ref{eq:Rncont}) converges if and only if
+the recurrence relation (\ref{eq:recurrence}) possesses
+a minimal solution as $n\to\infty$, and
+the same for the continued fraction (\ref{eq:Lncont})
+as $n\to-\infty$.
+
+Analysis of the asymptotic behavior of (\ref{eq:recurrence})
+shows that, as long as $\nu$ is finite,
+there exists a set of two independent solutions
+which behave as (e.g., \cite{ref:gautschi}, p.35),
+\begin{eqnarray}
+\lim_{n\rightarrow\infty}n{a_n^{(1)}\over a_{n-1}^{(1)}}
+={i\epsilon\kappa\over 2}\,,
+\quad
+\lim_{n\rightarrow\infty}{a_n^{(2)}\over n a_{n-1}^{(2)}}
+={2i\over \epsilon\kappa}\,,
+\quad
+\label{pinfty}
+\end{eqnarray}
+and another set of two independent solutions which behave as
+\begin{eqnarray}
+\lim_{n\rightarrow -\infty}n{b_n^{(1)}\over b_{n+1}^{(1)}}
+=-{i\epsilon\kappa\over 2}\,,
+\quad
+\lim_{n\rightarrow -\infty}{b_n^{(2)}\over n b_{n+1}^{(2)}}
+=-{2i\over \epsilon\kappa}\,.
+\label{ninfty}
+\end{eqnarray}
+Thus $\{a_n^{(1)}\}$ is minimal as $n\to\infty$ and
+$\{b_n^{(1)}\}$ is minimal as $n\to-\infty$.
+
+Since the recurrence relation (\ref{eq:recurrence}) possesses
+minimal solutions as $n\to\pm\infty$,
+the continued fractions on the right-hand-sides
+of Eqs.~(\ref{eq:Rncont}) and (\ref{eq:Lncont}) converge
+for $a_n=a_n^{(1)}$ and $a_n=b_n^{(1)}$.
+In general, however, $a_n^{(1)}$ and $b_n^{(1)}$ do not
+coincide.
+Here, we use the freedom of $\nu$ to obtain a consistent
+solution. Let $\{f_n^\nu\}$ be a sequence which is
+minimal for both $n\to\pm\infty$.
+We then have expressions for
+$f_n^\nu/f_{n-1}^\nu$ and $f_n^\nu/f_{n+1}^\nu$ in terms of
+continued fractions as
+\begin{eqnarray}
+\tilde{R}_n\equiv {f_n\over f_{n-1}}
+&=&-{\gamma_{n}^\nu\over \beta_{n}^\nu-}\,
+{\alpha_{n}\gamma_{n+1}^\nu\over \beta_{n+1}^\nu-}\,
+{\alpha_{n+1}\gamma_{n+2}^\nu\over \beta_{n+2}^\nu-}\cdots,
+\label{eq:contiR} \\
+\tilde{L}_n\equiv {f_n\over f_{n+1}}
+&=&-{\alpha_{n}^\nu\over \beta_{n}^\nu-}\,
+{\alpha_{n-1}\gamma_{n}^\nu\over \beta_{n-1}^\nu-}\,
+{\alpha_{n-2}\gamma_{n-1}^\nu\over \beta_{n-2}^\nu-}\cdots.
+\label{eq:contiL}
+\end{eqnarray}
+This implies
+\begin{equation}
+\tilde{R}_n \tilde{L}_{n-1}=1\,.
+\label{eq:nudefeq}
+\end{equation}
+Thus, if we choose $\nu$ such that it satisfies the implicit
+equation for $\nu$, Eq.~(\ref{eq:nudefeq}),
+for a certain $n$, we obtain a unique minimal solution $\{f_n^\nu\}$
+which is valid over the entire range of $n$, $-\infty<n<\infty$,
+that is
+\begin{eqnarray}
+\lim_{n\rightarrow\infty}n\,{f_n^\nu\over f_{n-1}^\nu}
+={i\epsilon\kappa\over 2}\,,
+\quad
+\lim_{n\rightarrow -\infty}n\,{f_n^\nu\over f_{n+1}^\nu}
+=-{i\epsilon\kappa\over 2}\,.
+\label{pninfty}
+\end{eqnarray}
+Note that if Eq.~(\ref{eq:nudefeq}) for a certain value of $n$
+is satisfied, it is automatically
+satisfied for any other value of $n$.
+
+The minimal solution is also important for the convergence of
+the series (\ref{eq:pinexpand}).
+For the minimal solution $\{f_n^\nu\}$,
+together with the properties of the hypergeometric
+functions $p_{n+\nu}$ for large $|n|$, we find
+\begin{eqnarray}
+\lim_{n\rightarrow \infty}
+n{f_{n+1}^\nu p_{n+\nu+1}(x)\over f_n^\nu p_{n+\nu}(x)}
+&=&
+-\lim_{n\rightarrow -\infty}
+n{f_{n-1}^\nu p_{n+\nu-1}(x)\over f_n^\nu p_{n+\nu}(x)}
+\cr
+&=&
+{i\epsilon\kappa\over 2}[1-2x+((1-2x)^2-1)^{1/2}].
+\end{eqnarray}
+Thus the series of hypergeometric functions
+(\ref{eq:pinexpand}) converges for all $x$ in the range
+$0\geq x>-\infty$ (in fact, for all complex values of $x$
+except at $|x|=\infty$), provided the coefficients are
+given by the minimal solution.
+
+Instead of Eq.~(\ref{eq:nudefeq}),
+we may consider an equivalent but practically more convenient form
+of an equation that determines the value of $\nu$.
+Dividing Eq.~(\ref{eq:recurrence}) by $a_n$, we find
+\begin{equation}
+\beta_n^{\nu}+\alpha_n^\nu R_{n+1}+\gamma_n^\nu L_{n-1}=0,
+\label{eq:nudefeq2}
+\end{equation}
+where $R_{n+1}$ and $L_{n+1}$ are those given by the
+continued fractions (\ref{eq:contiR}) and (\ref{eq:contiL}),
+respectively.
+Although the value of $n$ in this equation is arbitrary,
+it is convenient to set $n=0$ to solve for $\nu$.
+
+For later use, we need a series expression for
+$R^{\rm in}$ with better convergence properties
+at large $|x|$.
+Using analytic properties of hypergeometric functions,
+we have
+\begin{equation}
+R^{\rm in}=R_0^\nu+R_0^{-\nu-1},
+\end{equation}
+where
+\begin{eqnarray}
+R_0^{\nu}&=&e^{i\epsilon \kappa x}(-x)^{-s-{i\over{2}}(\epsilon+\tau)}
+(1-x)^{{i\over{2}}(\epsilon+\tau)+\nu}
+\nonumber\\
+&&
+\times\sum_{n=-\infty}
+^{\infty}f_n^{\nu}\,{\Gamma(1-s-i\epsilon-i\tau)\Gamma(2n+2\nu+1)
+\over{\Gamma(n+\nu+1-i\tau)\Gamma(n+\nu+1-s-i\epsilon)}}
+\nonumber\\
+&\times&
+(1-x)^{n}F(-n-\nu-i\tau,-n-\nu-s-i\epsilon;-2n-2\nu;{1\over{1-x}})\,.
+\end{eqnarray}
+%\begin{eqnarray}
+%R_0^{\nu}&=&e^{i\epsilon \kappa x}(-x)^{\nu-s-{i\over{2}}(\epsilon-\tau)}
+%(1-x)^{{i\over{2}}(\epsilon-\tau)}\nonumber\\
+%&&\times\sum_{n=-\infty}
+%^{\infty}f_n^{\nu}\,{\Gamma(1-s-i\epsilon-i\tau)\Gamma(2n+2\nu+1)
+%\over{\Gamma(n+\nu+1-i\tau)\Gamma(n+\nu+1-s-i\epsilon)}}\nonumber\\
+%&\times&(-x)^{n}F(-n-\nu-i\tau,-n-\nu+s+i\epsilon;-2n-2\nu;{1\over{x}})\,.
+%\end{eqnarray}
+This expression explicitly exhibits the symmetry of $R_{\rm in}$
+under the interchange of $\nu$ and $-\nu-1$. This is a result of
+the fact that $\nu(\nu+1)$ is invariant under the interchange
+$\nu\leftrightarrow-\nu-1$. Accordingly, the recurrence
+relation (\ref{eq:recurrence}) has the structure that
+$f_{-n}^{-\nu-1}$ satisfies
+the same recurrence relation as $f_n^{\nu}$.
+
+Finally, we note that if $\nu$ is a solution of
+Eq.~(\ref{eq:nudefeq}) or (\ref{eq:nudefeq2}),
+$\nu+k$ with an arbitrary integer $k$ is also a solution,
+since $\nu$ appears only in the combination of $n+\nu$.
+Thus, Eq.~(\ref{eq:nudefeq}) or (\ref{eq:nudefeq2})
+contains infinite number of roots.
+However, not all of these can be used to express a solution we want.
+As noted in the earlier part of this subsection,
+in order to reproduce the solution
+in the limit $\epsilon\rightarrow 0$, Eq.~(\ref{eq:pine0}),
+we must have $\nu\rightarrow \ell$ (or $\nu\to-\ell-1$ by symmetry).
+We thus impose a constraint on $\nu$ such that
+it must continuously approach $\ell$ as $\epsilon\rightarrow 0$.
+
+\subsection{Outer solution in series of Coulomb wave functions}
+
+The solution in series of hypergeometric functions discussed in the
+previous subsection is convergent
+at any finite value of $r$. However, it does not converge at infinity,
+and hence the asymptotic amplitudes, $B^{\rm inc}$ and $B^{\rm ref}$,
+cannot be determined from it. To determine the asymptotic amplitudes, 
+it is necessary to construct a solution which is valid at infinity
+and match the two solutions in a region where both solutions converge.
+The solution convergent at infinity was obtained by Leaver 
+in series of Coulomb wave functions~\cite{ref:leaver}.
+In this subsection, we review Leaver's solution 
+based on \cite{ref:MT}. 
+
+In this subsection again, by noting the symmetry 
+$\bar{R}_{\ell m\omega}=R_{\ell -m -\omega}$,
+we assume $\omega>0$ without loss of generality. 
+
+First, we define a variable $\hat{z}=\omega(r-r_-)=\epsilon\kappa(1-x)$.
+Let us denote a Teukolsky function by $R_C$.
+We introduce a function $f(\hat z)$ by
+\begin{equation}
+R_C=\hat{z}^{-1-s}
+\left(1-{\epsilon\kappa\over \hat{z}}
+\right)^{-s-i(\epsilon+\tau)/2} f(\hat{z})\,.
+\end{equation}
+Then the Teukolsky equation becomes
+\begin{eqnarray}
+&&\hat{z}^2 f''+[\hat{z}^2+(2\epsilon+2is)\hat{z}-\lambda-s(s+1)]f
+\nonumber\\
+&&\qquad
+=\epsilon\kappa \hat{z} (f''+f)+\epsilon\kappa(s-1+2i\epsilon)f'
+\nonumber\\
+&&\qquad\quad
+-{\epsilon\over \hat{z}}(\kappa-i(\epsilon-mq))(s-1+i\epsilon)f
+\nonumber\\
+&&\qquad\quad
++[-2\epsilon^2+\epsilon mq+\kappa(\epsilon^2+i\epsilon s)]f\,.
+\label{eq:fnueq}
+\end{eqnarray}
+We see that the right-hand-side is explicitly of 
+$O(\epsilon)$ and the left-hand-side is in the form of
+the Coulomb wave equation. Therefore, in the limit $\epsilon\to0$,
+we obtain a solution,
+\begin{equation}
+f(\hat{z})=F_\ell(-is-\epsilon, \hat{z}),
+\end{equation}
+where $F_L(\eta,\hat{z})$ is a Coulomb wave function given by 
+\begin{eqnarray}
+F_{L}(\eta,\hat{z})=e^{-i\hat{z}}2^L\hat{z}^{L+1}
+{\Gamma(L+1-i\eta)\over{\Gamma(2L+2)}}
+\Phi(L+1-i\eta,2L+2;2i\hat{z}),
+\label{eq:defcoulomb}
+\end{eqnarray}
+and $\Phi$ is the regular confluent hypergeometric function
+function (see \cite{ref:handbook}, section 13) which is regular at 
+$\hat{z}=0$.
+
+In the same spirit as in the previous subsection, 
+we introduce the renormalized angular momentum $\nu$.
+That is, we add $[\lambda+s(s+1)-\nu(\nu+1)]f(\hat{z})$ to both sides
+of Eq.~(\ref{eq:fnueq}) to rewrite it as 
+\begin{eqnarray}
+&&\hat{z}^2 f''+[\hat{z}^2+(2\epsilon+2is)\hat{z}-\nu(\nu+1)]f
+\nonumber\\
+&&\qquad=\epsilon\kappa \hat{z} (f''+f)
++\epsilon\kappa(s-1+2i\epsilon_+)f'
+-{\epsilon\over \hat{z}}(\kappa-i(\epsilon-mq))(s-1+i\epsilon)f
+\nonumber\\
+&&\qquad\quad
++[-\nu(\nu+1)+\lambda+s(s+1)
+-2\epsilon^2+\epsilon mq+\kappa(\epsilon^2+i\epsilon s)]f\,.
+\label{eq:fnueq2}
+\end{eqnarray}
+We denote the formal solution specified by the index $\nu$ by 
+$f_\nu(\hat{z})$, and
+expand it in terms of the Coulomb wave functions as
+\begin{equation}
+f_\nu=\sum_{n=-\infty}^{\infty}
+(-i)^n{(\nu+1+s-i\epsilon)_n\over (\nu+1-s+i\epsilon)_n}\,
+b_n \,F_{n+\nu}(-is-\epsilon, \hat{z})\,,
+\label{eq:expandfnu}
+\end{equation}
+where $(a)_n=\Gamma(a+n)/\Gamma(a)$.
+Then, using the recurrence relations among $F_{n+\nu}$,
+\begin{eqnarray}
+{1\over{z}}F_{n+\nu}&=&{(n+\nu+1+s-i\epsilon)
+\over{(n+\nu+1)(2n+2\nu+1)}}F_{n+\nu+1}
++{is+\epsilon\over{(n+\nu)(n+\nu+1)}}F_{n+\nu}\nonumber\\
+&+&{(n+\nu-s+i\epsilon)\over{(n+\nu)(2n+2\nu+1)}}F_{n+\nu-1},
+\\
+F'_{n+\nu}&=&-{(n+\nu)(n+\nu+1+s-i\epsilon)
+\over{(n+\nu+1)(2n+2\nu+1)}}F_{n+\nu+1}
++{is+\epsilon\over{(n+\nu)(n+\nu+1)}}F_{n+\nu}\nonumber\\
+&+&{(n+\nu+1)(n+\nu-s+i\epsilon)\over{(n+\nu)(2n+2\nu+1)}}F_{n+\nu-1}\,,
+\end{eqnarray}
+we can derive the recurrence relation among $b_n$.
+The result turns out to be identical to the one given 
+by Eq.~(\ref{eq:recurrence}) for $a_n$. We mention that
+the extra factor $(\nu+1+s-i\epsilon)_n/(\nu+1-s+i\epsilon)_n$
+in Eq.~(\ref{eq:expandfnu}) is introduced to make the recurrence
+relation exactly identical to Eq.~(\ref{eq:recurrence}).
+
+The fact that we have the same recurrence relation as 
+Eq.~(\ref{eq:recurrence}) implies that if we choose the parameter 
+$\nu$ in Eq.~(\ref{eq:expandfnu}) to be the same 
+as the one given by a solution of Eq.~(\ref{eq:nudefeq})
+ or (\ref{eq:nudefeq2}), 
+the sequence $\{f_n^\nu\}$ is also the solution for $\{b_n\}$
+which is minimal for both $n\rightarrow\pm\infty$. 
+Let us set
+$$
+g_n^\nu=(-i)^n{(\nu+1+s-i\epsilon)_n\over (\nu+1-s+i\epsilon)_n}\,f_n^\nu\,.
+$$
+By choosing $\nu$ as stated above, 
+we have the asymptotic value for the ratio of two successive terms 
+of $g_n^\nu$ as
+\begin{equation}
+\lim_{n\rightarrow\infty}n\,{g_n^\nu\over g_{n-1}^\nu}
+=\lim_{n\rightarrow -\infty}n\,{g_n^\nu\over g_{n+1}^\nu}
+={\epsilon\kappa\over 2}\,.
+\end{equation}
+Using an asymptotic property of the Coulomb wave functions,
+we have
+\begin{equation}
+\lim_{n\rightarrow \infty}
+{g_n^\nu F_{n+\nu}(z)\over g_{n-1}^\nu F_{n+\nu-1}(z)}
+=\lim_{n\rightarrow -\infty}
+{g_n^\nu F_{n+\nu}(z)\over g_{n-1}^\nu F_{n+\nu+1}(z)}
+={\epsilon\kappa\over z}\,.
+\end{equation}
+We thus find that the series (\ref{eq:expandfnu})
+converges at $\hat{z}>\epsilon\kappa$
+or equivalently $r>r_+$.
+
+The fact that we can use the same $\nu$ as in the case of 
+hypergeometric functions 
+to obtain the convergence of the series of the Coulomb wave functions
+is crucial to match the horizon and outer solutions. 
+
+Here, we note 
+an analytic property of the confluent hypergeometric function 
+(\cite{ref:HTF},p.259),
+\begin{equation}
+\Phi(a,c;x)={\Gamma(c)\over \Gamma(c-a)}e^{ia\pi}\Psi(a,c;x)
++{\Gamma(c)\over \Gamma(a)}e^{i\pi(a-c)}e^x\Psi(c-a,c;-x),
+\end{equation}
+where $\Psi$ is the irregular confluent hypergeometric function,
+and ${\rm Im}(x)>0$ is assumed.
+Using this with the identifications,
+\begin{eqnarray}
+a&=&n+\nu+1-s+i\epsilon\,, \nonumber\\
+c&=&2(n+\nu+1)\,,\nonumber\\
+x&=&2i\hat z\,,
+\nonumber
+\end{eqnarray}
+we can rewrite $R_C^\nu$ (for $\omega>0$) as
+\begin{equation}
+R_C^\nu=R_+^\nu+R_-^\nu,
+\end{equation}
+where
+\begin{eqnarray}
+R_{+}^{\nu}&=& 2^{\nu}e^{-\pi \epsilon}e^{i\pi(\nu+1-s)}
+\frac{\Gamma(\nu+1-s+i\epsilon)}{\Gamma(\nu+1+s-i\epsilon)}
+e^{-i\hat{z}}\hat{z}^{\nu+i\epsilon_+}
+(\hat{z}-\epsilon\kappa)^{-s-i\epsilon_+}\nonumber\\
+&\times&  \sum_{n=-\infty}^{\infty}i^n
+f_n^{\nu}(2\hat{z})^n
+\Psi(n+\nu+1-s+i\epsilon,2n+2\nu+2;2i\hat{z}),\nonumber\\
+&&\\
+R_{-}^{\nu}&=& 2^{\nu}e^{-\pi \epsilon}e^{-i\pi(\nu+1+s)}
+e^{i\hat{z}}\hat{z}^{\nu+i\epsilon_+}(\hat{z}-\epsilon\kappa)^{-s-i\epsilon_+}
+\nonumber\\
+&\times&\sum_{n=-\infty}^{\infty}i^n
+\frac{(\nu+1+s-i\epsilon)_n}{(\nu+1-s+i\epsilon)_n}
+f_n^{\nu}(2\hat{z})^n \nonumber\\
+&&\times
+\Psi(n+\nu+1+s-i\epsilon,2n+2\nu+2;-2i\hat{z}).
+\label{eq:RupMST}
+\end{eqnarray}
+By noting an asymptotic behavior of $\Psi(a,c;x)$ at large $|x|$,
+\begin{equation}
+\Psi(a,c;x)\rightarrow x^{-a}
+\quad\quad \mbox{as $|x|\rightarrow \infty$},
+\end{equation}
+we find 
+\begin{eqnarray}
+&&R_{+}^\nu=A_{+}^{\nu} z^{-1}e^{-i(z+\epsilon \ln z)},\\
+&&R_-^\nu=A_{-}^{\nu} z^{-1-2s} e^{i(z+\epsilon \ln z)},
+\end{eqnarray}
+where
+\begin{eqnarray}
+&&A_{+}^\nu=e^{-{\pi\over 2}\epsilon}e^{{\pi\over 2}i(\nu+1-s)}
+2^{-1+s-i\epsilon}{\Gamma(\nu+1-s+i\epsilon)\over 
+\Gamma(\nu+1+s-i\epsilon)}\sum_{n=-\infty}^{+\infty}f_n^\nu,\\
+&&A_{-}^\nu=2^{-1-s+i\epsilon}e^{-{\pi\over 2}i(\nu+1+s)}e^{-{\pi\over 2}\epsilon}
+\sum_{n=-\infty}^{+\infty}(-1)^n{(\nu+1+s-i\epsilon)_n\over 
+(\nu+1-s+i\epsilon)_n}f_n^\nu.
+\end{eqnarray}
+We can see that the functions $R_{+}^{\nu}$ and $R_{-}^{\nu}$ are
+incoming-wave and outgoing-wave solutions at infinity, respectively.
+In particular, we have the upgoing solution, defined for $s=-2$ by the
+asymptotic behavior~(\ref{eq:Rup}), expressed 
+in terms of a series of Coulomb wave functions as
+\begin{equation}
+R^{\rm up}=R_{-}^{\nu}\,.
+\label{Rupsol}
+\end{equation}
+
+\subsection{Matching of horizon and outer solutions}
+
+Now, we match the two types of solutions $R_0^\nu$ and $R_C^\nu$.
+Note that both of them are convergent in a very large region of $r$,
+namely for $\epsilon\kappa<\hat z<\infty$.
+We see that both solutions behave a
+$\hat{z}^\nu$ multiplied by a single-valued function of $\hat z$
+for large $|\hat z|$.
+Thus, the analytic properties of ${R}_{0}^{\nu}$  and ${R}_{C}^{\nu}$
+are the same, which implies that these two are identical up to
+a constant multiple.
+Therefore, we set
+\begin{equation}
+{R}_{0}^{\nu} =K_{\nu}{R}_{C}^{\nu}.
+\end{equation}
+
+In the region $\epsilon\kappa<\hat z<\infty$,
+we may expand both solutions in powers of
+$\hat{z}$ except for analytically non-trivial factors. We have
+\begin{eqnarray}
+R_0^\nu&=&e^{i\epsilon\kappa} e^{-i\hat{z}}(\epsilon\kappa)^{-\nu-i\epsilon_+}
+\hat{z}^{\nu+i\epsilon_+}
+\left({\hat{z}\over \epsilon\kappa}-1\right)^{-s-i\epsilon_+}
+%\nonumber\\
+%&&
+\sum_{n=-\infty}^{\infty}\sum_{j=0}^\infty
+C_{n,j}\hat{z}^{n-j},
+\nonumber\\
+&=&
+e^{i\epsilon\kappa} e^{-i\hat{z}}(\epsilon\kappa)^{-\nu-i\epsilon_+}
+\hat{z}^{\nu+i\epsilon_+}
+\left({\hat{z}\over \epsilon\kappa}-1\right)^{-s-i\epsilon_+}
+\sum_{k=-\infty}^{\infty}\sum_{n=k}^\infty
+C_{n,n-k}\hat{z}^{k},\nonumber\\
+\\
+R_C^\nu&=&e^{-i\hat{z}}2^\nu(\epsilon\kappa)^{-s-i\epsilon_+}
+\hat{z}^{\nu+i\epsilon_+}
+\left({\hat{z}\over \epsilon\kappa}-1\right)^{-s-i\epsilon_+}
+\sum_{n=-\infty}^{\infty}\sum_{j=0}^\infty
+D_{n,j}\hat{z}^{n+j},
+\nonumber\\
+&=&
+e^{-i\hat{z}}2^\nu(\epsilon\kappa)^{-s-i\epsilon_+}
+\hat{z}^{\nu+i\epsilon_+}
+\left({\hat{z}\over \epsilon\kappa}-1\right)^{-s-i\epsilon_+}
+\sum_{k=-\infty}^{\infty}\sum_{n=-\infty}^k
+D_{n,k-n}\hat{z}^{k},\nonumber\\
+\end{eqnarray}
+where
+\begin{eqnarray}
+C_{n,j}&=&{\Gamma(1-s-2i\epsilon_+)\Gamma(2n+2\nu+1)\over 
+\Gamma(n+\nu+1-i\tau)\Gamma(n+\nu+1-s-i\epsilon)}
+\nonumber\\
+&&\times
+{{(-n-\nu-i\tau)_j(-n-\nu-s-i\epsilon)_j}\over (-2n-2\nu)_j(j!)}
+(\epsilon\kappa)^{-n+j}f_n,
+\\
+D_{n,j}&=&(-1)^n (2i)^{n+j}
+{\Gamma(n+\nu+1-s+i\epsilon)\over \Gamma(2n+2\nu+2)}
+{(\nu+1+s-i\epsilon)_n\over (\nu+1-s+i\epsilon)_n}
+\nonumber\\
+&&\times
+{(n+\nu+1-s+i\epsilon)_j\over (2n+2\nu+2)_j(j!)} f_n.
+\end{eqnarray}
+
+Then, by comparing each integer power of $\hat{z}$ in the summation, 
+in the region $\epsilon\kappa\ll \hat{z} < \infty$, and using 
+the formula $\Gamma(z)\Gamma(1-z)$ $=\pi/\sin\pi z$, we find
+\begin{eqnarray}
+{K}_{\nu}&=&
+e^{i\epsilon\kappa}(\epsilon\kappa)^{s-\nu}2^{-\nu}
+\left(\sum_{n=-\infty}^{r}D_{n,r-n}\right)^{-1}
+\left(\sum_{n=r}^{\infty}C_{n,n-r}\right)
+\nonumber\\
+&=&
+\frac{e^{i\epsilon\kappa}(2\epsilon \kappa )^{s-\nu-r}2^{-s}i^{r}
+\Gamma(1-s-2i\epsilon_+)\Gamma(r+2\nu+2)}
+{\Gamma(r+\nu+1-s+i\epsilon)
+\Gamma(r+\nu+1+i\tau)\Gamma(r+\nu+1+s+i\epsilon)}
+\nonumber\\
+&&\times \left ( \sum_{n=r}^{\infty}
+(-1)^n\, \frac{\Gamma(n+r+2\nu+1)}{(n-r)!}
+\frac{\Gamma(n+\nu+1+s+i\epsilon)}{\Gamma(n+\nu+1-s-i\epsilon)}
+\frac{\Gamma(n+\nu+1+i\tau)}{\Gamma(n+\nu+1-i\tau)}
+\,f_n^{\nu}\right)
+\nonumber\\
+&&\times \left(\sum_{n=-\infty}^{r}
+\frac{(-1)^n}{(r-n)!
+(r+2\nu+2)_n}\frac{(\nu+1+s-i\epsilon)_n}{(\nu+1-s+i\epsilon)_n}
+f_n^{\nu}\right)^{-1},
+\label{eq:Knu}
+\end{eqnarray}
+where $r$ can be any integer, 
+and the factor ${K}_{\nu}$ should be 
+independent of the choice of $r$. 
+Although this fact is not manifest from Eq.~(\ref{eq:Knu}),
+we can check it numerically, or analytically 
+by expanding it in terms of $\epsilon$. 
+
+We thus have two expressions for the ingoing-wave function
+$R^{\rm in}$.
+One is given by Eq.~(\ref{eq:hyperrin}) with $p_{\rm in}^\nu$ 
+expressed in terms of a series of hypergeometric functions
+as given by Eq.~(\ref{eq:pinexpand}),
+which converges everywhere except at $r=\infty$.
+The other is expressed in terms of a series of Coulomb wave functions
+given by
+\begin{equation}
+R^{{\rm in}}=K_{\nu}{R}_{C}^{\nu}+
+K_{-\nu-1}{R}_{C}^{-\nu-1},
+\end{equation}
+which converges at $r>r_+$, including $r=\infty$. Combining these
+two, we have a complete analytic solution for
+the ingoing-wave function.
+
+Now we can obtain analytic expressions for
+the asymptotic amplitudes of $R^{\rm in}$,
+$B^{\rm trans}$, $B^{\rm inc}$ and $B^{\rm ref}$.
+By investigating the asymptotic behaviors of
+the solution at $r\rightarrow \infty$ and $r\rightarrow r_+$,
+they are found to be
+\begin{eqnarray}
+B^{\rm trans}&=&\left(\frac{\epsilon\kappa}{\omega}\right)^{2s}
+e^{i\epsilon_{+}\ln\kappa}\sum_{n=-\infty}^{\infty}f_{n}^{\nu}\,.
+\\
+B^{\rm inc}
+&=&\omega^{-1}\left[{K}_{\nu}-
+ie^{-i\pi\nu} \frac{\sin \pi(\nu-s+i\epsilon)}
+{\sin \pi(\nu+s-i\epsilon)}
+{K}_{-\nu-1}\right]A_{+}^{\nu} e^{-i\epsilon\ln\epsilon},
+\\
+B^{\rm ref}
+&=&\omega^{-1-2s}\left[{K}_{\nu}
++ie^{i\pi\nu} {K}_{-\nu-1}\right]A_{-}^{\nu}
+e^{i\epsilon\ln\epsilon}.
+\end{eqnarray}
+
+Incidentally, since we have
+the upgoing solution in the outer region~(\ref{Rupsol}),
+it is straightforward to obtain 
+the asymptotic outgoing amplitude at infinity
+$C^{\rm trans}$ from Eq.~(\ref{eq:RupMST}).
+We find
+\begin{eqnarray}
+C^{\rm trans}
+=\omega^{-1-2s}e^{i\epsilon\ln\epsilon}A_{-}^\nu.
+\end{eqnarray}
+
+\subsection{Low frequency expansion of hypergeometric expansion}
+
+So far, we have considered exact solutions of the Teukolsky equation. 
+Now let us consider their low frequency approximation
+and determine the value of $\nu$. We solve Eq.~(\ref{eq:nudefeq2})
+with $n=0$,
+\begin{equation}
+\beta_0^{\nu}+\alpha_0^\nu R_{1}+\gamma_{0}^\nu L_{-1}=0,
+\label{eq:nudefeq3}
+\end{equation}
+with a requirement that $\nu\rightarrow \ell$ 
+as $\epsilon\rightarrow 0$.
+
+To solve Eq.~(\ref{eq:nudefeq3}), we first note the 
+following. Unless the value of $\nu$ is such that
+the denominator in the expression of $\alpha_n^\nu$
+or $\gamma_n^\nu$ happens to vanish or $\beta_n^\nu$ happens to
+vanish in the limit $\epsilon\to0$, we have
+$\alpha_n^\nu=O(\epsilon)$, $\gamma_n^\nu=O(\epsilon)$ and
+$\beta_n^\nu=O(1)$. Also, from the asymptotic behavior of
+the minimal solution $f_n^\nu$ as $n\to\pm\infty$ given by
+Eq.~(\ref{pninfty}), we have $R_n(\nu)=O(\epsilon)$
+and $L_{-n}(\nu)=O(\epsilon)$ for sufficiently large $n$.
+Thus, except for exceptional cases
+mentioned above, the order of $a_n^\nu$ in
+$\epsilon$ increases as $|n|$ increases. That is,
+the series solution naturally gives the post-Minkowski expansion.
+
+First let us consider the case of $R_n(\nu)$ for $n>0$.
+It is easily seen that $\alpha_n^\nu=O(\epsilon)$,
+$\gamma_n^\nu=O(\epsilon)$ and $\beta_n^\nu=O(1)$ for all $n>0$.
+Therefore, we have $R_n(\nu)=O(\epsilon)$ for all $n>0$.
+
+On the other hand, for $n<0$, the order of $L_{-n}(\nu)$
+behaves irregularly for certain values of $n$. 
+For the moment, let us assume that $L_{-1}(\nu)=O(\epsilon)$.
+We see from Eqs.~(\ref{eq:alpbetgam}) that $\alpha_0^\nu=O(\epsilon)$,
+$\gamma_0^\nu=O(\epsilon)$, since $\nu=\ell+O(\epsilon)$.
+Then, Eq.~(\ref{eq:nudefeq3}) implies $\beta_0^\nu=O(\epsilon^2)$.
+Using the expansion of $\lambda$ given by Eq.~(\ref{eq:pnlambda}), we
+then find $\nu=\ell+O(\epsilon^2)$, i.e., there is no term of
+$O(\epsilon)$ in $\nu$.
+With this estimate of $\nu$, we see from Eq.~(\ref{eq:Lncont}) 
+that $L_{-1}(\nu)=O(\epsilon)$ is justified
+if $L_{-2}(\nu)$ is of order unity or smaller.
+
+The general behavior of the order of $L_{-n}(\nu)$ in $\epsilon$
+for general values of $s$ is rather complicated. However, if we
+assume $s$ to be a non-integer and $\ell\geq|s|$, and
+$\tau=(\epsilon-mq)/\kappa=O(1)$, it is relatively
+easily studied. With the assumption that $\nu=\ell+O(\epsilon^2)$,
+we find there are three exceptional cases:
+For $n=-2\ell-1$, we have $\alpha_n=O(\epsilon)$,
+$\beta=O(\epsilon^2)$ and $\gamma_n=O(\epsilon)$.
+For $n=-\ell-1$, we have
+$\alpha_n^\nu=O(1/\epsilon)$ and $\beta_n^\nu=O(1/\epsilon)$ 
+and $\gamma_n=O(\epsilon)$.
+And for $n=-\ell$, we have $\alpha_n=O(\epsilon)$, 
+$\beta_n=O(1/\epsilon)$ and $\gamma_n=O(1/\epsilon)$.
+These implies consecutively that
+$L_{-2\ell-1}(\nu)=O(1/\epsilon)$, $L_{-\ell-1}(\nu)=O(1)$
+and $L_{-\ell}(\nu)=O(\epsilon^2)$.
+To summarize, we have
+\begin{eqnarray}
+ && R_n(\nu)={f_{n}^\nu\over f_{n-1}^\nu}=O(\epsilon)
+\quad\hbox{\rm for all}~n>0,
+\nonumber\\
+ && L_{-\ell}(\nu)={f_{-\ell}^\nu\over f_{-\ell+1}^\nu}=O(\epsilon^2),
+\quad
+L_{-\ell-1}(\nu)={f_{-\ell-1}^\nu\over f_{-\ell}^\nu}=O(1),
+\nonumber\\
+&& L_{-2\ell-1}(\nu)={f_{-2\ell-1}^\nu\over f_{-2\ell}^\nu}=O(1/\epsilon),
+\nonumber\\
+ && L_{n}(\nu)={f_n^\nu\over f_{n+1}^\nu}=O(\epsilon)
+\quad\hbox{\rm for all the other}~n<0.
+\end{eqnarray}
+With these results, we can calculate the value of $\nu$ to $O(\epsilon)$,
+which is given by 
+\begin{eqnarray}
+\label{eq:nusol}
+\nu&=& \ell+{1\over{2\ell+1}}\left[-2-{s^2\over{\ell(\ell+1)}}
++{[(\ell+1)^2-s^2]^2
+\over{(2\ell+1)(2\ell+2)(2\ell+3)}}
+\right.
+\nonumber\\
+&&
+\left.
+-{(\ell^2-s^2)^2\over{(2\ell-1)2\ell(2\ell+1)}}\right]
+\epsilon^2+O(\epsilon^3).
+\end{eqnarray}
+Now one can take the limit of an integer value of $s$.
+In particular, the above holds also for $s=0$.
+Interestingly, $\nu$ is found to be independent of the azimuthal
+eigenvalue $m$ to $O(\epsilon^2)$. 
+
+The post-Minkowski expansion of homogeneous
+Teukolsky functions can be obtained with arbitrary accuracy by solving
+Eq.~(\ref{eq:recurrence}) to a desired order and by summing
+up the terms to a sufficiently large $|n|$.
+First few terms of the
+coefficients $f_n^{\nu}$ are explicitly given in \cite{ref:MST}. 
+A calculation up to a much higher order in $O(\epsilon)$ was performed 
+in \cite{ref:TMT}, in which the black hole absorption
+of gravitational waves was calculated to $O(v^8)$
+beyond the lowest order.

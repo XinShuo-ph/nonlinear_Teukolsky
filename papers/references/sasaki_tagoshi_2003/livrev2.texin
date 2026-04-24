@@ -1,0 +1,638 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Basic formulas for the black hole perturbation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\label{sec:teukolsky}
+
+\subsection{Teukolsky formalism}
+In terms of the conventional Boyer-Lindquist coordinates, the metric of
+a Kerr black hole is expressed as
+\begin{eqnarray}
+\label{Kerr}
+ds^2&=&-{\Delta\over\Sigma}(dt-a\sin^2\theta\,d\varphi)^2
++{\sin^2\theta\over\Sigma}\left[(r^2+a^2)d\varphi-a\,dt\right]^2
+\nonumber\\
+&&+{\Sigma\over\Delta}dr^2+\Sigma d\theta^2\,,
+\end{eqnarray}
+where $\Sigma=$ $r^2+a^2\cos^2\theta$ and $\Delta=$ $r^2-2Mr+a^2$.
+In the Teukolsky formalism~\cite{ref:Teu}, 
+the gravitational perturbations of a Kerr black 
+hole are described by a Newman-Penrose quantity 
+$\psi_4=-C_{\alpha\beta\gamma\delta}
+n^{\alpha}\bar{m}^\beta n^\gamma \bar{m}^\delta$, where
+$C_{\alpha\beta\gamma\delta}$
+is the Weyl tensor and 
+\begin{eqnarray*}
+&&
+n^\alpha=
+((r^2+a^2),-\Delta,0,a)/(2\Sigma),\nonumber\\
+&&
+m^\alpha=
+(ia\sin\theta,0,1,i/\sin\theta)/(\sqrt{2}(r+ia\cos\theta)).
+\end{eqnarray*}
+The perturbation equation for $\phi\equiv \rho^{-4}\psi_4$, 
+$\rho=(r-ia\cos\theta)^{-1}$, is given by 
+\begin{equation}
+{}_s{\cal O}\,\phi=4\pi\Sigma \hat{T}\,. \label{eq:masterTeu1}
+\end{equation}
+Here, the operator ${}_s{\cal O}$ is given by
+\begin{eqnarray}
+{}_s{\cal O}
+&=&-\left[{(r^2+a^2)^2\over \Delta}-a^2 \sin^2\theta\right]
+\partial_t^2-{4Mar\over \Delta}\partial_t\partial_\phi
+-\left[{a^2\over \Delta}-{1\over \sin^2\theta}\right]
+\partial_\phi^2 \nonumber\\
+&&+\Delta^{-s}\partial_r(\Delta^{s+1}\partial_r)+
+{1\over \sin\theta}\partial_\theta(\sin\theta\partial_\theta)+
+2s\left[{a(r-M)\over \Delta}+{i\cos\theta\over \sin^2\theta}
+\right]\partial_\phi \nonumber\\
+&&
++2s\left[{M(r^2-a^2)\over \Delta}-r-ia\cos\theta\right]\partial_t
+-s(s\cot^2\theta-1), \label{eq:masterTeu2}
+\end{eqnarray}
+with $s=-2$. 
+The source term $\hat T$ is given by
+\begin{eqnarray}
+\hat{T}&=&2(B'_2+B_2^{*'})\,,
+\nonumber
+\\
+B_2'&=&-{1 \over 2}\rho^8{\overline \rho}L_{-1}[\rho^{-4}L_0
+(\rho^{-2}{\overline \rho}^{-1}T_{nn})]  \nonumber\\
+&-&{1 \over 2\sqrt{2}}\rho^8{\overline \rho}\Delta^2 L_{-1}[\rho^{-4}
+{\overline \rho}^2 J_+(\rho^{-2}{\overline \rho}^{-2}\Delta^{-1}
+T_{{\overline m}n})],  \nonumber\\
+B_2'^*&=&-{1 \over 4}\rho^8{\overline \rho}\Delta^2 J_+[\rho^{-4}J_+
+(\rho^{-2}{\overline \rho}T_{{\overline m}{\overline m}})] \nonumber\\
+&-&{1 \over 2\sqrt{2}}\rho^8{\overline \rho}\Delta^2 J_+[\rho^{-4}
+{\overline \rho}^2 \Delta^{-1} L_{-1}(\rho^{-2}{\overline \rho}^{-2}
+T_{{\overline m}n})], \label{eq:B2}\\
+\nonumber
+\end{eqnarray}
+where
+\begin{eqnarray}
+L_s&=&\partial_{\theta}+{m \over \sin\theta}
+-a\omega\sin\theta+s\cot\theta, \label{eq:rho}\\
+J_+&=&\partial_r+{iK/\Delta}\,;\quad
+K=(r^2+a^2)\omega-ma\,,
+\nonumber
+\end{eqnarray}
+and $T_{nn}$, $T_{{\overline m}n}$ and 
+$T_{{\overline m}{\overline m}}$  
+are the tetrad components of the energy momentum tensor
+($T_{nn}=T_{\mu\nu}n^\mu n^\nu$ etc.).
+The bar denotes the complex conjugation.
+
+If we set $s=2$ in Eq.~(\ref{eq:masterTeu1}), with appropriate
+change of the source term, it becomes 
+the perturbation equation for $\psi_0$.
+Moreover, it describes the perturbation for scalar field ($s=0$), 
+neutrino field ($|s|=1/2$), and electromagnetic field ($|s|=1$) as well. 
+
+We decompose $\psi_4$ into the Fourier-harmonic components according to
+\begin{equation}
+\rho^{-4}\psi_4=
+\sum_{\ell m}\int d\omega 
+e^{-i\omega t+i m \varphi} \ _{-2}S_{\ell m}(\theta)
+R_{\ell m\omega}(r), \label{eq:psifour}
+\end{equation}
+The radial function $R_{\ell m\omega}$ and the angular function 
+$_{s}S_{\ell m}(\theta)$ satisfy the Teukolsky 
+equations with $s=-2$ as 
+\begin{equation}
+\Delta^2{d\over dr}\left({1\over \Delta}{dR_{\ell m\omega}\over dr}
+\right)
+-V(r) R_{\ell m\omega}=T_{\ell m\omega}, 
+\label{eq:radTeukolsky}
+\end{equation}
+\begin{eqnarray}
+& &\Bigl[{1 \over \sin\theta}{d \over d\theta}
+ \Bigl\{\sin\theta {d \over d\theta} \Bigr\}
+-a^2\omega^2\sin^2\theta
+ -{(m-2\cos\theta)^2 \over \sin^2\theta}
+\nonumber\\
+& &~~~~~~~~~~~~~~~
++4a\omega\cos\theta-2+2ma\omega+\lambda\Bigr] 
+{}_{-2}S_{\ell m}=0. \label{eq:spheroid}
+\end{eqnarray}
+The potential $V(r)$ is given by
+\begin{equation}
+V(r)=-{K^2+4i(r-M)K \over \Delta}+8i\omega r+\lambda,
+\end{equation} 
+where $\lambda$ is the eigenvalue 
+of $_{-2}S_{\ell m}^{a\omega}$.
+The angular function $_{s}S_{\ell m}(\theta)$ is called 
+the spin-weighted spheroidal harmonic, which is usually normalized as 
+\begin{equation}
+\int_0^{\pi} |_{-2}S_{\ell m}|^2 \sin\theta d\theta=1.
+\label{eq:snorm}
+\end{equation}
+In the Schwarzschild limit, it reduces to the spin-weighted spherical
+harmonic with $\lambda\to\ell(\ell+1)$. In the Kerr case, however,
+no analytic formula for $\lambda$ is known.
+The source term $T_{\ell m\omega}$ is given by 
+\begin{equation}
+T_{\ell m\omega}
+ =4\int d\Omega dt\rho^{-5}{\overline\rho}^{-1}(B_2'+B_2'^*)
+e^{-im\varphi+i\omega t}{_{-2}S^{a\omega}_{\ell m} \over
+\sqrt{2\pi}},
+\label{eq:source}
+\end{equation}
+We mention that for orbits of our interest, which are bounded,
+$T_{\ell m\omega}$ has support only in a compact range of $r$.
+
+We solve the radial Teukolsky equation by using the 
+Green function method. 
+For this purpose, 
+we define two kinds of homogeneous solutions of the radial 
+Teukolsky equation: 
+\begin{eqnarray}
+R^{\rm in}_{\ell m\omega}
+&\to&
+\cases{
+B^{\rm trans}_{\ell m\omega}\Delta^2  e^{-ikr^*}\,&
+for $r\to r_+$ \cr
+r^3 B^{\rm  ref}_{\ell m\omega}e^{i\omega r^*}+
+r^{-1}B^{\rm inc}_{\ell m\omega} e^{-i\omega r^*}\,&
+for $r\to +\infty,$ \cr}
+\label{eq:Rin} 
+\\
+~\nonumber\\
+R^{\rm up}_{\ell m\omega}
+&\to&
+\cases{ 
+C^{\rm  up}_{\ell m\omega} e^{ik r^*}+ 
+\Delta^2 C^{\rm ref}_{\ell m\omega} e^{-ik r^*}\,& 
+for $r\to r_+,$ \cr
+C^{\rm trans}_{\ell m\omega} r^3  e^{i\omega r^*}\,& 
+for $r\to +\infty$\cr 
+} 
+\label{eq:Rup} 
+\end{eqnarray} 
+where $k=\omega-ma/2Mr_+$ and 
+$r^*$ is the tortoise coordinate defined by 
+\begin{eqnarray}
+r^{*}&=&\int {dr^*\over dr}dr \nonumber\\
+&=&r+{2Mr_{+}\over {r_{+}-r_{-}}}\ln{{r-r_{+}}\over 2M}
+-{2Mr_{-}\over {r_{+}-r_{-}}}\ln{{r-r_{-}}\over 2M},
+\label{eq:rst}
+\end{eqnarray}
+where $r_{\pm}=M\pm \sqrt{M^2-a^2}$, and we
+ have fixed the integration constant. 
+
+Combining with the Fourier mode $e^{-i\omega t}$, we see that
+$R^{\rm in}_{\ell m\omega}$ has no outcoming wave from past horizon,
+while $R^{\rm up}$ has no incoming wave at past infinity.
+Since these are the property of waves causally generated by
+a source, a solution of the Teukolsky equation 
+which has purely outgoing property at
+infinity and has purely ingoing property at the horizon 
+is given by 
+\begin{equation}
+R_{\ell m\omega}={1\over W_{\ell m\omega}}
+ \left\{R^{\rm up}_{\ell m\omega}\int^r_{r_+}dr' 
+ R^{\rm in}_{\ell m\omega}
+T_{\ell m\omega}\Delta^{-2} 
++ R^{\rm in}_{\ell m\omega}\int^\infty_{r}dr' 
+R^{\rm up}_{\ell m\omega} T_{\ell m\omega}\Delta^{-2}\right\}, 
+\end{equation}
+where the Wronskian $W_{\ell m\omega}$ is given by 
+\begin{equation}
+W_{\ell m\omega}=2 i \omega C^{\rm trans}_{\ell m\omega}
+     B^{\rm inc}_{\ell m\omega}. 
+\end{equation}
+Then, the asymptotic behavior at the horizon is 
+\begin{equation}
+R_{\ell m\omega}(r\to r_+)\to 
+{{B^{\rm trans}_{\ell m\omega} \Delta^2 e^{-i k r^*}} \over 
+2i\omega C^{\rm trans}_{\ell m\omega}B^{\rm inc}_{\ell m\omega}}
+\int^{\infty}_{r_+}dr' R^{\rm up}_{\ell m\omega} 
+    T_{\ell m\omega}\Delta^{-2}
+\equiv \tilde{Z}^{\rm H}_{\ell m\omega} \Delta^2 e^{-i k r^*}\,, 
+\label{eq:zhole}
+\end{equation}
+while the asymptotic behavior at infinity is
+\begin{equation}
+R_{\ell m\omega}(r\to\infty)
+ \to{r^3e^{i\omega r^*} \over 2i\omega 
+   B^{\rm inc}_{\ell m\omega}}
+\int^{\infty}_{r_+}dr'{T_{\ell m\omega}(r') 
+R^{\rm in}_{\ell m\omega}(r') 
+\over\Delta^{2}(r')}
+\equiv \tilde Z_{\ell m\omega}^{\infty}r^3e^{i\omega r^*}\,.
+\label{eq:Rinfty}
+\end{equation}
+
+We note that the homogeneous Teukolsky equation is invariant 
+under the complex conjugation followed by the transformation
+$m\rightarrow -m$ and $\omega\rightarrow -\omega$. 
+Thus, we can set $\bar{R}^{\rm in,up}_{\ell m\omega}$ 
+$=R^{\rm in,up}_{\ell -m -\omega}$,
+where the bar denote the complex conjugation. 
+
+We consider $T_{\mu\nu}$ of a monopole particle of mass $\mu$.
+The energy momentum tensor takes the form,
+\begin{equation}
+T^{\mu\nu}
+={\mu\over \Sigma \sin\theta dt/d\tau}{dz^{\mu}\over d\tau}
+{dz^{\nu}\over d\tau}\delta(r-r(t))\delta(\theta-\theta(t))
+  \delta(\varphi-\varphi(t)).
+\end{equation}
+where $z^\mu=\bigl(t,r(t),\theta(t),\varphi(t)\bigr)$ is a geodesic
+trajectory and $\tau=\tau(t)$ is the proper time along the geodesic.
+The geodesic equations in the Kerr geometry are given by
+\begin{eqnarray}
+& &\Sigma{d\theta \over d\tau}
+      =\pm\Bigl[C-\cos^2\theta \Bigl\{a^2(1-E^2)+
+      {l_z^2 \over \sin^2\theta}\Bigr\}\Bigr]^{1/2} 
+      \equiv \Theta(\theta),\nonumber\\
+& &\Sigma{d\varphi \over d\tau}
+      =-\Bigl(aE-{l_z \over \sin^2\theta}\Bigr)
+      +{a \over \Delta}\Bigl(E(r^2+a^2)-al_z\Bigr) 
+       \equiv \Phi, \nonumber\\
+& &\Sigma{dt \over d\tau}=
+      -\Bigl(aE-{l_z \over \sin^2\theta}\Bigr)a\sin^2\theta
+      +{r^2+a^2 \over \Delta}\Bigl(E(r^2+a^2)-al_z\Bigr) 
+      \equiv T, \nonumber\\
+& &\Sigma{dr \over d\tau}=\pm\sqrt{R},  
+\label{eq:geod}\\
+\nonumber
+\end{eqnarray}
+where $E$, $l_z$ and $C$ are the energy, the $z$-component of the
+angular momentum and the Carter constant of a test particle,
+respectively,\footnote{These constants of 
+motion are those measured in units of $\mu$. 
+That is, if expressed in the standard units, $E$, $l_z$ and $C$ in 
+Eq.~(\ref{eq:geod}) are to be replaced 
+with $E/\mu$, $l_z/\mu$ and $C/\mu^2$,
+respectively.}
+and
+\begin{equation}
+R=[E(r^2+a^2)-al_z]^2-\Delta[(Ea-l_z)^2+r^2+C].
+\label{eq:Rgeo}
+\end{equation}
+
+Using Eq.~(\ref{eq:geod}), the tetrad components of the energy momentum 
+tensor are expressed as
+\begin{eqnarray}
+T_{n\,n}&=&\mu{C_{n\,n} \over \sin\theta}
+\delta(r-r(t)) \delta(\theta-\theta(t)) \delta(\varphi-\varphi(t)),
+\nonumber\\
+T_{{\overline m}\,n}&=&\mu{C_{{\overline m}\,n} \over \sin\theta}
+\delta(r-r(t)) \delta(\theta-\theta(t)) \delta(\varphi-\varphi(t)),
+\label{eq:tnn}\\
+T_{{\overline m}\,{\overline m}}&=&\mu
+{C_{{\overline m}\,{\overline m}} \over \sin\theta}
+\delta(r-r(t)) \delta(\theta-\theta(t)) \delta(\varphi-
+\varphi(t)),\nonumber\\
+\nonumber
+\end{eqnarray}
+where
+\begin{eqnarray}
+C_{n\,n}&=&{1\over 4\Sigma^3 \dot t}\left[E(r^2+a^2)-al_z
++\Sigma{dr\over d\tau} \right]^2,\nonumber\\
+C_{{\overline m}\,n}&=&
+-{\rho \over 2\sqrt{2}\Sigma^2 \dot t}\left[E(r^2+a^2)-al_z
++\Sigma{dr\over d\tau} \right]
+\left[i\sin\theta\Bigl(aE-{l_z \over \sin^2\theta}\Bigr)
++\Sigma \frac{d\theta}{d\tau}\right], 
+\nonumber\\
+C_{{\overline m}\,{\overline m}}&=&
+{\rho^2 \over 2\Sigma \dot t }
+\left[i\sin\theta 
+\Bigl(aE-{l_z \over \sin^2\theta}\Bigr)
++\Sigma \frac{d\theta}{d\tau}\right]^2,
+\label{eq:cnn}
+\end{eqnarray}
+and $\dot t=dt/d\tau$.
+Substituting Eq.~(\ref{eq:B2}) into Eq.~(\ref{eq:source}) and 
+performing integration by part, we obtain
+\begin{eqnarray}
+T_{\ell m\omega}
+&=&
+{4\mu\over\sqrt{2\pi}}\int^{\infty}_{-\infty}
+dt\int d\theta e^{i\omega t-im\varphi(t)} \nonumber\\
+&&
+\times\Bigl[-{1 \over 2}L_1^{\dag} \bigl\{ \rho^{-4}L_2^{\dag}(\rho^3 S)
+\bigr\}
+C_{n\,n}\rho^{-2}{\overline \rho}^{-1}\delta(r-r(t))
+\delta(\theta-\theta(t)) \nonumber\\
+&&
++{\Delta^2 {\overline \rho}^2 \over \sqrt{2} \rho}
+\bigl(L_2^{\dag} S+ia({\overline \rho}-\rho)\sin\theta S\bigr)
+J_+ \bigg\{ 
+{C_{{\overline m}\,n}\over \rho^{2}{\overline \rho}^{2}\Delta}
+\delta(r-r(t))\delta(\theta-\theta(t)) \bigg\} \nonumber\\
+&&
++{1 \over 2\sqrt{2} }
+L_2^{\dag}\bigl\{ \rho^3 S({\overline \rho}^2 \rho^{-4})_{,r} \bigr\}
+C_{{\overline m}\,n}\Delta \rho^{-2}{\overline \rho}^{-2}
+\delta(r-r(t))\delta(\theta-\theta(t)) \nonumber\\
+&&
+-{1 \over 4}\rho^3 \Delta^2 S J_+\bigl\{\rho^{-4}
+J_+\bigl({\overline \rho} \rho^{-2}C_{{\overline m}\,{\overline m}}
+\delta(r-r(t))\delta(\theta-\theta(t))\bigr) \bigr\}
+\Bigr], 
+\label{eq:tass2}
+\end{eqnarray}
+where
+\begin{equation}
+L_s^{\dag}=\partial_{\theta}-{m \over \sin\theta}
++a\omega\sin\theta+s\cot\theta, 
+\end{equation}
+and $S$ denotes $_{-2}S_{\ell m}^{a\omega}(\theta)$ for simplicity.
+
+For a source bounded in a finite range of $r$,
+it is convenient to rewrite Eq.~(\ref{eq:tass2}) further as
+\begin{eqnarray}
+T_{\ell m\omega}&=&\mu\int^{\infty}_{-\infty}dt 
+e^{i\omega t-i m \varphi(t)}
+\Delta^2\Bigl[(A_{n\,n\,0}+A_{{\overline m}\,n\,0}+
+A_{{\overline m}\,{\overline m}\,0})\delta(r-r(t)) \nonumber\\
+&+&\left\{(A_{{\overline m}\,n\,1}+A_{{\overline m}\,{\overline m}\,1})
+\delta(r-r(t))\right\}_{,r}
++\left\{A_{{\overline m}\,{\overline m}\,2}
+\delta(r-r(t))\right\}_{,rr}\Bigr],
+\label{eq:tone2} \\
+\nonumber
+\end{eqnarray}
+where 
+\begin{eqnarray}
+A_{n\,n\,0}&=&{-2 \over \sqrt{2\pi}\Delta^2}
+C_{n\,n}\rho^{-2}{\overline \rho}^{-1}
+L_1^+\{\rho^{-4}L_2^+(\rho^3 S)\},\nonumber \\
+%
+A_{{\overline m}\,n\,0}&=&{2 \over \sqrt{\pi}\Delta} 
+C_{{\overline m}\,n}\rho^{-3}
+\Bigl[\left(L_2^+S\right)
+\Bigl({iK \over \Delta}+\rho+{\overline \rho}\Bigr)
+\nonumber \\
+& &\qquad-a\sin\theta S {K \over \Delta}
+   ({\overline \rho}-\rho)\Bigr],\nonumber \\
+%
+A_{{\overline m}\,{\overline m}\,0}
+&=&-{1 \over \sqrt{2\pi}}\rho^{-3}{\overline \rho}
+C_{{\overline m}\,{\overline m}}S\Bigl[
+-i\Bigl({K \over \Delta}\Bigr)_{,r}-{K^2 \over \Delta^2}+
+2i\rho {K \over \Delta}\Bigr],\nonumber \\
+%
+A_{{\overline m}\,n\,1}&=&{2\over \sqrt{\pi}\Delta }
+\rho^{-3}C_{{\overline m}\,n}
+[L_2^+S+ia\sin\theta({\overline \rho}-\rho)S],\nonumber \\
+%
+A_{{\overline m}\,{\overline m}\,1}
+&=&-{2 \over \sqrt{2\pi}}
+\rho^{-3}{\overline \rho}
+C_{{\overline m}\,{\overline m}}S
+\Bigl(i{K \over \Delta}+\rho\Bigr),\nonumber \\
+%
+A_{{\overline m}\,{\overline m}\,2}
+&=&-{1\over \sqrt{2\pi}}\rho^{-3}{\overline \rho}
+C_{{\overline m}\,{\overline m}}S. 
+\label{eq:ann} 
+\end{eqnarray}
+Inserting Eq.~(\ref{eq:tone2}) into Eq.~(\ref{eq:Rinfty}), we obtain 
+$\tilde Z_{\ell m\omega}$ as
+\begin{equation}
+\tilde Z_{\ell m\omega}=
+{\mu\over2i\omega B^{\rm inc}_{\ell m\omega}}
+\int^{\infty}_{-\infty}dt e^{i\omega t-i m \varphi(t)}
+W_{\ell m\omega}\,,
+\label{eq:zzq2}
+\end{equation}
+where 
+\begin{eqnarray}
+W_{\ell m\omega}&=&
+\Bigl[R^{\rm in}_{\ell m\omega}\{A_{n\,n\,0}+A_{{\overline m}\,n\,0}
++A_{{\overline m}\,{\overline m}\,0}\}
+\nonumber\\
+& &-{dR^{\rm in}_{\ell m\omega} \over dr}\{ A_{{\overline m}\,n\,1}
++A_{{\overline m}\,{\overline m}\,1}\}
+ +{d^2 R^{\rm in}_{\ell m\omega} \over dr^2}
+ A_{{\overline m}\,{\overline m}\,2}\Bigr]_{r=r(t)}\,.
+\label{eq:Wdef}
+\end{eqnarray}
+
+In this paper, we focus on orbits which are either circular (with or
+without inclination) or eccentric but confined on the equatorial
+plane. In either case, the frequency spectrum of $T_{\ell m\omega}$
+becomes discrete. Accordingly, $\tilde Z_{\ell m\omega}$ in
+Eq.~(\ref{eq:zhole}) or (\ref{eq:Rinfty}) takes the form,
+\begin{equation}
+  \label{eq:tildeZ}
+  \tilde Z_{\ell m\omega}=\sum_n \delta(\omega-\omega_n)
+    Z_{\ell m\omega}\,.
+\end{equation}
+Then, in particular, $\psi_4$ at $r \to \infty$ 
+is obtained from Eq.~(\ref{eq:psifour}) as
+\begin{equation}
+\psi_4={1\over r}\sum_{\ell m n}
+Z_{\ell m\omega_n}{{}_{-2}S_{\ell m}^{a\omega_n} \over \sqrt{2\pi}}
+e^{i\omega_n(r^*-t)+im\varphi}. 
+\label{eq:psi4inf} 
+\end{equation}
+At infinity, $\psi_4$ is related to the two independent modes of
+gravitational waves $h_+$ and $h_\times$ as
+\begin{equation}
+\psi_4={1\over2}(\ddot h_{+}-i\ddot h_{\times}). 
+\label{eq:hplcr} 
+\end{equation}
+{}From Eqs.~(\ref{eq:psi4inf}) and (\ref{eq:hplcr}), 
+the luminosity averaged over $t \gg \Delta t$, where $\Delta t$ is the
+characteristic time scale of the orbital motion (e.g., a period between
+the two consecutive apastrons), is given by 
+\begin{equation}
+\left\langle{dE \over dt}\right\rangle=\sum_{\ell,m,n} 
+{\Bigl|Z_{\ell m\omega_n}\Bigr|^2\over4\pi\omega_n^2} 
+\equiv \sum_{\ell,m,n}\Bigl( {dE \over dt} \Bigr)_{\ell mn}.
+\label{eq:Eflux} 
+\end{equation}
+In the same way, the time-averaged angular momentum flux is given by
+\begin{equation}
+\left\langle{dJ_z \over dt}\right\rangle=\sum_{\ell,m,n} 
+{m\Bigl| Z_{\ell m\omega_n}\Bigr|^2\over4\pi\omega_n^3}
+\equiv \sum_{\ell,m,n}\Bigl( {dJ_z \over dt} \Bigr)_{\ell mn}
+=\sum_{\ell,m,n}{m\over\omega_n}\Bigl( {dE \over dt} \Bigr)_{\ell mn}\,.
+\label{eq:Jflux} 
+\end{equation}
+
+
+\subsection{Chandrasekhar-Sasaki-Nakamura transformation}
+
+As seen from the asymptotic behaviors of the radial functions
+given in Eqs.~(\ref{eq:zhole}) and (\ref{eq:Rinfty}),
+the Teukolsky equation is not in the form of a canonical wave equation
+near the horizon and infinity. Therefore, it is desirable to find
+a transformation that brings the radial Teukolsky equation into 
+the form of a standard wave equation.
+
+In the Schwarzschild case, Chandrasekhar found that
+the Teukolsky equation can be transformed to the Regge-Wheeler
+equation, which has the standard form of a wave equation with solutions
+having regular asymptotic behaviors at horizon and 
+infinity~\cite{ref:chandratrans}.
+ The Regge-Wheeler equation was originally derived as an
+equation governing the odd parity metric perturbation~\cite{ref:RW}. 
+The existence of this transformation implies that the Regge-Wheeler equation
+can describe the even parity metric perturbation simultaneously,
+though the explicit relation of the Regge-Wheeler function obtained
+by the Chandrasekhar transformation with the actual metric perturbation
+variables has not been given in the literature yet. 
+
+Later, Sasaki and Nakamura succeeded in generalizing the Chandrasekhar 
+transformation to the Kerr case~\cite{ref:SN, ref:SN2}.
+The Chandrasekhar-Sasaki-Nakamura
+transformation was originally introduced
+to make the potential in the radial equation short-ranged and 
+to make the source term well-behaved at horizon and infinity.
+Since we are interested only in bound orbits, it is not necessary 
+to perform this transformation. Nevertheless, because its flat space limit
+reduces to the standard radial wave equation in the Minkowski spacetime,
+it is convenient to apply the transformation when dealing with
+the post-Minkowski or post-Newtonian expansion, at least at low
+orders of expansion.
+
+We transform the homogeneous Teukolsky equation to the
+Sasaki-Nakamura equation~\cite{ref:SN, ref:SN2}, which is given by 
+\begin{equation}
+\Bigl[{d^2 \over dr^{*2}}-F(r){d \over dr^{*}}-U(r)\Bigr]
+X_{\ell m\omega}=0. 
+\label{eq:sneq}
+\end{equation}
+The function $F(r)$ is given by
+\begin{equation}
+F(r)={\eta_{,r} \over \eta}{\Delta \over r^2+a^2},
+\label{eq:Fdef}
+\end{equation}
+where 
+\begin{equation}
+\eta=c_0+c_1/r+c_2/r^2+c_3/r^3+c_4/r^4,
+\label{eq:etadef}
+\end{equation}
+with
+\begin{eqnarray}
+&c_0&=-12i\omega M+\lambda(\lambda+2)-12a \omega(a\omega-m),\nonumber\\
+&c_1&=8ia[3a\omega-\lambda(a\omega-m)],\nonumber\\
+&c_2&=-24ia M(a\omega-m)+12a^2[1-2(a\omega-m)^2 ],\nonumber\\
+&c_3&=24ia^3(a\omega-m)-24Ma^2,\nonumber\\
+&c_4&=12a^4.\label{eq:ceq}
+\end{eqnarray}
+The function $U(r)$ is given by
+\begin{equation}
+U(r)={\Delta U_1\over(r^2+a^2)^2}+G^2+{\Delta G_{,r}\over r^2+a^2}-FG,
+\label{eq:Udef}
+\end{equation}
+where
+\begin{eqnarray}
+G&=&-{2(r-M) \over r^2+a^2}+{r\Delta \over (r^2+a^2)^2},\nonumber\\
+U_1&=&V+{\Delta^2 \over \beta}
+\Bigl[\Bigl(2\alpha+{\beta_{,r}  \over \Delta}\Bigr)_{,r}
+-{\eta_{,r} \over \eta}
+\Bigl(\alpha +{\beta_{,r} \over \Delta}\Bigr)\Bigr],\nonumber\\
+\alpha&=&-i{K \beta \over \Delta^2}+3iK_{,r}
++\lambda+{6\Delta \over r^2},\nonumber\\
+\beta&=&2\Delta\Bigl(-iK+r-M-{2\Delta \over r}\Bigr).\label{eq:ur}
+\end{eqnarray}
+
+The relation between $R_{\ell m\omega}$
+and $X_{\ell m\omega}$ is 
+\begin{equation}
+R_{\ell m\omega}={1 \over \eta}
+\Bigl\{\Bigl(\alpha+{\beta_{,r} \over \Delta}\Bigr)\chi_{\ell m\omega}
+-{\beta \over \Delta}\chi_{\ell m\omega,r} \Bigr\},
+\label{eq:xtor}
+\end{equation}
+where $\chi_{\ell m\omega}=X_{\ell m\omega} \Delta/(r^2+a^2)^{1/2}$.
+Conversely, we can express $X_{\ell m\omega}$ in terms of 
+$R_{\ell m\omega}$ as
+\begin{equation}
+X_{\ell m\omega}=(r^2+a^2)^{1/2}\,r^2\,J_{-}J_{-}
+\left[{1\over r^2}R_{\ell m\omega}\right], 
+\label{eq:rtox}
+\end{equation}
+where $J_{-}=(d/dr)-i(K/\Delta)$. 
+
+If we set $a=0$, this transformation reduces to the 
+Chandrasekhar transformation for the 
+Schwarzschild black hole~\cite{ref:chandratrans}. 
+The explicit form of the transformation is
+\begin{eqnarray}
+R_{\ell m\omega}&=&{\Delta\over c_0}\Big({d\over dr^*}+i\omega\Big)
+{r^2\over \Delta}\Big({d\over dr^*}+i\omega\Big)(r X_{\ell m\omega}), 
+\\
+X_{\ell m\omega}&=&{r^5\over \Delta}
+\Big({d\over dr^*}-i\omega\Big)
+{r^2\over \Delta}\Big({d\over dr^*}+i\omega\Big)
+{R_{\ell m\omega}\over r^2}, 
+\end{eqnarray}
+where $c_0$, defined in Eq.~(\ref{eq:ceq}), reduces to
+$c_0=(\ell-1)\ell(\ell+1)(\ell+2)-12iM\omega$. 
+In this case, the Sasaki-Nakamura equation (\ref{eq:sneq}) 
+reduces to the Regge-Wheeler equation~\cite{ref:RW} 
+which is given by 
+\begin{equation}
+\left[{{d^2\over dr^{*2}}+\omega^2-V(r)}\right]X_{\ell\omega}(r)
+=0, \label{eq:rw}
+\end{equation}
+where 
+\begin{equation}
+V(r)=\left({1-{2M\over r}}\right)\left({{\ell(\ell+1)\over r^2}
+-{6M\over r^3} }\right). 
+\end{equation}
+As clear from the above form of the equation, 
+the lowest order solutions are given by the spherical Bessel functions.
+Hence it is intuitively straightforward to apply
+the post-Newtonian expansion to it. Some useful techniques for the
+post-Newtonian expansion were developed for the Schwarzschild case
+by Poisson~\cite{ref:poisson} and Sasaki~\cite{ref:sasaki}.
+
+The asymptotic behavior of 
+the ingoing-wave solution $X^{{\rm in}}$ which corresponds
+to Eq.~(\ref{eq:Rin}) is 
+\begin{equation}
+X^{\rm in}_{\ell m\omega}\to\cases{
+A^{\rm ref}_{\ell m\omega} e^{i\omega r^*}+
+A^{\rm inc}_{\ell m\omega} e^{-i\omega r^*}\,& 
+for $r^* \to \infty$ \cr
+A^{\rm trans}_{\ell m\omega} e^{-ik r^*}\, & for
+$r^* \to -\infty$. }
+\label{eq:xinasy}
+\end{equation}
+The coefficients $A^{\rm inc}$, $A^{\rm ref}$ and 
+$A^{\rm trans}$ are related to 
+$B^{\rm inc}$, $B^{\rm ref}$ and 
+$B^{\rm trans}$, defined in Eq.~(\ref{eq:Rin}), by 
+\begin{eqnarray}
+B^{\rm inc}_{\ell m\omega} &=&
+   -{1\over 4\omega^2}A^{\rm inc}_{\ell m\omega}, 
+\label{eq:ainbin}\\
+B^{\rm ref}_{\ell m\omega}&=&-{4\omega^2\over c_0}
+A^{\rm ref}_{\ell m\omega}, 
+\label{eq:arefbref}\\
+B^{\rm trans}_{\ell m\omega}&=&
+ {1\over d_{\ell m\omega}}A^{\rm trans}_{\ell m\omega}, 
+\label{eq:atransbtrans}
+\end{eqnarray}
+where
+\begin{eqnarray*}
+d_{\ell m\omega}&=&\sqrt{2Mr_+}[(8-24iM\omega-16M^2\omega^2)r_{+}^2 \\
+&&+(12iam-16M+16amM\omega+24iM^2\omega)r_{+}\\
+&&-4a^2m^2-12iamM+8M^2]. 
+\end{eqnarray*}
+
+In the following sections, we present a method
+of post-Newtonian expansion based on the above formalism in
+the case of the Schwarzschild background.
+In the Kerr case, although a post-Newtonian expansion method developed
+in previous work~\cite{ref:SSTT,ref:TSTS}
+was based on the Sasaki-Nakamura equation,
+we will not present it in this paper.
+Instead, we present a different formalism, namely the one developed by
+Mano, Suzuki and Takasugi which allows us to solve 
+the Teukolsky equation in a more systematic manner,
+albeit very mathematical~\cite{ref:MST}.
+The reason is that the equations in the Kerr case
+are already complicated enough even if one uses the Sasaki-Nakamura
+equation, so that there is not much advantage in using it.
+In contrast, in the Schwarzschild case,
+it is much easier to obtain physical insight into the role of
+relativistic corrections if we deal with the Regge-Wheeler equation.
+
