@@ -1,9 +1,9 @@
 (* Test suite for HertzPotential.wl *)
 
-Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "packages", "KerrGeometry.wl"}]];
-Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "packages", "NewmanPenrose.wl"}]];
-Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "packages", "SpinWeightedHarmonics.wl"}]];
-Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "packages", "HertzPotential.wl"}]];
+refsDir = FileNameJoin[{DirectoryName[$InputFileName], ".."}];
+AppendTo[$Path, FileNameJoin[{refsDir, "packages"}]];
+
+Needs["HertzPotential`"];
 
 numTol = 10^-8;
 numSameTest = (Abs[N[#1] - N[#2]] < numTol &);
