@@ -48,13 +48,13 @@ t2d = VerificationTest[NPMu[rT, thT, 0] // FullSimplify, -(rT^2 - 2 rT)/(2 rT^3)
   TestID -> "mu(a=0)"];
 
 (* === T3: Background Psi2 === *)
-(* Psi2 = -M rho^3. For a=0: rho=-1/r, so Psi2 = -(-1/r)^3 = 1/r^3 *)
-t3a = VerificationTest[BackgroundPsi2[rT, thT, 0], 1/rT^3,
-  TestID -> "Psi2(a=0)=M/r^3"];
+(* Psi2 = M rho^3 = -M/Gambar^3. For a=0: rho=-1/r, rho^3=-1/r^3, so Psi2 = -1/r^3 *)
+t3a = VerificationTest[BackgroundPsi2[rT, thT, 0], -1/rT^3,
+  TestID -> "Psi2(a=0)=-M/r^3"];
 t3b = VerificationTest[
   BackgroundPsi2[rT, thT, aK] // N,
-  N[-NPRho[rT, thT, aK]^3],
-  SameTest -> numSameTest, TestID -> "Psi2=-M*rho^3"
+  N[NPRho[rT, thT, aK]^3],
+  SameTest -> numSameTest, TestID -> "Psi2=M*rho^3"
 ];
 
 (* === T4: Chandrasekhar radial commutation: Delta D_{n+1}[f] = D_n[Delta f] === *)
@@ -129,7 +129,7 @@ t9a = VerificationTest[
 ];
 t9b = VerificationTest[
   sc["Psi2"] // N,
-  N[-(-1/(rT - I aK Cos[thT]))^3],
+  N[(-1/(rT - I aK Cos[thT]))^3],
   SameTest -> numSameTest, TestID -> "Psi2-numerical"
 ];
 

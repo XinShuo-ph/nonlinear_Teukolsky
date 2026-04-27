@@ -3,8 +3,9 @@
 ## Current Session
 - **Date**: 2026-04-27
 - **Branch**: `8_plan_reprod/plan2_execution`
-- **Goal**: Plan 4 (Hertz Potential Method Development) — completing M4
+- **Goal**: Plan 7 (Analytical Derivation Reproduction) — starting M1
 - **Status**: in progress
+- **Plans 1-6**: COMPLETE (solver produces |ξ_{44}| ≈ 0.137 with normalization 2√(2π))
 
 ## Infrastructure Status
 | Component | Status | Tests | Notes |

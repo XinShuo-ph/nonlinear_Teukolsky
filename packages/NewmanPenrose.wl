@@ -14,7 +14,7 @@ NPTau::usage = "NPTau[r, theta, a] returns tau.";
 NPMu::usage = "NPMu[r, theta, a] returns mu.";
 NPGamma::usage = "NPGamma[r, theta, a] returns gamma.";
 NPAlpha::usage = "NPAlpha[r, theta, a] returns alpha.";
-BackgroundPsi2::usage = "BackgroundPsi2[r, theta, a] returns background Weyl scalar Psi2 = -M rho^3.";
+BackgroundPsi2::usage = "BackgroundPsi2[r, theta, a] returns background Weyl scalar Psi2 = M rho^3 = -M/GammaBar^3.";
 
 NPSpinCoefficients::usage = "NPSpinCoefficients[r, theta, a] returns Association of all non-vanishing background spin coefficients.";
 
@@ -55,12 +55,12 @@ NPTau[r_, theta_, a_] := -I a NPRho[r, theta, a] NPRhoBar[r, theta, a] Sin[theta
 
 NPMu[r_, theta_, a_] := NPRhoBar[r, theta, a] KerrDelta[r, a] NPRho[r, theta, a]^2 / 2;
 
-NPGamma[r_, theta_, a_] := NPMu[r, theta, a] + NPRhoBar[r, theta, a] (r - M) / 2;
+NPGamma[r_, theta_, a_] := NPMu[r, theta, a] + NPRho[r, theta, a] NPRhoBar[r, theta, a] (r - M) / 2;
 
 NPAlpha[r_, theta_, a_] := NPPi[r, theta, a] - Conjugate[NPBeta[r, theta, a]] /. 
   {Conjugate[Cos[x_]] :> Cos[x], Conjugate[Cot[x_]] :> Cot[x], Conjugate[Sin[x_]] :> Sin[x]};
 
-BackgroundPsi2[r_, theta_, a_] := -M NPRho[r, theta, a]^3;
+BackgroundPsi2[r_, theta_, a_] := M NPRho[r, theta, a]^3;
 
 NPSpinCoefficients[r_, theta_, a_] := <|
   "rho" -> NPRho[r, theta, a],
