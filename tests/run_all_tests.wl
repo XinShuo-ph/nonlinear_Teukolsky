@@ -14,6 +14,7 @@ testFiles = {
   "test_kerr_qnm.wl",
   "test_teukolsky_radial.wl",
   "test_mode_coupling.wl",
+  "test_radial_solver.wl",
   "test_integration.wl"
 };
 
