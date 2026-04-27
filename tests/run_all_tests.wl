@@ -11,6 +11,7 @@ testFiles = {
   "test_harmonics.wl",
   "test_teukolsky.wl",
   "test_hertz.wl",
+  "test_kerr_qnm.wl",
   "test_integration.wl"
 };
 

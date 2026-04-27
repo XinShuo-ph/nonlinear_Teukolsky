@@ -1,6 +1,6 @@
 (* ::Package:: *)
 
-BeginPackage["TeukolskyEquation`", {"KerrGeometry`", "NewmanPenrose`"}];
+BeginPackage["TeukolskyEquation`", {"KerrGeometry`", "NewmanPenrose`", "SpinWeightedHarmonics`"}];
 
 TeukolskyRadialOpChandrasekhar::usage = "TeukolskyRadialOpChandrasekhar[s, f, r, omega, m, a, lambda] applies the Chandrasekhar-form radial Teukolsky operator to f(r). Returns 0 when f is a solution.";
 TeukolskyRadialOpStandard::usage = "TeukolskyRadialOpStandard[s, f, r, omega, m, a, lambda] applies the standard-form radial Teukolsky operator.";
@@ -50,19 +50,8 @@ TeukolskyRadialOpStandard[s_, f_, r_, omega_, m_, a_, lambda_] := Module[
 AngularEigenvalue[s_, l_, m_, 0] := l (l + 1) - s (s + 1);
 AngularEigenvalue[s_, l_, m_, 0.] := N[l (l + 1) - s (s + 1)];
 
-AngularEigenvalue[s_Integer, l_Integer, m_Integer, aomega_?NumericQ] := Module[{},
-  If[aomega == 0, Return[l (l + 1) - s (s + 1)]];
-  Block[{swshPath = FileNameJoin[{
-    DirectoryName[FindFile["TeukolskyEquation`"]] // DirectoryName,
-    "refs", "SpinWeightedSpheroidalHarmonics", "Kernel", "SpinWeightedSpheroidalHarmonics.m"
-  }]},
-    If[FileExistsQ[swshPath],
-      Quiet[Get[swshPath]];
-      SpinWeightedSpheroidalEigenvalue[s, l, m, aomega],
-      l (l + 1) - s (s + 1) - 2 aomega m s^2/(l(l+1))
-    ]
-  ]
-];
+AngularEigenvalue[s_Integer, l_Integer, m_Integer, aomega_?NumericQ] :=
+  SWSHEigenvalue[s, l, m, aomega];
 
 (* === Leaver Method: Three-term recurrence coefficients (Schwarzschild, BHPT convention) === *)
 leaverBeta[s_] := s^2 - 1;
