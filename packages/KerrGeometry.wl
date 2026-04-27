@@ -14,6 +14,8 @@ KerrSurfaceGravity::usage = "KerrSurfaceGravity[a] returns surface gravity kappa
 KerrTortoise::usage = "KerrTortoise[r, a] returns r* = r + (r+^2+a^2)/(r+ - r-) Log[(r-r+)/2M] - (r-^2+a^2)/(r+-r-) Log[(r-r-)/(2M)] with M=1.";
 KerrLeaverXL::usage = "KerrLeaverXL[r, a] returns X_L = (r - r+)/(r - r-), the Leaver coordinate.";
 KerrMetricComponents::usage = "KerrMetricComponents[r, theta, a] returns Association of Boyer-Lindquist metric components.";
+GammaBarExpand::usage = "GammaBarExpand[j, k, r, a, nTerms] expands Gamma^j / GammaBar^k as a polynomial in cos(theta). Returns list of coefficients {c_0(r), c_1(r), ..., c_{j+k}(r)}.";
+GammaBarExpandEvaluate::usage = "GammaBarExpandEvaluate[j, k, r, theta, a, nTerms] evaluates Gamma^j / GammaBar^k expansion at given (r, theta, a).";
 
 Begin["`Private`"];
 
@@ -66,6 +68,29 @@ KerrMetricComponents[r_, theta_, a_] := Module[
     "gthetatheta" -> sigma,
     "gphiphi" -> (r^2 + a^2 + 2 M a^2 r Sin[theta]^2 / sigma) Sin[theta]^2
   |>
+];
+
+(* === Gamma/GammaBar Polynomial Expansion === *)
+(* Gamma^j / GammaBar^k where Gamma = r - i a cos(theta), GammaBar = r + i a cos(theta) *)
+(* Expand as sum_{n=0}^{j+k} c_n(r,a) cos(theta)^n *)
+
+GammaBarExpand[j_Integer, k_Integer, r_, a_, nTerms_Integer:10] := Module[
+  {expr, c = Symbol["costheta"], expanded, coeffs},
+  expr = (r - I a c)^j / (r + I a c)^k;
+  expanded = Normal[Series[expr, {c, 0, nTerms}]];
+  expanded = Collect[expanded, c];
+  coeffs = Table[Coefficient[expanded, c, n], {n, 0, nTerms}];
+  coeffs
+];
+
+GammaBarExpandEvaluate[j_Integer, k_Integer, r_?NumericQ, theta_?NumericQ, a_?NumericQ, nTerms_Integer:10] := Module[
+  {coeffs, cth},
+  If[a == 0 || a == 0.,
+    Return[r^(j - k)]
+  ];
+  coeffs = GammaBarExpand[j, k, r, a, nTerms];
+  cth = Cos[theta];
+  Total[MapIndexed[#1 cth^(#2[[1]] - 1) &, coeffs]]
 ];
 
 End[];

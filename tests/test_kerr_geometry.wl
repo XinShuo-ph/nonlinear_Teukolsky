@@ -124,9 +124,61 @@ t10b = VerificationTest[
   TestID -> "kappa(a=M)=0"
 ];
 
+(* === T11: GammaBarExpand === *)
+t11Tests = {};
+
+(* Schwarzschild: Gamma^j/GammaBar^k = r^{j-k} *)
+t11a = VerificationTest[
+  GammaBarExpandEvaluate[1, 1, 5.0, N[Pi/3], 0.0],
+  1.0,
+  SameTest -> numSameTest, TestID -> "GammaBarExpand Schw j=1 k=1"
+];
+AppendTo[t11Tests, t11a];
+
+t11b = VerificationTest[
+  GammaBarExpandEvaluate[0, 1, 5.0, N[Pi/3], 0.0],
+  0.2,
+  SameTest -> numSameTest, TestID -> "GammaBarExpand Schw j=0 k=1"
+];
+AppendTo[t11Tests, t11b];
+
+(* Kerr: 1/GammaBar at (r=5, theta=pi/3, a=0.7) *)
+t11c = VerificationTest[
+  Module[{direct, expanded},
+    direct = 1 / KerrGammaBar[5.0, N[Pi/3], 0.7];
+    expanded = GammaBarExpandEvaluate[0, 1, 5.0, N[Pi/3], 0.7, 6];
+    Abs[direct - expanded] / Abs[direct]
+  ],
+  0.0,
+  SameTest -> (Abs[N[#1] - N[#2]] < 10^-6 &),
+  TestID -> "GammaBarExpand Kerr 1/GammaBar"
+];
+AppendTo[t11Tests, t11c];
+
+(* Kerr: Gamma/GammaBar^3 at (r=5, theta=pi/3, a=0.7) *)
+t11d = VerificationTest[
+  Module[{direct, expanded},
+    direct = KerrGamma[5.0, N[Pi/3], 0.7] / KerrGammaBar[5.0, N[Pi/3], 0.7]^3;
+    expanded = GammaBarExpandEvaluate[1, 3, 5.0, N[Pi/3], 0.7, 8];
+    Abs[direct - expanded] / Abs[direct]
+  ],
+  0.0,
+  SameTest -> (Abs[N[#1] - N[#2]] < 10^-6 &),
+  TestID -> "GammaBarExpand Kerr Gamma/GammaBar^3"
+];
+AppendTo[t11Tests, t11d];
+
+(* Coefficient list length *)
+t11e = VerificationTest[
+  Length[GammaBarExpand[1, 3, 5.0, 0.7, 6]] >= 5,
+  True,
+  TestID -> "GammaBarExpand coeff count"
+];
+AppendTo[t11Tests, t11e];
+
 (* === Run all tests === *)
-allTests = {t1a, t1b, t2, t3a, t3b, t3c, t3d, t3e, t4, t5, t6a, t6b,
-            t7, t7b, t8, t9a, t9b, t10a, t10b};
+allTests = Join[{t1a, t1b, t2, t3a, t3b, t3c, t3d, t3e, t4, t5, t6a, t6b,
+            t7, t7b, t8, t9a, t9b, t10a, t10b}, t11Tests];
 report = TestReport[allTests];
 nSucc = report["TestsSucceededCount"];
 nTotal = Length[allTests];
