@@ -152,5 +152,61 @@ Input: (l, m, n, a) parent mode
 
 ---
 
+## 7. Radial ODE Solver Strategy (from M4 prototype)
+
+### Decision: NDSolve + Leaver series for variation of parameters
+
+**Problem:** The sourced Teukolsky equation requires solving an ODE with a singular point at the horizon (r = r₊). Direct integration from the horizon fails.
+
+**Solution:** Combine two approaches:
+1. **Outgoing solution R_out(r):** NDSolve from large r inward, with BC R ~ r^s e^{iωr}. Fast (~11ms), accurate (residuals 10^-7 to 10^-12).
+2. **Ingoing solution R_in(r):** Leaver series (from M1). This naturally encodes the ingoing BC at the horizon via the series expansion in (r-r₊)/(r-r₋).
+3. **Variation of parameters:** R^(2)(r) = R_in(r) ∫_r^∞ R_out S/W dr' + R_out(r) ∫_{r+}^r R_in S/W dr', where W is the Wronskian.
+
+**Key considerations:**
+- Wronskian must be constant — verify this numerically.
+- The source S(r) = Q(r)/Δ^{s+1} has poles at r₊, so the integration near the horizon must be done carefully.
+- For asymptotic extraction: R^(2)(r → ∞) ~ Z_∞ r^s e^{iωr}/r, extract Z_∞.
+- Complex contour integration (Paper I's approach) is the most robust for Kerr but overkill for initial Schwarzschild verification.
+
+**Phased approach:**
+1. Phase A (Plan 5): Direct NDSolve with matched BCs — sufficient for Schwarzschild verification
+2. Phase B (Plan 6): Variation of parameters with Leaver + NDSolve — needed for Kerr
+3. Phase C (if needed): Complex contour — only if Phase B has precision issues near horizon
+
+**API:**
+```mathematica
+SolveSourcedTeukolsky[s, l, m, omega, a, lambda, sourceFun, {rMin, rMax}] → InterpolatingFunction
+ExtractAsymptoticAmplitude[sol, omega, s] → Complex Z_∞
+ComputeExcitationFactor[Z2, Z1] → Complex ξ
+```
+
+---
+
+## 8. Summary of All Prototyping Findings (M1–M4)
+
+| Component | Status | Key Finding |
+|-----------|--------|-------------|
+| QNM frequencies | ✓ Working | Adiabatic continuation fixes BHPT mode-tracking |
+| Radial functions | ✓ Working | Our Leaver series converges in ~50 terms |
+| D†₂ⁿR derivatives | ✓ Working | n=0..6 all computable; huge dynamic range but manageable |
+| Angular harmonics | ✓ Working | BHPT SWSH works with two-step call convention |
+| Angular projection | ✓ Working | NIntegrate gives coupling coefficients |
+| Wigner 3j coupling | ⚠ Normalization | Need to verify convention factor (2π or (-1)^m) |
+| Γ/Γ̄ expansion | ✓ Working | 6-term Series gives 10^-8 accuracy for Kerr |
+| Homogeneous ODE | ✓ Working | NDSolve from large r, fast and accurate |
+| Sourced ODE | ✓ Working | NDSolve with test source, residuals < 10^-7 |
+| Horizon integration | ✗ Fails | Singular point; use Leaver series instead |
+
+**Critical path for implementation (Plan 3+):**
+1. KerrQNM.wl — adiabatic continuation solver
+2. TeukolskyRadial.wl — Leaver series + D†₂ⁿR
+3. ModeCoupling.wl — angular building blocks + projection
+4. SourceTerm.wl — A₁–A₄ assembly
+5. RadialSolver.wl — variation of parameters
+6. SecondOrderSolver.wl — pipeline orchestration
+
+---
+
 *Document created: Plan 2, M1, T1.4*
-*Last updated: [during Plan 2 execution]*
+*Last updated: Plan 2 M4-M5 completion*
