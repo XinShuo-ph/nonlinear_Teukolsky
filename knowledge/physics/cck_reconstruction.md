@@ -197,12 +197,64 @@ This is relevant for third-order extensions but NOT needed for the current secon
 
 ---
 
+## Algebraic Operator Chain Formula (Plan 4 Discovery)
+
+The operator chain (D†₂ − kₙ/Γ̄)...(D†₂ − k₁/Γ̄) R can be expressed as a purely algebraic
+combination of DdagChainR values and powers of 1/Γ̄:
+
+```
+(D†₂ − kₙ/Γ̄)...(D†₂ − k₁/Γ̄) R = Σ_{j=0}^{n} c_j · D†₂^{n-j}R / Γ̄ʲ
+```
+
+Coefficients c_j are computed by the recursion:
+```
+c_j^{(i+1)} = c_j^{(i)} − c_{j-1}^{(i)} · (j − 1 + k_{i+1})
+```
+
+For equal k: c_j = (−1)^j C(n,j) Pochhammer(k,j).
+
+Examples:
+- {2,2}: {1, −4, 6}
+- {1,2}: {1, −3, 3}
+- {1,1,1}: {1, −3, 6, −6}
+- {2,2,2}: {1, −6, 18, −24}
+
+This eliminates all nested finite differences from the reconstruction pipeline.
+
+---
+
+## First-Order Quantities for S₄⁽²⁾ (Plan 4 M3 Documentation)
+
+### Source Term Structure (Paper I Eq. 30)
+```
+S₄⁽²⁾ ≈ d₄⁰ [−(D+4ε−ρ)⁽¹⁾ Ψ₄⁽¹⁾ + (δ̄+2α+4π)⁽¹⁾ Ψ₃⁽¹⁾ − 3λ⁽¹⁾ Ψ₂⁽¹⁾]
+```
+
+### Required First-Order NP Quantities
+| Quantity | Depends on | Status |
+|----------|-----------|--------|
+| Ψ₂⁽¹⁾, Ψ₃⁽¹⁾, Ψ₄⁽¹⁾ | Ψ̄_ORG via operator chains | Implemented |
+| D⁽¹⁾ = −½h_ll Δ⁰ | h_ll (metric) | Available via HertzToMetricKerr |
+| Δ⁽¹⁾ = 0 | ORG gauge | Automatic |
+| δ⁽¹⁾ = −h_{lm̄}Δ⁰ + ½h_{m̄m̄}δ̄⁰ | h_lm̄, h_m̄m̄ | Available via HertzToMetricKerr |
+| ε⁽¹⁾, ρ⁽¹⁾ | Ψ̄_ORG | Needed |
+| α⁽¹⁾, π⁽¹⁾ | Ψ̄_ORG | Needed |
+| λ⁽¹⁾ | Ψ̄_ORG | Needed |
+| β⁽¹⁾, ᾱ⁽¹⁾, τ⁽¹⁾, π̄⁽¹⁾ | Ψ_ORG only | DROPPED (wrong channel) |
+
+### Key Simplification
+Paper I reduces S₄⁽²⁾ to the A₁–A₄ form (Eq. 46), which involves only D†₂ⁿR and angular
+functions. This bypasses explicit spin coefficient computation. The A₁–A₄ route is used for
+the actual computation; spin coefficients serve as a cross-check.
+
+---
+
 ## Verification Summary
 
-Scripts: `/tmp/verify_cck.wl`
-
-Key verified results:
-- Γ̄ commutation identity `D†₂[f/Γ̄ᵏ] = (1/Γ̄ᵏ)(D†₂ − k/Γ̄)f` for k=1,2,3 (residual = 0)
-- Nested operator applications well-defined numerically
-- Schwarzschild h_{m̄m̄} formula functional
-- (D†₂ − 2/r)² and (D†₂ − 1/r)³ operators for Ψ₂ and Ψ₃ computed successfully
+Key verified results (Plan 4):
+- Γ̄ commutation identity verified for k=1,2,3 (residual = 0)
+- DdagGambarChainR algebraic coefficients verified analytically
+- Ψ₂, Ψ₃, Ψ₄ computed numerically for Schwarzschild and Kerr (a up to 0.9)
+- Schwarzschild-Kerr continuity: |Ψ₂/Ψ₄| ratio same order for a=0 to a=0.5
+- ORG gauge conditions verified (only h_ll, h_m̄m̄, h_lm̄ nonzero)
+- l=2,3 modes and a=0,0.01,0.1,0.3,0.5,0.9 validated

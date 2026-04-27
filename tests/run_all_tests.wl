@@ -16,6 +16,7 @@ testFiles = {
   "test_mode_coupling.wl",
   "test_radial_solver.wl",
   "test_hertz_qnm.wl",
+  "test_hertz_validation.wl",
   "test_integration.wl"
 };
 
