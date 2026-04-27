@@ -12,6 +12,7 @@ testFiles = {
   "test_teukolsky.wl",
   "test_hertz.wl",
   "test_kerr_qnm.wl",
+  "test_teukolsky_radial.wl",
   "test_integration.wl"
 };
 
