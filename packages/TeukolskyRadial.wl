@@ -212,7 +212,7 @@ StableDdagArray[nMaxDeriv_Integer, s_Integer, omega_?NumericQ, m_Integer, a_?Num
       ddp = 2 ri - 2 M;
       p2Vals[[i]] = I kk/dd + 4 (ri - M)/dd;
       alphaVals[[i]] = -(s + 1) ddp / dd;
-      vv = (kk^2 - 2 I s (ri - M) kk) / dd + 4 I s omega ri + lambda;
+      vv = (kk^2 + 2 I s (ri - M) kk) / dd + 4 I s omega ri + lambda;
       betaVals[[i]] = -vv / dd;
     ], {i, nStencil}];
 
