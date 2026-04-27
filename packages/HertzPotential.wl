@@ -1,16 +1,59 @@
 (* ::Package:: *)
 
-BeginPackage["HertzPotential`", {"KerrGeometry`", "NewmanPenrose`", "SpinWeightedHarmonics`"}];
+BeginPackage["HertzPotential`", {"KerrGeometry`", "NewmanPenrose`", "SpinWeightedHarmonics`", "TeukolskyRadial`", "KerrQNM`"}];
 
+HertzPotentialQNM::usage = "HertzPotentialQNM[l, m, n, a, r, theta] evaluates the Hertz potential Psi_ORG from QNM parameters (Leaver series radial × spheroidal angular).";
+HertzRadialPart::usage = "HertzRadialPart[l, m, n, a, r] returns the s=+2 radial part R_{+2}(r) of the Hertz potential.";
+HertzAngularPart::usage = "HertzAngularPart[l, m, a, theta, omega] returns the angular part of the Hertz potential: (-1)^{l+m} S_{-2,lm}(theta).";
 HertzToMetricSchwarzschild::usage = "HertzToMetricSchwarzschild[PsiBarORG, r, theta, omega, m] returns Association of metric perturbation components {hll, hmmbar, hlmbar} in Schwarzschild (a=0).";
 HertzToMetricKerr::usage = "HertzToMetricKerr[PsiBarORG, r, theta, omega, m, a] returns Association of metric perturbation components in Kerr.";
 PerturbedPsi4Schwarzschild::usage = "PerturbedPsi4Schwarzschild[PsiBarORG, r, omega, m] returns (1/32) Delta^4/r^4 D†₂⁴ PsiBarORG for Schwarzschild.";
 PerturbedPsi2Schwarzschild::usage = "PerturbedPsi2Schwarzschild[PsiBarORG, r, theta, omega, m] returns Psi2^(1) in Schwarzschild.";
 PerturbedPsi3Schwarzschild::usage = "PerturbedPsi3Schwarzschild[PsiBarORG, r, theta, omega, m] returns Psi3^(1) in Schwarzschild.";
+PerturbedPsi4Numerical::usage = "PerturbedPsi4Numerical[l, m, n, a, r, theta] evaluates Psi4^(1) numerically from the actual QNM Hertz potential.";
 
 Begin["`Private`"];
 
 M = 1;
+
+(* === QNM Hertz Potential === *)
+
+HertzRadialPart[l_Integer, m_Integer, n_Integer:0, a_?NumericQ, r_?NumericQ] := Module[
+  {qnmData, omega, lambda, nMax = 100},
+  qnmData = KerrQNMData[2, l, m, a, n];
+  omega = qnmData["omega"];
+  lambda = qnmData["Alm"];
+  LeaverRadialFunction[2, omega, m, a, lambda, r, nMax]
+];
+
+HertzAngularPart[l_Integer, m_Integer, a_?NumericQ, theta_?NumericQ, omega_?NumericQ] := Module[
+  {aomega, angPart},
+  aomega = a * omega;
+  angPart = SWSHSpheroidalS[-2, l, m, aomega, theta];
+  (-1)^(l + m) * angPart
+];
+
+HertzPotentialQNM[l_Integer, m_Integer, n_Integer:0, a_?NumericQ, r_?NumericQ, theta_?NumericQ] := Module[
+  {qnmData, omega, radPart, angPart},
+  qnmData = KerrQNMData[2, l, m, a, n];
+  omega = qnmData["omega"];
+  radPart = HertzRadialPart[l, m, n, a, r];
+  angPart = HertzAngularPart[l, m, a, theta, omega];
+  radPart * angPart
+];
+
+(* === Numerical Psi4 from actual QNM === *)
+PerturbedPsi4Numerical[l_Integer, m_Integer, n_Integer:0, a_?NumericQ, r_?NumericQ, theta_?NumericQ] := Module[
+  {qnmData, omega, lambda, ddag4, delta, gambar, angPart},
+  qnmData = KerrQNMData[2, l, m, a, n];
+  omega = qnmData["omega"];
+  lambda = qnmData["Alm"];
+  ddag4 = DdagChainR[4, 2, omega, m, a, lambda, r];
+  delta = KerrDelta[r, a];
+  gambar = KerrGammaBar[r, theta, a];
+  angPart = HertzAngularPart[l, m, a, theta, omega];
+  (1/32) (delta^4 / gambar^4) * ddag4 * angPart
+];
 
 (* Helper: iterated D†₂ *)
 iterDdag2[0, f_, r_, omega_, m_, a_] := f;
