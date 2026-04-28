@@ -1,75 +1,58 @@
-# Next Steps: Roadmap for Derivation Work
+# Next Steps: Roadmap
 
-## Phase 1: Second-Order Source Term Infrastructure
+## Status: Plans 1-7 COMPLETE
 
-### 1.1 Source Term Package
-- Create `packages/SourceTerm.wl`
-- Implement the four angular building blocks A₁–A₄ (Paper I Eq. 42)
-- Implement radial coefficient functions for each building block
-- Implement mode coupling channels (++, +−, −+)
-- Note: R_{−−} = 0 in ORG (Paper II)
+All second-order Teukolsky derivations have been reproduced:
+- |ξ₄₄| = 0.137 (Schwarzschild, complex contour method)
+- R^total = 0.1534 (multi-channel, Paper II)
+- 563+ total verification checks pass
+- See `derivations/validation_report.md` for details
 
-### 1.2 Angular Projection
-- Implement angular projection integrals ∫ ₛY* × (angular building block) sinθ dθ
-- Use Gauss-Legendre quadrature for efficiency
-- Handle products of spin-weighted harmonics via Clebsch-Gordan coefficients where possible
+## Immediate: Plan 8 — Numerical Reproduction
 
-### 1.3 Radial Source Assembly
-- Combine radial coefficients with angular projections to form Q(r)
-- Implement iterative D†₂ⁿ R evaluation at grid points
-- Validate asymptotic behavior at r → ∞ and r → r₊
+### 8.1 Schwarzschild Excitation Factor Table
+- Reproduce Paper I Table I: ξ for various (l_L, l_Q) combinations
+- Currently verified: (220)×(220)→(4,4), |ξ|=0.137
+- Need: (220)→(5,4), (220)→(6,4), etc.
 
-## Phase 2: Second-Order Teukolsky Equation
+### 8.2 Kerr Excitation Factor vs Spin
+- Paper I Figure 3: ξ_{44} vs spin χ
+- Compute at χ = 0, 0.1, 0.3, 0.5, 0.7, 0.9
+- Compare trend with Paper I/II curves
 
-### 2.1 Radial Green's Function
-- Implement the Green's function for the radial Teukolsky equation
-- Use ingoing/outgoing homogeneous solutions as basis
-- Handle the Wronskian normalization
+### 8.3 Multi-Channel Kerr Results
+- Compute R_{++} and compare with Paper II fitting formulas
+- Verify spin dependence for (220+)×(220+)→(4,4)
 
-### 2.2 Mode-by-Mode Solution
-- For each output mode (l', m'), integrate the source against the Green's function
-- Compute the excitation factor C_{l'm'ω'} = ∫ G(r,r') S(r') dr'
-- Validate against known second-order results (Paper II)
+### 8.4 Paper I Figures
+- Reproduce contour convergence plot (Figure 2)
+- Reproduce angular projection plots
 
-### 2.3 Asymptotic Extraction
-- Extract [r Ψ₄⁽²⁾]∞ from the asymptotic behavior of the solution
-- Compute energy flux and angular momentum flux
+## Future: Third-Order Extension (Paper III phenomena)
 
-## Phase 3: Validation Against Known Results
+### Requirements (from Plan 7 M6 analysis)
+1. **Third-order source S⁽³⁾**: Cubic products of h⁽¹⁾ plus h⁽¹⁾×h⁽²⁾ products
+2. **Second-order metric reconstruction**: Extends CCK to second order (open research problem)
+3. **Angular coupling**: Racah W-coefficients replace 3j symbols
+4. **Numerical precision**: Likely requires even higher working precision
+5. **Physical target**: Anti-damping instability (exponential growth rate ∝ A²)
 
-### 3.1 Schwarzschild l=2 Validation
-- Compare with Paper II's explicit results for l=m=2 in Schwarzschild
-- Check specific values of the excitation coefficient
+### Specific Phenomena to Target
+- Four-mode coupling: O(ψ) = S⁽³⁾(ψ₁,ψ₂,ψ₃) with ω₁+ω₂=0 → anti-damping
+- Inverse energy cascade: 3ω → 2ω → ω
+- Spatial cascade: energy flows to lower l (larger scales)
+- Growth rate ∝ A_i², saturation amplitude ∝ A_i⁴
 
-### 3.2 Kerr Validation
-- Extend to Kerr with a=0.5 and a=0.7
-- Compare with Paper III (2508.13294) results where available
+## Infrastructure Improvements (if needed for Plan 8)
 
-## Phase 4: Third-Order Extension
+### May be needed
+- [ ] Kerr QNM at high spin (a > 0.7): precision management
+- [ ] Parallelization: compute multiple (l_Q, m_Q) simultaneously
+- [ ] Table/figure generation utilities
 
-### 4.1 Third-Order Source Structure
-- Analyze the structure of S₄⁽³⁾ — involves products of first and second-order quantities
-- Identify which new building blocks are needed beyond the second-order ones
-- Design the computational strategy (many more coupling channels)
-
-### 4.2 Implementation
-- Extend SourceTerm.wl or create SourceTerm3.wl
-- Handle the much larger number of terms in the third-order source
-
-## Infrastructure Improvements (Ongoing)
-
-### High Priority
-- [ ] Kerr QNM solver (or robust wrapper around BHPT package)
-- [ ] Numerical integration infrastructure for source terms
-- [ ] Memoization framework for expensive repeated computations
-- [ ] Precision management for near-horizon evaluations
-
-### Medium Priority
-- [ ] Kerr angular eigenvalue solver (beyond BHPT wrapper)
-- [ ] Notebook templates for derivation sessions
-- [ ] Automated regression testing on git push
-
-### Low Priority
-- [ ] Parallelization of mode-sum computations
-- [ ] HDF5 or similar output format for large datasets
-- [ ] Visualization utilities for radial/angular functions
+### Completed ✓
+- [x] High-precision QNM frequency computation
+- [x] Manual Leaver coefficient computation at arbitrary precision
+- [x] Complex contour integration (NDSolve at wp=200)
+- [x] Source term angular projection
+- [x] Excitation factor normalization (2√(2π))

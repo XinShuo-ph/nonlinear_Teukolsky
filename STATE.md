@@ -1,11 +1,11 @@
 # Session State Tracker
 
 ## Current Session
-- **Date**: 2026-04-27
+- **Date**: 2026-04-28
 - **Branch**: `8_plan_reprod/plan2_execution`
-- **Goal**: Plan 7 (Analytical Derivation Reproduction) — starting M1
-- **Status**: in progress
-- **Plans 1-6**: COMPLETE (solver produces |ξ_{44}| ≈ 0.137 with normalization 2√(2π))
+- **Goal**: Plan 8 (Numerical Reproduction) — starting
+- **Status**: Plan 7 COMPLETE, Plan 8 starting
+- **Plans 1-7**: COMPLETE (343+ derivation checks + 220 package tests = 563+ total checks)
 
 ## Infrastructure Status
 | Component | Status | Tests | Notes |
@@ -79,4 +79,13 @@ RadialSolver.wl     HertzPotential.wl <--- ModeCoupling.wl
 2026-04-27 - Plan 4 M1: QNM Hertz potential (HertzPotentialQNM, factored form)
 2026-04-27 - Plan 4 M2: Kerr Weyl scalar reconstruction (DdagGambarChainR, Psi2/3/4)
 2026-04-27 - Plan 4 M3: Validation suite (26 tests), spin coefficient documentation
+2026-04-27 - Plan 5 complete: Second-order Teukolsky source term, projected source
+2026-04-27 - Plan 6 complete: Solver pipeline, |xi_{44}| = 0.137 (Schwarzschild)
+2026-04-28 - Plan 7 M1: NP formalism identities (272 checks)
+2026-04-28 - Plan 7 M2: CCK reconstruction (20 checks)
+2026-04-28 - Plan 7 M3: Second-order source (21 checks)
+2026-04-28 - Plan 7 M4: Complex contour & excitation factor (7 checks, |xi|=0.1371)
+2026-04-28 - Plan 7 M5: Paper II channels (13 checks, R^total=0.1534)
+2026-04-28 - Plan 7 M6: Paper III connections (10 checks)
+2026-04-28 - Plan 7 M7: Validation report + final test suite (563+ total checks)
 ```
