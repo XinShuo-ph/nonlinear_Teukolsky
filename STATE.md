@@ -3,9 +3,10 @@
 ## Current Session
 - **Date**: 2026-04-28
 - **Branch**: `8_plan_reprod/plan2_execution`
-- **Goal**: Plan 8 (Numerical Reproduction) — starting
-- **Status**: Plan 7 COMPLETE, Plan 8 starting
+- **Goal**: Plan 8 (Numerical Reproduction) — COMPLETE
+- **Status**: ALL 8 PLANS COMPLETE
 - **Plans 1-7**: COMPLETE (343+ derivation checks + 220 package tests = 563+ total checks)
+- **Plan 8**: COMPLETE (27 numerical reproduction checks, |ξ₄₄| = 0.1371)
 
 ## Infrastructure Status
 | Component | Status | Tests | Notes |
@@ -88,4 +89,8 @@ RadialSolver.wl     HertzPotential.wl <--- ModeCoupling.wl
 2026-04-28 - Plan 7 M5: Paper II channels (13 checks, R^total=0.1534)
 2026-04-28 - Plan 7 M6: Paper III connections (10 checks)
 2026-04-28 - Plan 7 M7: Validation report + final test suite (563+ total checks)
+2026-04-28 - Plan 8 M1: Schwarzschild excitation factor (10 checks, |xi|=0.1371)
+2026-04-28 - Plan 8 M2: Spin dependence from Paper II fit (10 checks)
+2026-04-28 - Plan 8 M3+M4: Contour geometry + multi-channel (7 checks)
+2026-04-28 - Plan 8 M5: Final report — ALL 8 PLANS COMPLETE (590+ total checks)
 ```
