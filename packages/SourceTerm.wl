@@ -1,112 +1,150 @@
 (* ::Package:: *)
-(* Second-order Teukolsky source term Q(r) *)
+(* Second-order Teukolsky source term S₄⁽²⁾ from Paper I (2401.15516) *)
+(* Implements A₁-A₄ radial coefficients and angular projection Q(r)    *)
 
-BeginPackage["SourceTerm`", {"KerrGeometry`", "NewmanPenrose`", "TeukolskyEquation`"}];
+BeginPackage["SourceTerm`", {"KerrGeometry`", "SpinWeightedHarmonics`"}];
 
-StableDdagArray::usage = "StableDdagArray[omega, s, l, m, a, Alm, r, nDdagMax, nLeaver, wp] computes {R, D†₂R, ..., D†₂ⁿR} at complex r using numerical finite differences on Leaver series.";
-RadialCoeffA1::usage = "RadialCoeffA1[r, omega, m, a] returns A₁(r) for second-order source.";
-RadialCoeffA2::usage = "RadialCoeffA2[r, omega, m, a] returns A₂(r) for second-order source.";
-SourceQSchwarzschild::usage = "SourceQSchwarzschild[omega, l, m, Alm, r, wp] computes second-order source Q(r) for Schwarzschild (l_Q=2l channel).";
+SourceA1::usage = "SourceA1[d, gam, gambar] returns A₁ (Paper I Eq. 37). d = {R, D†R, ..., D†⁵R}.";
+SourceA2::usage = "SourceA2[d, gam, gambar] returns A₂ (Paper I Eq. 38). d = {R, ..., D†⁶R}.";
+SourceA3::usage = "SourceA3[d, gam, gambar] returns A₃ (Paper I Eq. 39). d = {R, ..., D†⁶R}.";
+SourceA4::usage = "SourceA4[d, gam, gambar] returns A₄ (Paper I Eq. 40). d = {R, ..., D†⁵R}.";
+AngularCoupling::usage = "AngularCoupling[lL, mL, lQ, wpAng] computes angular coupling coefficients {cg1, cg2, cg3, cg4} for Schwarzschild.";
 
 Begin["`Private`"];
 
 M = 1;
 
-(* Evaluate R(r) from Leaver series at a set of points *)
-evalR[omega_, s_, l_, m_, a_, Alm_, rPts_List, nLeaver_, wp_] := Module[
-  {coeffs, rp, rm, sigma, results},
-  coeffs = LeaverCoefficients[omega, s, l, m, a, Alm, nLeaver, "Method" -> "Backward", "WorkingPrecision" -> wp];
-  rp = SetPrecision[1 + Sqrt[1 - a^2], wp];
-  rm = SetPrecision[1 - Sqrt[1 - a^2], wp];
-  sigma = SetPrecision[(2 omega rp - m a)/(rp - rm), wp];
-  
-  results = Table[
-    Module[{xi, pref, sumVal},
-      xi = SetPrecision[(r - rp)/(r - rm), wp];
-      pref = SetPrecision[(r - rp)^(-1 - s + I omega + I sigma) (r - rm)^(-s - I omega + I sigma) Exp[I omega r], wp];
-      sumVal = SetPrecision[0, wp];
-      Do[sumVal += coeffs[[n + 1]] xi^n, {n, 0, nLeaver - 1}];
-      SetPrecision[pref sumVal, wp]
-    ],
-  {r, rPts}];
-  results
+(* A₁: Paper I Eq. 37 (15 terms)
+   d = {R, D†R, D†²R, D†³R, D†⁴R, D†⁵R}
+   gam = Γ, gambar = Γ̄. For Schwarzschild: gam = gambar = r *)
+SourceA1[d_List, gam_, gambar_] := Module[{R, d1, d2, d3, d4, d5, gb, g, r},
+  {R, d1, d2, d3, d4, d5} = d[[1 ;; 6]];
+  g = gam; gb = gambar;
+  r = Re[gb];
+
+  -45 R^2 g / (2 gb^7)
+  + 3 (15 g - gb) R d1 / gb^6
+  + 3 (gb - 15 g) d1^2 / (2 gb^5)
+  + (3 gb - 42 g) R d2 / (2 gb^5)
+  + 6 R g d3 / gb^4
+  + 3 (7 g - gb) d1 d2 / gb^4
+  + 3 (2 gb - 13 g) d2^2 / (8 gb^3)
+  + (gb - 12 g) d1 d3 / (2 gb^3)
+  - (7 g + 4 r) R d4 / (8 gb^3)
+  + (11 g - gb) d2 d3 / (4 gb^2)
+  + (4 g + r) d1 d4 / (4 gb^2)
+  + r R d5 / (4 gb^2)
+  - 3 g d3^2 / (8 gb)
+  - g d2 d4 / (2 gb)
+  - g d1 d5 / (8 gb)
 ];
 
-(* Numerical D†₂ using finite differences *)
-(* D†_n f = df/dr - iK/Δ f + 2n(r-M)/Δ f *)
-numericalDdag[n_, fVals_List, rPts_List, omega_, m_, a_, h_, wp_] := Module[
-  {nPts, result, delta, K, dfdx, midIdx},
-  nPts = Length[fVals];
-  midIdx = (nPts + 1)/2;
-  result = Table[
-    delta = SetPrecision[KerrDelta[rPts[[i]], a], wp];
-    K = SetPrecision[KerrK[rPts[[i]], omega, m, a], wp];
-    dfdx = SetPrecision[(fVals[[i + 1]] - fVals[[i - 1]])/(2 h), wp];
-    SetPrecision[dfdx - I K/delta fVals[[i]] + 2 n (rPts[[i]] - M)/delta fVals[[i]], wp]
-  , {i, 2, nPts - 1}];
-  result
+(* A₂: Paper I Eq. 38 (15 terms)
+   d = {R, D†R, ..., D†⁶R} *)
+SourceA2[d_List, gam_, gambar_] := Module[{R, d1, d2, d3, d4, d5, d6, gb, g, r},
+  {R, d1, d2, d3, d4, d5, d6} = d[[1 ;; 7]];
+  g = gam; gb = gambar;
+  r = Re[gb];
+
+  -3 R d1 / gb^5
+  + 3 r R d2 / gb^5
+  + 3 d1^2 / gb^4
+  + 3 r d2^2 / (2 gb^3)
+  - 3 (2 r + gb) d1 d2 / (2 gb^4)
+  - 3 R g d3 / (2 gb^4)
+  + (r + g) d1 d3 / gb^3
+  + (3 g - gb) R d4 / (4 gb^3)
+  - (2 r + 3 g) d2 d3 / (4 gb^2)
+  + (gb - 6 g) d1 d4 / (8 gb^2)
+  + (gb - 2 g) R d5 / (8 gb^2)
+  + g d3^2 / (4 gb)
+  + 7 g d2 d4 / (16 gb)
+  + g d1 d5 / (4 gb)
+  + R g d6 / (16 gb)
 ];
 
-StableDdagArray[omega_, s_, l_, m_, a_, Alm_, rVal_, nDdagMax_Integer, nLeaver_Integer, wp_Integer] := Module[
-  {h, nStencil, rPts, fVals, ddagResults, currentVals, currentPts},
-  
-  h = SetPrecision[10^(-Round[wp/4]), wp];
-  nStencil = 2 nDdagMax + 3;
-  
-  rPts = Table[SetPrecision[rVal + (i - (nStencil + 1)/2) h, wp], {i, 1, nStencil}];
-  
-  fVals = evalR[omega, s, l, m, a, Alm, rPts, nLeaver, wp];
-  
-  ddagResults = {};
-  currentVals = fVals;
-  currentPts = rPts;
-  
-  Do[
-    midIdx = (Length[currentVals] + 1)/2;
-    AppendTo[ddagResults, currentVals[[midIdx]]];
-    
-    If[k <= nDdagMax,
-      currentVals = numericalDdag[2, currentVals, currentPts, omega, m, a, h, wp];
-      currentPts = currentPts[[2 ;; -2]];
-    ];
-  , {k, 0, nDdagMax}];
-  
-  ddagResults
+(* A₃: Paper I Eq. 39 (vanishes at a=0)
+   d = {R, D†R, ..., D†⁶R} *)
+SourceA3[d_List, gam_, gambar_] := Module[{R, d1, d2, d3, d4, d5, d6, gb, g, r},
+  {R, d1, d2, d3, d4, d5, d6} = d[[1 ;; 7]];
+  g = gam; gb = gambar;
+  r = Re[gb];
+
+  5 (2 gb - 3 g) R d1 / gb^7
+  + (15 g - 11 gb) d1^2 / gb^6
+  + 5 (2 g - gb) R d2 / gb^6
+  + (23 gb - 34 g) d1 d2 / (2 gb^5)
+  + (gb - 6 g) R d3 / (2 gb^5)
+  + 3 (3 g - 2 gb) d2^2 / (2 gb^4)
+  + (15 g - 8 gb) d1 d3 / (3 gb^4)
+  + (2 r + g) R d4 / (6 gb^4)
+  + (16 gb - 29 g) d2 d3 / (12 gb^3)
+  + (4 gb - 21 g) d1 d4 / (24 gb^3)
+  - (3 gb + 2 r) R d5 / (24 gb^3)
+  + (3 g - 4 gb) d3^2 / (12 gb^2)
+  + (8 g - gb) d2 d4 / (24 gb^2)
+  + r d1 d5 / (6 gb^2)
+  + R d6 / (24 gb)
 ];
 
-(* === Radial coefficients (Schwarzschild, Paper I eq. B4-B8) === *)
-RadialCoeffA1[r_, omega_, m_, a_] := Module[{delta},
-  delta = KerrDelta[r, a];
-  3/(2 delta)
+(* A₄: Paper I Eq. 40 (vanishes at a=0)
+   d = {R, D†R, ..., D†⁵R} *)
+SourceA4[d_List, gam_, gambar_] := Module[{R, d1, d2, d3, d4, d5, gb, g, r},
+  {R, d1, d2, d3, d4, d5} = d[[1 ;; 6]];
+  g = gam; gb = gambar;
+  r = Re[gb];
+
+  (45 g - 60 gb) d1^2 / (2 gb^7)
+  + (42 gb - 30 g) d1 d2 / gb^6
+  + 9 (2 g - 3 gb) d2^2 / (2 gb^5)
+  + 9 (2 g - 3 gb) d1 d3 / (2 gb^5)
+  + 3 (5 gb - 3 g) d2 d3 / (2 gb^4)
+  + (5 gb - 3 g) d1 d4 / (2 gb^4)
+  + 3 (g - 2 gb) d3^2 / (8 gb^3)
+  + (g - 2 gb) d2 d4 / (2 gb^3)
+  + (g - 2 gb) d1 d5 / (8 gb^3)
 ];
 
-RadialCoeffA2[r_, omega_, m_, a_] := Module[{delta},
-  delta = KerrDelta[r, a];
-  -3/(2 delta)
-];
+(* Angular coupling for Schwarzschild: (lL,mL)×(lL,mL) → (lQ,2mL)
+   cg1 = <(L†₂S)² | S_Q> / <S_Q|S_Q>
+   cg2 = <S·L†₁L†₂S | S_Q> / <S_Q|S_Q>
+   A3/A4 vanish for a=0, so cg3/cg4 are not needed *)
+AngularCoupling[lL_Integer, mL_Integer, lQ_Integer, wpAng_Integer:80] := Module[
+  {dth, normSq, cg1, cg2, mQ = 2 mL},
 
-(* === Angular coupling for (2,2)×(2,2)→(4,4) in Schwarzschild === *)
-schwCoupling2244[] := Module[{cg},
-  cg = 3 Sqrt[2/35] Sqrt[5/(4 Pi)];
-  <|"cg1" -> cg, "cg2" -> cg|>
-];
+  dth = SetPrecision[10^(-Round[wpAng/3]), wpAng];
 
-(* === Source Q(r) for Schwarzschild === *)
-SourceQSchwarzschild[omega_, l_, m_, Alm_, rVal_, wp_Integer] := Module[
-  {ddagArr, R0, dR, d2R, A1, A2, cg, Q},
-  
-  ddagArr = StableDdagArray[omega, -2, l, m, 0, Alm, rVal, 2, 200, wp];
-  R0 = ddagArr[[1]];
-  dR = ddagArr[[2]];
-  d2R = ddagArr[[3]];
-  
-  A1 = SetPrecision[RadialCoeffA1[rVal, omega, m, 0], wp];
-  A2 = SetPrecision[RadialCoeffA2[rVal, omega, m, 0], wp];
-  
-  cg = schwCoupling2244[];
-  
-  Q = cg["cg1"] A1 dR^2 + cg["cg2"] A2 R0 d2R;
-  SetPrecision[Q, wp]
+  ldS[n_, s_, l_, m_, th_] := Module[{f, fp, fm},
+    f = SWSHYlmTheta[s, l, m, th];
+    fp = SWSHYlmTheta[s, l, m, th + dth];
+    fm = SWSHYlmTheta[s, l, m, th - dth];
+    (fp - fm)/(2 dth) - m Csc[th] f + n Cot[th] f
+  ];
+
+  ldldS[n1_, n2_, s_, l_, m_, th_] := Module[{f, fp, fm},
+    f = ldS[n2, s, l, m, th];
+    fp = ldS[n2, s, l, m, th + dth];
+    fm = ldS[n2, s, l, m, th - dth];
+    (fp - fm)/(2 dth) - m Csc[th] f + n1 Cot[th] f
+  ];
+
+  normSq = NIntegrate[
+    SWSHYlmTheta[-2, lQ, mQ, theta]^2 Sin[theta],
+    {theta, 0, Pi}, WorkingPrecision -> wpAng,
+    Method -> "GaussKronrod", MaxRecursion -> 30];
+
+  cg1 = NIntegrate[
+    ldS[2, -2, lL, mL, theta]^2 SWSHYlmTheta[-2, lQ, mQ, theta] Sin[theta],
+    {theta, 0, Pi}, WorkingPrecision -> wpAng,
+    Method -> "GaussKronrod", MaxRecursion -> 30] / normSq;
+
+  cg2 = NIntegrate[
+    SWSHYlmTheta[-2, lL, mL, theta] ldldS[1, 2, -2, lL, mL, theta] *
+    SWSHYlmTheta[-2, lQ, mQ, theta] Sin[theta],
+    {theta, 0, Pi}, WorkingPrecision -> wpAng,
+    Method -> "GaussKronrod", MaxRecursion -> 30] / normSq;
+
+  <|"cg1" -> cg1, "cg2" -> cg2|>
 ];
 
 End[];

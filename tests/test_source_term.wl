@@ -1,73 +1,82 @@
-(* Test: StableDdagArray and source term *)
+(* Test: SourceTerm package — A1-A4 coefficients and angular coupling *)
 
 baseDir = Directory[];
 AppendTo[$Path, FileNameJoin[{baseDir, "packages"}]];
 Needs["KerrGeometry`"];
-Needs["NewmanPenrose`"];
-Needs["TeukolskyEquation`"];
-Needs["HighPrecQNM`"];
+Needs["SpinWeightedHarmonics`"];
 Needs["SourceTerm`"];
-Get[FileNameJoin[{baseDir, "tests", "qnm_hp_value.m"}]];
 
 passed = 0; failed = 0; total = 0;
 testResult[name_, cond_] := (total++; If[cond, passed++; Print["  PASS: ", name], failed++; Print["  FAIL: ", name]]);
 
-s = -2; l = 2; m = 2;
-wp = 50;
-omHP = SetPrecision[omegaHP220, wp];
-AlmHP = SetPrecision[l(l + 1) - s(s - 1), wp];
+(* === T1: SourceA1 returns numeric for Schwarzschild input === *)
+Print["=== Test 1: SourceA1 Schwarzschild ==="];
+Module[{d, r = 5, a1},
+  d = {1.0, 0.5, -0.3, 0.1, -0.05, 0.02};
+  a1 = SourceA1[d, r, r];
+  testResult["SourceA1 is numeric", NumericQ[a1]];
+  testResult["SourceA1 is finite", Abs[a1] < 10^10];
+  Print["  A1(r=5) = ", N[a1, 8]];
+];
 
-(* === T1: StableDdagArray at real r=5 === *)
-Print["=== Test 1: StableDdagArray at r=5 (Schwarzschild) ==="];
+(* === T2: SourceA2 requires 7 derivatives === *)
+Print["\n=== Test 2: SourceA2 Schwarzschild ==="];
+Module[{d, r = 5, a2},
+  d = {1.0, 0.5, -0.3, 0.1, -0.05, 0.02, -0.01};
+  a2 = SourceA2[d, r, r];
+  testResult["SourceA2 is numeric", NumericQ[a2]];
+  testResult["SourceA2 is finite", Abs[a2] < 10^10];
+  Print["  A2(r=5) = ", N[a2, 8]];
+];
 
-ddagArr = StableDdagArray[omHP, s, l, m, 0, AlmHP, SetPrecision[5, wp], 3, 200, wp];
-testResult["Returns 4 elements", Length[ddagArr] == 4];
-testResult["R(5) is numeric", NumericQ[ddagArr[[1]]]];
-testResult["D†₂R(5) is numeric", NumericQ[ddagArr[[2]]]];
-testResult["D†₂²R(5) is numeric", NumericQ[ddagArr[[3]]]];
-testResult["D†₂³R(5) is numeric", NumericQ[ddagArr[[4]]]];
+(* === T3: A3/A4 are nonzero for gam=gambar=r (they vanish via angular factors a*sinθ, not radially) === *)
+Print["\n=== Test 3: A3/A4 are numeric for Schwarzschild ==="];
+Module[{d7, d6, r = 5, a3, a4},
+  d7 = Table[RandomReal[{-1, 1}], 7];
+  d6 = d7[[1 ;; 6]];
+  a3 = SourceA3[d7, r, r];
+  a4 = SourceA4[d6, r, r];
+  testResult["A3(gam=gambar) is numeric", NumericQ[a3]];
+  testResult["A4(gam=gambar) is numeric", NumericQ[a4]];
+  Print["  A3 = ", a3, "  A4 = ", a4];
+  Print["  (A3/A4 vanish in full source via angular factors ∝ a·sinθ, not radially)"];
+];
 
-Print["  R(5)     = ", N[ddagArr[[1]], 10]];
-Print["  D†₂R(5)  = ", N[ddagArr[[2]], 10]];
-Print["  D†₂²R(5) = ", N[ddagArr[[3]], 10]];
-Print["  D†₂³R(5) = ", N[ddagArr[[4]], 10]];
+(* === T4: A3/A4 nonzero for Kerr (gam ≠ gambar) === *)
+Print["\n=== Test 4: A3/A4 nonzero for Kerr ==="];
+Module[{d7, d6, r = 5, theta = Pi/3, a = 0.5, gam, gambar, a3, a4},
+  d7 = Table[RandomReal[{-1, 1}], 7];
+  d6 = d7[[1 ;; 6]];
+  gam = KerrGamma[r, theta, a];
+  gambar = KerrGammaBar[r, theta, a];
+  a3 = SourceA3[d7, gam, gambar];
+  a4 = SourceA4[d6, gam, gambar];
+  testResult["A3 nonzero for Kerr", Abs[a3] > 10^(-10)];
+  testResult["A4 nonzero for Kerr", Abs[a4] > 10^(-10)];
+  Print["  A3(Kerr) = ", N[a3, 6], "  A4(Kerr) = ", N[a4, 6]];
+];
 
-(* === T2: StableDdagArray at complex r=3-5i === *)
-Print["\n=== Test 2: StableDdagArray at r=3-5i ==="];
+(* === T5: Angular coupling for (2,2)->(4,4) === *)
+Print["\n=== Test 5: Angular coupling (2,2)->(4,4) ==="];
+Module[{cpl},
+  cpl = AngularCoupling[2, 2, 4, 40];
+  testResult["cg1 is numeric", NumericQ[cpl["cg1"]]];
+  testResult["cg2 is numeric", NumericQ[cpl["cg2"]]];
+  testResult["cg1 ~ 1.42 (expected)", Abs[N[cpl["cg1"]] - 1.42] < 0.05];
+  testResult["cg2 ~ 1.07 (expected)", Abs[N[cpl["cg2"]] - 1.07] < 0.05];
+  Print["  cg1 = ", N[cpl["cg1"], 10]];
+  Print["  cg2 = ", N[cpl["cg2"], 10]];
+];
 
-rC = SetPrecision[3 - 5 I, wp];
-ddagArrC = StableDdagArray[omHP, s, l, m, 0, AlmHP, rC, 2, 200, wp];
-testResult["R(3-5i) is numeric", NumericQ[ddagArrC[[1]]]];
-testResult["D†₂R(3-5i) is numeric", NumericQ[ddagArrC[[2]]]];
-testResult["D†₂²R(3-5i) is numeric", NumericQ[ddagArrC[[3]]]];
-Print["  R(3-5i)     = ", N[ddagArrC[[1]], 8]];
-Print["  D†₂R(3-5i)  = ", N[ddagArrC[[2]], 8]];
-Print["  D†₂²R(3-5i) = ", N[ddagArrC[[3]], 8]];
-
-(* === T3: Consistency check — compare R from StableDdagArray with LeaverSeriesComplex === *)
-Print["\n=== Test 3: R(5) consistency check ==="];
-
-R5direct = LeaverSeriesComplex[omHP, s, l, m, 0, AlmHP, SetPrecision[5, wp], 200, "Method" -> "Backward", "WorkingPrecision" -> wp];
-R5ddag = ddagArr[[1]];
-relDiff = Abs[N[R5direct - R5ddag]] / Abs[N[R5direct]];
-testResult["StableDdagArray R = LeaverSeries R to 10+ digits", relDiff < 10^(-10)];
-Print["  Relative diff: ", ScientificForm[relDiff, 3]];
-
-(* === T4: Source Q(r) at r=5 === *)
-Print["\n=== Test 4: Source Q(5) Schwarzschild ==="];
-
-Q5 = SourceQSchwarzschild[omHP, l, m, AlmHP, SetPrecision[5, wp], wp];
-testResult["Q(5) is numeric", NumericQ[Q5]];
-testResult["Q(5) is finite", Abs[N[Q5]] < 10^20];
-Print["  Q(5) = ", N[Q5, 8]];
-
-(* === T5: Source Q(r) at complex r=3-5i === *)
-Print["\n=== Test 5: Source Q(3-5i) Schwarzschild ==="];
-
-QC = SourceQSchwarzschild[omHP, l, m, AlmHP, rC, wp];
-testResult["Q(3-5i) is numeric", NumericQ[QC]];
-testResult["Q(3-5i) is finite", Abs[N[QC]] < 10^20];
-Print["  Q(3-5i) = ", N[QC, 8]];
+(* === T6: SourceA1 at complex r (contour point) === *)
+Print["\n=== Test 6: SourceA1 at complex r ==="];
+Module[{d, rC = 3 - 5 I, a1},
+  d = {1.0 + 0.5 I, 0.5 - 0.3 I, -0.3 + 0.1 I, 0.1, -0.05, 0.02};
+  a1 = SourceA1[d, rC, rC];
+  testResult["A1(3-5i) is numeric", NumericQ[a1]];
+  testResult["A1(3-5i) is finite", Abs[a1] < 10^10];
+  Print["  A1(3-5i) = ", N[a1, 8]];
+];
 
 (* === Summary === *)
 Print["\n============================="];
