@@ -7,6 +7,8 @@ TeukolskyRadialOpStandard::usage = "TeukolskyRadialOpStandard[s, f, r, omega, m,
 AngularEigenvalue::usage = "AngularEigenvalue[s, l, m, aomega] returns the angular eigenvalue lambda. For aomega=0, returns l(l+1)-s(s+1).";
 LeaverQNM::usage = "LeaverQNM[s, l, m, a, n, opts] finds the QNM frequency using Leaver's continued fraction method. Returns Association with omega and eigenvalue.";
 LeaverCFSchwarzschild::usage = "LeaverCFSchwarzschild[omega, s, l, nInv] evaluates the Leaver continued fraction for Schwarzschild.";
+LeaverCoefficients::usage = "LeaverCoefficients[omega, s, l, m, a, Alm, nTerms, opts] computes Leaver series expansion coefficients. Options: Method (\"Forward\"/\"Backward\"), WorkingPrecision.";
+LeaverSeriesComplex::usage = "LeaverSeriesComplex[omega, s, l, m, a, Alm, r, nTerms, opts] evaluates the Leaver series R(r) at complex r.";
 
 Begin["`Private`"];
 
@@ -101,8 +103,13 @@ LeaverCFSchwarzschild[omega_?NumericQ, s_Integer, l_Integer, nInv_Integer] :=
   ] + contFracDown[omega, s, l, nInv];
 
 (* === QNM Finder (Schwarzschild) === *)
-LeaverQNM[s_Integer, l_Integer, m_Integer, 0, n_Integer, opts___] := Module[
-  {nInv = n, guess, sol, omega},
+LeaverQNM[s_Integer, l_Integer, m_Integer, 0, n_Integer, opts___Rule] := Module[
+  {nInv = n, guess, sol, omega, wp},
+  wp = "WorkingPrecision" /. {opts} /. {"WorkingPrecision" -> MachinePrecision};
+  If[wp =!= MachinePrecision,
+    Needs["HighPrecQNM`"];
+    Return[<|"omega" -> HighPrecQNM`SchwarzQNMHP[s, l, n, wp], "lambda" -> SetPrecision[l(l+1) - s(s-1), wp]|>];
+  ];
   guess = Switch[{Abs[s], l, n},
     {2, 2, 0}, 0.374 - 0.089 I,
     {2, 2, 1}, 0.347 - 0.274 I,
@@ -121,9 +128,74 @@ LeaverQNM[s_Integer, l_Integer, m_Integer, 0, n_Integer, opts___] := Module[
   <|"omega" -> omega, "lambda" -> AngularEigenvalue[s, l, m, 0]|>
 ];
 
-LeaverQNM[s_Integer, l_Integer, m_Integer, a_?NumericQ, n_Integer, opts___] := Module[{},
+LeaverQNM[s_Integer, l_Integer, m_Integer, a_?NumericQ, n_Integer, opts___Rule] := Module[
+  {wp, om, Alm},
   If[a == 0 || a == 0., Return[LeaverQNM[s, l, m, 0, n, opts]]];
-  <|"omega" -> $Failed, "lambda" -> $Failed, "message" -> "Kerr QNM requires coupled angular solver (use BHPT QuasiNormalModes package)"|>
+  wp = "WorkingPrecision" /. {opts} /. {"WorkingPrecision" -> MachinePrecision};
+  If[wp =!= MachinePrecision,
+    Needs["HighPrecQNM`"];
+    {om, Alm} = HighPrecQNM`KerrQNMHP[s, l, m, a, n, wp];
+    <|"omega" -> om, "lambda" -> Alm|>,
+    <|"omega" -> $Failed, "lambda" -> $Failed, "message" -> "Kerr MP QNM: use BHPT or specify WorkingPrecision"|>
+  ]
+];
+
+LeaverCoefficients[omega_, s_, l_, m_, a_, Alm_, nTerms_Integer, opts___Rule] := Module[
+  {method, wp, alpha, beta, gamma, coeffs, bk, rp, rm, sigma},
+  method = "Method" /. {opts} /. {"Method" -> "Forward"};
+  wp = "WorkingPrecision" /. {opts} /. {"WorkingPrecision" -> Precision[omega]};
+
+  rp = 1 + Sqrt[1 - a^2];
+  rm = 1 - Sqrt[1 - a^2];
+  sigma = (2 omega rp - m a)/(rp - rm);
+
+  alpha[n_] := n^2 + (2 - s - 2 I omega - 2 I sigma) n + 1 - s - 2 I omega - 2 I sigma;
+  beta[n_] := -2 n^2 + (-2 + 2(4 + 2 Sqrt[1 - a^2]) I omega + 4 I sigma) n +
+    (16 + 4 Sqrt[1 - a^2] - a^2) omega^2 - s - 1 - 2 a m omega - Alm +
+    (4 + 2 Sqrt[1 - a^2]) I omega + (8 omega + 2 I) sigma;
+  gamma[n_] := n^2 + (s - 6 I omega - 2 I sigma) n - 8 omega^2 - 4 I omega s - 8 omega sigma;
+
+  coeffs = ConstantArray[SetPrecision[0, wp], nTerms];
+  coeffs[[1]] = SetPrecision[1, wp];
+
+  If[method === "Forward",
+    If[nTerms >= 2,
+      coeffs[[2]] = SetPrecision[-beta[0]/alpha[0], wp]];
+    Do[
+      coeffs[[n + 1]] = SetPrecision[(-beta[n - 1] coeffs[[n]] - gamma[n - 1] coeffs[[n - 1]]) / alpha[n - 1], wp];
+    , {n, 2, nTerms - 1}];
+  ];
+
+  If[method === "Backward",
+    coeffs[[-1]] = SetPrecision[1, wp];
+    If[nTerms >= 2, coeffs[[-2]] = SetPrecision[-beta[nTerms - 1]/gamma[nTerms - 1], wp]];
+    Do[
+      coeffs[[n]] = SetPrecision[(-beta[n] coeffs[[n + 1]] - alpha[n] coeffs[[n + 2]]) / gamma[n], wp];
+    , {n, nTerms - 2, 1, -1}];
+    coeffs = coeffs / coeffs[[1]];
+  ];
+
+  coeffs
+];
+
+LeaverSeriesComplex[omega_, s_, l_, m_, a_, Alm_, r_, nTerms_Integer, opts___Rule] := Module[
+  {wp, coeffs, rp, rm, xi, prefactor, sum, sigma},
+  wp = "WorkingPrecision" /. {opts} /. {"WorkingPrecision" -> Precision[omega]};
+
+  rp = SetPrecision[1 + Sqrt[1 - a^2], wp];
+  rm = SetPrecision[1 - Sqrt[1 - a^2], wp];
+  sigma = SetPrecision[(2 omega rp - m a)/(rp - rm), wp];
+
+  xi = SetPrecision[(r - rp)/(r - rm), wp];
+  prefactor = SetPrecision[(r - rp)^(-1 - s + I omega + I sigma) (r - rm)^(-s - I omega + I sigma) Exp[I omega r], wp];
+
+  coeffs = LeaverCoefficients[omega, s, l, m, a, Alm, nTerms, opts];
+  sum = SetPrecision[0, wp];
+  Do[
+    sum += coeffs[[n + 1]] xi^n;
+  , {n, 0, nTerms - 1}];
+
+  SetPrecision[prefactor sum, wp]
 ];
 
 End[];
